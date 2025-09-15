@@ -28,7 +28,7 @@ How to Use:
 1. Clone the repository:
    git clone https://github.com/Navjotkaushal/Python-Tutor.git
 
-2. Click on the following link to visit Pythhon-Tutor website to start learning.
+2. Click on the following link to visit Python-Tutor website to start learning.
 - https://navjotkaushal.github.io/Python-Tutor/
 
 Contributing:
