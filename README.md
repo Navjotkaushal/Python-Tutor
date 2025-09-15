@@ -28,10 +28,8 @@ How to Use:
 1. Clone the repository:
    git clone https://github.com/Navjotkaushal/Python-Tutor.git
 
-2. Open index.html in a browser to start learning.
-   Or run a local server:
-   python -m http.server
-   and open http://localhost:8000 in your browser.
+2. Click on the following link to visit Pythhon-Tutor website to start learning.
+- https://navjotkaushal.github.io/Python-Tutor/
 
 Contributing:
 You can contribute by suggesting new topics, fixing issues, or improving design. Fork the repo, make your changes, and submit a pull request.
