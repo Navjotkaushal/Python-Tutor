@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global and Local Variables</title>
+     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Python pass Statement</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<main>
+    <section>
+        <h2>
+            Global and Local Variables
+        </h2>
+        <p>
+            In Python, variables play a key role in storing and managing data. Their behavior and accessibility depend on where they are defined in the program. In this article, we’ll explore global and local variables, how they work and common scenarios with examples.
+        </p>
+        <h2>Local Variables</h2>
+        <p>
+            Local variables are created inside a function and exist only during its execution. They cannot be accessed from outside the function.
+        </p>
+        <p>
+            <b>
+                Example: 
+            </b>In this example, we are creating and accessing a local variable inside a function.
+        </p>
+        <textarea class="auto-expand" id="code1" rows="5" cols="50">
+def greet():
+    msg = "Hello from inside the function from Nav!"
+    print(msg)
+
+greet()
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output1"></pre>
+    <p>
+        <b>
+            Explanation: 
+        </b>We define <code>greet()</code> with a local variable msg and print it. Since msg exists only during the function's execution, it's accessed within the function. Calling <code>greet()</code> displays the message.
+    </p>
+    <p>
+        <b>
+            Example 2:
+        </b>In this example, we are creating a local variable inside a function and then trying to access it outside the function, which causes an error.
+    </p>
+    <textarea class="auto-expand" id="code2" rows="5" cols="50">
+def greet():
+    msg = "Hello!"
+    print("Inside function from Nav!:", msg)
+
+greet()
+print("Outside function:", msg)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output2"></pre>
+    <p>
+        <b>
+            Explanation:
+        </b>msg is a local variable inside <code>greet()</code> and can only be accessed there. Printing it outside causes an error because it doesn't exist globally.
+    </p>
+    </section>
+    <section>
+        <h2>Global Variables</h2>
+        <p>
+            Global variables are declared outside all functions and can be accessed anywhere in the program, including inside functions.
+        </p>
+        <p>
+            <b>
+                Example:
+            </b>In this example, we are creating a global variable and then accessing it both inside and outside a function.
+        </p>
+        <textarea class="auto-expand" id="code3" rows="5" cols="50">
+msg = "Python is awesome!"
+
+def display():
+    print("Inside function:", msg)
+
+display()
+print("Outside function:", msg)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output3"></pre>
+    <p>
+        <b>
+            Explanation:
+        </b>msg is a global variable accessible both inside and outside the display() function. Calling <code>display()</code> prints the global msg and printing msg outside the function works as expected.
+    </p>
+    <div class="note-box">
+<strong>Note:</strong> If a variable is not found inside a function (local scope), Python automatically looks for it in global scope. However, if a local variable has same name as a global one, it will shadow global variable inside that function.
+    </div>
+    <br>
+    </section>
+    <section>
+        <h2>Use of Local and Global variables</h2>
+        <p>
+            If a variable is defined both globally and locally with the same name, the local variable shadows the global variable inside the function. Changes to the local variable do not affect the global variable unless you explicitly declare the variable as global.
+        </p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code4" rows="5" cols="50">
+def fun():
+    s = "Me too."
+    print(s)
+
+s = "I love Python Tutor"
+fun()   
+print(s)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output4"></pre>
+    <p>
+        <b>
+            Explanation:
+        </b>Inside <code>fun()</code> , s is a local variable set to "Me too." and prints that value. Outside, the global s remains "I love Python Tutor", so printing s afterward shows the global value.
+    </p>
+    <h2>Modifying Global and Variables inside a Function</h2>
+    <p>
+        By default, one cannot modify a global variable inside a function without declaring it as global. If you try, Python will raise an error because it treats variable as local. To modify a global variable use the global keyword.
+    </p>
+    <p>
+        <b>Example:</b> Without global (causes error)
+    </p>
+     <textarea class="auto-expand" id="code5" rows="5" cols="50">
+def fun():
+    s += ' GFG'   # Error: Python thinks s is local
+    print(s)
+
+s = "I love Python Tutor"
+fun()
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output5"></pre>
+    <p>
+        <b>Explanantion</b>Inside <code>fun()</code> , Python assumes s is local since we try to modify it. But no local s exists before that line, so an error occurs.
+    </p>
+    <p>
+        <b>Example2:</b> With global (works correctly)
+    </p>
+     <textarea class="auto-expand" id="code6" rows="5" cols="50">
+s = "Python is great!"
+
+def fun():
+    global s
+    s += " GFG"   # Modify global variable
+    print(s)
+    s = "Look for Python Tutor Python Section"  # Reassign global
+    print(s)
+
+fun()
+print(s)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output6"></pre>
+    <h3>Explanantion:</h3>
+    <ul>
+        <li>Declaring s as global tells Python to use the variable from the global scope.</li>
+        <li>The function first appends " GFG", then reassigns s.</li>
+        <li>Changes persist outside the function.</li>
+    </ul>
+    <p><b>Example 3:</b> Global vs Local with Same Name</p>
+     <textarea class="auto-expand" id="code7" rows="5" cols="50">
+a = 1  # Global variable
+
+def f():
+    print("f():", a)  # Uses global a
+
+def g():
+    a = 2  # Local shadows global
+    print("g():", a)
+
+def h():
+    global a
+    a = 3  # Modifies global a
+    print("h():", a)
+
+print("global:", a)
+f()
+print("global:", a)
+g()
+print("global:", a)
+h()
+print("global:", a)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output7"></pre>
+    <h3>Explanation:</h3>
+    <ul>
+        <li><code>f()</code> prints flobal a without changing it.</li>
+        <li><code>g()</code> creates a local a, leaving globaal one untouched.</li>
+        <li><code>h()</code> declares a as global and modifies it.</li>
+    </ul>
+    </section>
+    <section>
+        <h2>Local Variable vs Global Variable</h2>
+        <table>
+    <tr>
+      <th>Comparison Basis</th>
+      <th>Global Variable</th>
+      <th>Local Variable</th>
+    </tr>
+    <tr>
+      <td>Definition</td>
+      <td>Declared outside the functions</td>
+      <td>Declared inside a function</td>
+    </tr>
+    <tr>
+      <td>Lifetime</td>
+      <td>Created when the program starts and destroyed when it ends</td>
+      <td>Created when the function is called and destroyed when it returns</td>
+    </tr>
+    <tr>
+      <td>Data Sharing</td>
+      <td>Shared across all functions</td>
+      <td>Not shared; exists only within its function</td>
+    </tr>
+    <tr>
+      <td>Scope</td>
+      <td>Can be accessed anywhere in the program</td>
+      <td>Accessible only inside the function</td>
+    </tr>
+    <tr>
+      <td>Parameters needed</td>
+      <td>No parameter passing needed</td>
+      <td>May be created through parameters or assignments inside the function</td>
+    </tr>
+    <tr>
+      <td>Storage</td>
+      <td>Managed in the global namespace (not fixed memory location)</td>
+      <td>Stored in the function’s local namespace (stack frame)</td>
+    </tr>
+    <tr>
+      <td>Value</td>
+      <td>Changes affect the entire program</td>
+      <td>Changes are local and don’t affect other functions</td>
+    </tr>
+  </table>
+    </section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+
+</html>

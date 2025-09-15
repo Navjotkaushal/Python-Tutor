@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Default dict</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>OrderedDict in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>  
+<main>
+    <section>
+        <h2>Defaultdict in Python</h2>
+        <p>
+            In Python, defaultdict is a subclass of the built-in dict class from the collections module. It automatically assigns a default value to keys that do not exist, which means you don’t have to manually check for missing keys and avoid KeyError.
+        </p>
+        <p>
+            This example shows how a defaultdict automatically creates missing keys with a default empty list.
+        </p>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+from collections import defaultdict
+d = defaultdict(list)
+
+d['fruits'].append('apple')
+d['vegetables'].append('carrot')
+print(d)
+print(d['juices'])
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This code creates a defaultdict with a default value of an empty list. It adds elements to the 'fruits' and 'vegetables' keys. When trying to access the 'juices' key, no KeyError is raised, and an empty list is returned since it doesn't exist in the dictionary.
+      </p>
+      <h3>Syntax of Defaultdict</h3>
+      <div class="syntax-box">defaultdict(default_factory)</div>
+      <h3>Parameters:</h3>
+      <ul>
+        <li><strong>default_factory: </strong>A callable (like int, list, set, str or a custom function) that provides the default value for missing keys.</li>
+        <li>If this argument is None, accessing a missing key raises a KeyError.</li>
+      </ul>
+      <p>
+        <strong>Return Value: </strong>It returns a dictionary-like object that automatically supplies a default value for missing keys instead of raising KeyError.
+      </p>
+      <h2>Why do we need defaultdict()</h2>
+      <p>
+        In a normal dictionary, accessing a missing key raises a KeyError. defaultdict solves this by:
+      </p>
+      <ul>
+        <li>Automatically creating missing keys with a default value.</li>
+        <li>Reducing repetitive if key not in dict checks.</li>
+        <li>Making tasks like counting, grouping, or collecting items easier.</li>
+        <li>Being especially useful for histograms, graph building, text grouping, and caching.</li>
+      </ul>
+      <h2>How Does defaultdict Work?</h2>
+      <p>
+        When you create a defaultdict, you specify a default_factory (a callable).
+      </p>
+      <ul>
+        <li><strong>If the key exists: </strong>Its value is returned.</li>
+        <li><strong>If the key not exist: </strong>default_factory is called to generate a default value.</li>
+      </ul>
+      <h3>For Example:</h3>
+      <ul>
+        <li><strong>int: </strong>returns 0</li>
+        <li><strong>list: </strong>returns []</li>
+        <li><strong>str: </strong>returns ""</li>
+      </ul>
+      <p>
+        This mechanism avoids errors and makes code simpler when handling missing keys.
+      </p>
+    </section>
+    <section>
+      <h2>Use Cases of defaultdict</h2>
+      <h3>1. Using List as Default Factory</h3>
+      <p>
+        When the list class is passed as the default_factory argument, then a defaultdict is created with the values that are list.
+      </p>
+      <p><strong>Example: </strong>This example shows how we can use list as the default factory, so every missing key will automatically start with an empty list.</p>
+       <textarea id="code2" class="auto-expand" rows="5" cols="60">
+from collections import defaultdict
+d = defaultdict(list)
+for i in range(5):
+    d[i].append(i)
+    
+print("Dictionary with values as list:")
+print(d)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This example demonstrates the use of list as the default factory. A defaultdict is created with list, which means any missing key will automatically have an empty list as its value. The loop appends the value of i to the list of the corresponding key.
+      </p>
+      <h3>2. Using int Default Factory</h3>
+      <p>
+        When the int class is passed as the default_factory argument, then a defaultdict is created with default value as zero.
+      </p>
+      <p>
+        <strong>Example: </strong>This example demonstrates using int as the default factory, making missing keys default to 0.
+      </p>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+from collections import defaultdict
+d = defaultdict(int)
+a = [1, 2, 3, 4, 2, 4, 1, 2]
+for i in a:
+    d[i] += 1
+    
+print(d)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This example uses int as the default factory. int() returns 0, so missing keys will have a default value of 0. The loop counts the occurrences of each number in the list a and updates the dictionary accordingly.
+      </p>
+      <h3>3. Using str Default Factory</h3>
+      <p>
+        With defaultdict(str), any new key automatically maps to '', so you can concatenate text without key checks.
+      </p>
+      <p><strong>Example: </strong>This example shows how str as a factory creates empty strings ("") for missing keys.</p>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+from collections import defaultdict
+
+# Using str as the factory function
+sd = defaultdict(str)
+sd['greeting'] = 'Hello'
+print(sd)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This example uses str as the default factory. str() returns an empty string, so missing keys will have an empty string as their default value. A value ('Hello') is explicitly set for the key 'greeting'.
+      </p>
+      <h3>Grouping Words by First Letter</h3>
+      <p>
+        defaultdict is very handy in text processing, for example grouping words by their starting letter.
+      </p>
+      <p>
+        <strong>Example: </strong>This example demonstrates how defaultdict(list) can be used to group words by their first letter, very useful in text processing.
+      </p>
+       <textarea id="code4" class="auto-expand" rows="5" cols="60">
+from collections import defaultdict
+words = ["apple", "ant", "banana", "bat", "carrot", "cat"]
+grouped = defaultdict(list)
+for word in words:
+    grouped[word[0]].append(word)
+
+print(grouped)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Here, defaultdict(list) automatically creates an empty list for each new first letter, so we can group words without checking if the key exists.
+      </p>
+      <h2>Python defaultdict Type for Handling Missinng Keys</h2>
+      <p>
+        Behind the scenes, defaultdict uses the special __missing__() method:
+      </p>
+      <ul>
+        <li>It is automatically called when a key is not found.</li>
+        <li>If a default_factory is provided: its return value is used.</li>
+      </ul>
+      <p>
+        In other words, __missing__() is the internal mechanism that makes defaultdict generate values for missing keys.
+      </p>
+      <p>
+        <strong>Example: </strong>This example shows how the __missing__() method works behind the scenes in defaultdict. It is automatically called when a key is not found, returning the default value instead of raising a KeyError.
+      </p>
+       <textarea id="code5" class="auto-expand" rows="5" cols="60">
+from collections import defaultdict
+d = defaultdict(lambda: "Not Present")
+d["a"] = 1
+d["b"] = 2
+
+print(d.__missing__('x'))
+print(d.__missing__('d'))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>The defaultdict is initialized with a lambda function that returns "Not Present" for missing keys.</li>
+        <li>When the key 'a' is accessed, its value is returned (1), and __missing__ is not called.</li>
+        <li>When the key 'd' is accessed (which does not exist), __missing__ is triggered, and the default value "Not Present" is returned.</li>
+      </ul>
+    </section>
+</main>
+</body>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</html>

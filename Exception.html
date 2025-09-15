@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exception Handling</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Python Exception Handling</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header>  
+<main>
+    <section>
+        <h2>Python Exception Handling</h2>
+        <p>
+            Python Exception Handling allows a program to gracefully deal with unexpected events (like invalid input or missing files) without crashing. Instead of terminating abruptly, Python lets you detect the problem, respond to it, and continue execution when possible.
+        </p>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250904165401883496/Crousel-1.webp" alt="exception">
+        <p>Let'ssee an example to understand it better:</p>
+        <h3>Basic Example: Handling Simple Exception</h3>
+        <p>
+            Here’s a basic example demonstrating how to catch an exception and handle it gracefully:
+        </p>
+        <textarea id="code1" class="auto-expand" rows="5" cols="60">
+n = 10
+try:
+    res = n / 0
+except ZeroDivisionError:
+    print("Can't be divided by zero!")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Dividing a number by 0 raises a ZeroDivisionError. The try block contains code that may fail and except block catches the error, printing a safe message instead of stopping the program.
+      </p>
+    </section>
+    <section>
+        <h2>Difference between Exception and Error</h2>
+        <p>
+            Errors and exceptions are both issues in a program, but they differ in severity and handling. Let's see how:
+        </p>
+        <ul>
+            <li><strong>Error: </strong>Serious problems in the program logic that cannot be handled. Examples include syntax errors or memory errors.</li>
+            <li><strong>Exception: </strong>Less severe problems that occur at runtime and can be managed using exception handling (e.g., invalid input, missing files).</li>
+        </ul>
+        <p><strong>Example: </strong>This example shows the difference between a syntax error and a runtime exception.</p>
+        <textarea id="code2" class="auto-expand" rows="5" cols="60">
+# Syntax Error (Error)
+print("Hello world"  # Missing closing parenthesis
+
+# ZeroDivisionError (Exception)
+n = 10
+res = n / 0
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        A syntax error stops the code from running at all, while an exception like ZeroDivisionError occurs during execution and can be caught with exception handling.
+      </p>
+      <h2>Syntax and Usage</h2>
+      <p>
+        Python provides four main keywords for handling exceptions: try, except, else and finally each plays a unique role. Let's see syntax:
+      </p>
+      <div class="syntax-box">
+try:
+    # Code 
+except SomeException:
+    # Code 
+else:
+    # Code 
+finally:
+    # Code 
+      </div>
+      <ul>
+        <li><strong>try: </strong>Runs the risky code that might cause an error.</li>
+        <li><strong>except: </strong>Catches and handles the error if one occurs.</li>
+        <li><strong>else: </strong>Executes only if no exception occurs in try.</li>
+        <li><strong>finally: </strong>Runs regardless of what happens useful for cleanup tasks like closing files.</li>
+      </ul>
+      <p><strong>Example: </strong>This code attempts division and handles errors gracefully using try-except-else-finally.</p>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+try:
+    n = 0
+    res = 100 / n
+    
+except ZeroDivisionError:
+    print("You can't divide by zero!")
+    
+except ValueError:
+    print("Enter a valid number!")
+    
+else:
+    print("Result is", res)
+    
+finally:
+    print("Execution complete.")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        try block attempts division, except blocks catch specific errors, else block would run if no errors occurred, while the finally block always runs, signaling the end of execution.
+      </p>
+      <h2>Python Caching Exceptions</h2>
+      <p>
+        When working with exceptions in Python, we can handle errors more efficiently by specifying the types of exceptions we expect. This can make code both safer and easier to debug.
+      </p>
+      <h3>1. Catching Specific Exceptions</h3>
+      <p>
+        Catching specific exceptions makes code to respond to different exception types differently. It precisely makes your code safer and easier to debug. It avoids masking bugs by only reacting to the exact problems you expect.
+      </p>
+      <p><strong>Example: </strong>This code handles ValueError and ZeroDivisionError with different messages.</p>
+      <textarea id="code4" class="auto-expand" rows="5" cols="60">
+try:
+    x = int("str")  # This will cause ValueError
+    inv = 1 / x   # Inverse calculation
+    
+except ValueError:
+    print("Not Valid!")
+    
+except ZeroDivisionError:
+    print("Zero has no inverse!")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        A ValueError occurs because "str" cannot be converted to an integer. If conversion had succeeded but x were 0, a ZeroDivisionError would have been caught instead.
+      </p>
+      <h3>2. Catching Multiple Exceptions</h3>
+      <p>
+        We can catch multiple exceptions in a single block if we need to handle them in the same way or we can separate them if different types of exceptions require different handling.
+      </p>
+      <p><strong>Example: </strong>This code attempts to convert list elements and handles ValueError, TypeError and IndexError.</p>
+       <textarea id="code5" class="auto-expand" rows="5" cols="60">
+a = ["10", "twenty", 30]  # Mixed list of integers and strings
+try:
+    total = int(a[0]) + int(a[1])  # 'twenty' cannot be converted to int
+    
+except (ValueError, TypeError) as e:
+    print("Error", e)
+    
+except IndexError:
+    print("Index out of range.")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The ValueError is raised when trying to convert "twenty" to an integer. A TypeError could occur if incompatible types were used, while IndexError would trigger if the list index was out of range.
+      </p>
+      <h3>3. Catch-All Handlers and Their Risks</h3>
+      <p>
+        Sometimes we may use a catch-all handler to catch any exception, but it can hide useful debugging info.
+      </p>
+      <p><strong>Example: </strong>This code tries dividing a string by a number, which causes a TypeError.</p>
+       <textarea id="code6" class="auto-expand" rows="5" cols="60">
+try:
+    res = "100" / 20 # Risky operation: dividing string by number
+    
+except ArithmeticError:
+    print("Arithmetic problem.")
+    
+except:
+    print("Something went wrong!")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        A TypeError occurs because you can’t divide a string by a number. The bare except catches it, but this can make debugging harder since the actual error type is hidden. Use bare except only as a last-resort safety net.
+      </p>
+      <h2>Raise an Exception</h2>
+      <p>
+        We raise an exception in Python using the raise keyword followed by an instance of the exception class that we want to trigger. We can choose from built-in exceptions or define our own custom exceptions by inheriting from Python's built-in Exception class.
+      </p>
+      <h3>Basic Syntax:</h3>
+      <div class="syntax-box">
+raise ExceptionType("Error message")
+      </div>
+      <p><strong>Example: </strong>This code raises a ValueError if an invalid age is given.</p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+def set(age):
+    if age < 0:
+        raise ValueError("Age cannot be negative.")
+    print(f"Age set to {age}")
+
+try:
+    set(-5)
+except ValueError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The function checks if age is invalid. If it is, it raises a ValueError. This prevents invalid states from entering the program.
+      </p>
+      <h2>Custom Exceptions</h2>
+      <p>
+You can also create custom exceptions by defining a new class that inherits from Python’s built-in Exception class. This is useful for application-specific errors. Let's see an example to understand how.
+      </p>
+      <p>
+        <strong>Example: </strong>This code defines a custom AgeError and uses it for validation.
+      </p>
+        <textarea id="code8" class="auto-expand" rows="5" cols="60">
+class AgeError(Exception):
+    pass
+
+def set(age):
+    if age < 0:
+        raise AgeError("Age cannot be negative.")
+    print(f"Age set to {age}")
+
+try:
+    set(-5)
+except AgeError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2><pre id="output8"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Here, AgeError is a custom exception type. This makes error messages more meaningful in larger applications.
+      </p>
+      <h2>Advantages</h2>
+      <p>Below are some benefits of using exception handling:</p>
+      <ul>
+        <li><strong>Improved reliability: </strong>Programs don’t crash on unexpected input.</li>
+        <li><strong>Seperation of concerns: </strong>Error-handling code stays separate from business logic.</li>
+        <li><strong>Cleaner code: </strong>Fewer conditional checks scattered in code.</li>
+        <li><strong>Helpful debugging: </strong>Tracebacks show exactly where the problem occurred.</li>
+      </ul>
+      <h2>Disadvantages</h2>
+      <p>
+        Exception handling have some cons as well which are listed below:
+      </p>
+      <ul>
+        <li><strong>Perfomance overhead: </strong>Handling exceptions is slower than simple condition checks.</li>
+        <li><strong>Added complexity: </strong>Multiple exception types may complicate code.</li>
+        <li><strong>Security risks: </strong>Poorly handled exceptions might leak sensitive details.</li>
+      </ul>
+    </section>
+
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

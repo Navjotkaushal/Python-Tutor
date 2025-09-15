@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sets in Python</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Sets in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Introduction to Sets</h2>
+      <p>
+        Python set is an unordered collection of multiple items having different datatypes. In Python, sets are mutable, unindexed and do not contain duplicates. The order of elements in a set is not preserved and can change.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Sets are unordered and do not support indexing. Items must be hashable.</i></div>
+      <h3>Creating Sets</h3>
+      <p>
+        In Python, the most basic and efficient method for creating a set is using curly braces.
+      </p>
+      <h3>Example: Create sets</h3>
+      <textarea id="code1" class="auto-expand" rows="5" cols="60">
+s1 = {1, 2, 3, 3, 2}
+s2 = set([3, 4, 5])
+print(s1)   # duplicates removed
+print(s2)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Using the set() function</h3>
+      <p>
+        Python Sets can be created by using the built-in set() function with an iterable object or a sequence by placing the sequence inside curly braces, separated by a 'comma'.
+      </p>
+      <div class="note-box"><i><strong>Tip:</strong> A Python set cannot contain mutable types such as lists or dictionaries, because they are unhashable.</i></div>
+      <h3>Example</h3>
+       <textarea id="code11" class="auto-expand" rows="5" cols="60">
+set1 = set()
+print(set1)
+
+set1 = set("Pyhon for Machine Learning")
+print(set1)
+
+# Creating a Set with the use of a List
+set1 = set(["Python", "For", "Machine Learning"])
+print(set1)
+
+# Creating a Set with the use of a tuple
+tup = ("Python", "for", "Machine Learning")
+print(set(tup))
+
+# Creating a Set with the use of a dictionary
+d = {"Python": 1, "for": 2, "Machine Learning": 3}
+print(set(d))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+      <h2>Output</h2><pre id="output11"></pre>
+      <h3>unordered, Unimdexed and Mutability</h3>
+      <p>
+        In set, the order of elements is not guaranteed to be the same as the order in which they were added. The output could vary each time we run the program. Also the duplicate items entered are removed by itself.
+      </p>
+      <div class="note-box">Sets do not support indexing. Trying to access an element by index (set[0]) raises a TypeError.</div>
+    </section>
+
+    <section>
+      <h2>Adding Elements to a Set in Python</h2>
+      <p>We can add items to a set using add() method and update() method. add() method can be used to add only a single item. To add multiple items we use update() method.</p>
+
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+# Creating a set
+set1 = {1, 2, 3}
+
+# Add one item
+set1.add(4)
+
+# Add multiple items
+set1.update([5, 6])
+
+print(set1)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h2>Acessing a Set in Python</h2>
+      <p>We cannot access items in a set by referring to an index or a key. But we can loop through the set items using a for loop, or ask if a specified value is present in a set, by using the in keyword.</p>
+      <h3>Example</h3>
+      <textarea id="code21" class="auto-expand" rows="5" cols="60">
+set1 = {1, 2, 3, 4, 5}
+for item in set1:
+    print(item)
+print(3 in set1)  # True
+print(6 in set1)  # False
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code21','output21')">Run Code</button>
+      <h2>Output</h2><pre id="output21"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>We loop through each item in the set and print it.</li>
+        <li>We check membership using the in keyword.</li>
+        </ul>
+        <h2>Removing Elements from the Set in Python</h2>
+        <p>We can remove items from a set using the remove(), discard(), pop(), and clear() methods.</p>
+        <ul>
+          <li>remove() method removes the specified item. If the item is not found, it raises a KeyError.</li>
+          <li>discard() method removes the specified item. If the item is not found, it does nothing.</li>
+          <li>pop() method removes and returns an arbitrary item from the set. Raises KeyError if the set is empty.</li>
+          <li>clear() method removes all items from the set.</li>
+        </ul>
+        <h3>using remove() Method or discard() Method</h3>
+        <p>
+          remove() method removes a specified element from the set. If the element is not present in the set, it raises a KeyError. discard() method also removes a specified element from the set. Unlike remove(), if the element is not found, it does not raise an error.
+        </p>
+        <h3>Example</h3>
+        <textarea id="code22" class="auto-expand" rows="5" cols="60">
+set1 = {1, 2, 3, 4, 5}
+set1.remove(3)   # removes 3
+set1.discard(4)  # removes 4
+set1.discard(6)  # does nothing, no error
+print(set1)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code22','output22')">Run Code</button>
+        <h2>Output</h2><pre id="output22"></pre>
+        <h3>using pop() Method</h3>
+        <p>
+          The pop() method removes and returns an arbitrary element from the set. Since sets are unordered, we cannot predict which element will be removed. If the set is empty, it raises a KeyError.
+        </p>
+        <h3>Example</h3>
+        <textarea id="code23" class="auto-expand" rows="5" cols="60">
+set1 = {1, 2, 3, 4, 5}
+item = set1.pop()  # removes and returns an arbitrary item
+print("Removed item:", item)
+print("Set after pop:", set1)
+        </textarea><br>
+        <button class="run-button
+  onclick="runPython('code23','output23')">Run Code</button>
+        <h2>Output</h2><pre id="output23"></pre>
+        <h3>using clear() Method</h3>
+        <p>
+          The clear() method removes all items from the set, resulting in an empty set.
+        </p>
+        <h3>Example</h3>
+        <textarea id="code24" class="auto-expand" rows="5" cols="60">
+set1 = {1, 2, 3, 4, 5}
+set1.clear()  # removes all items
+print(set1)   # prints set()
+        </textarea><br>
+        <button class="run-button
+  onclick="runPython('code24','output24')">Run Code</button>
+        <h2>Output</h2><pre id="output24"></pre>
+       
+        <h2>Typecasting Objects into Sets</h2>
+          <p>
+            Typecasting objects into sets in Python refers to converting various data types into a set. Python provides the set() constructor to perform this typecasting, allowing us to convert lists, tuples and strings into sets.
+          </p>
+          <h3>Example</h3>
+          <textarea id="code26" class="auto-expand" rows="5" cols="60">
+# Typecasting list into set
+li = [1, 2, 3, 3, 4, 5, 5, 6, 2]
+set1 = set(li)
+print(set1)
+
+# Typecasting string into set
+s = "Python Learning"
+set1 = set(s)
+print(set1)
+
+# Typecasting dictionary into set
+d = {1: "One", 2: "Two", 3: "Three"}
+set1 = set(d)
+print(set1)
+          </textarea>
+          <button class="run-button" onclick="runPython('code26','output26')">Run Code</button>
+          <h2>Output</h2><pre id="output26"></pre>
+
+    </section>
+
+    <section>
+      <h2>Set Algebra: union / intersection / difference / symmetric difference</h2>
+      <p>Use methods or operators to combine sets.</p>
+      <ul>
+        <li>union — <code>|</code> or <code>union()</code></li>
+        <li>intersection — <code>&</code> or <code>intersection()</code></li>
+        <li>difference — <code>-</code> or <code>difference()</code></li>
+        <li>symmetric difference — <code>^</code> or <code>symmetric_difference()</code></li>
+      </ul>
+
+      <h3>Example</h3>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+a = {1,2,3}
+b = {3,4,5}
+print(a | b)   # union
+print(a & b)   # intersection
+print(a - b)   # difference
+print(a ^ b)   # symmetric difference
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+    </section>
+
+    <section>
+      <h2>Set Methods for relationships</h2>
+      <p>Check subset, superset or disjoint relationships.</p>
+      <h3>Example</h3>
+      <textarea id="code4" class="auto-expand" rows="5" cols="60">
+x = {1,2}
+y = {1,2,3,4}
+print(x.issubset(y))
+print(y.issuperset(x))
+print(x.isdisjoint({5,6}))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+    </section>
+
+    <section>
+      <h2>Set Comprehension & frozenset</h2>
+      <p>Set comprehensions are concise; frozenset is an immutable set (hashable).</p>
+      <h3>Example</h3>
+      <textarea id="code5" class="auto-expand" rows="5" cols="60">
+squares = {x*x for x in range(6)}
+fs = frozenset([1,2,3])
+print(squares)
+print(type(fs), fs)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+    </section>
+
+    <section>
+      <h2>When to use sets</h2>
+      <ul>
+        <li>Remove duplicates from iterable.</li>
+        <li>Fast membership tests (average O(1)).</li>
+        <li>Implement mathematical set logic.</li>
+      </ul>
+      <textarea id="code6" class="auto-expand" rows="5" cols="60">
+items = ["a","b","a","c"]
+unique = list(set(items))
+print(unique)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+    </section>
+
+    <h2>Recommended Problems</h2>
+    <ul>
+      <li>Find unique words in a sentence.</li>
+      <li>Check if two lists share any common elements (use set intersection).</li>
+      <li>Return symmetric difference of two lists.</li>
+      <li>Use set comprehension to generate pairs or combinations.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

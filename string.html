@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strings in Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Strings in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Introduction to Strings</h2>
+      <p>
+        A string in Python is a sequence of characters enclosed within single quotes (' '), 
+        double quotes (" "), or triple quotes (''' ''' or """ """). 
+        Strings are widely used to store text data such as names, sentences, or symbols.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Strings in Python are <code>immutable</code>. 
+      Once created, their contents cannot be changed. Any modification will result in a new string.</i></div>
+
+      <h3>Example: Creating Strings</h3>
+      <textarea id="code1" class="auto-expand" rows="6" cols="50">
+s1 = 'Hello'
+s2 = "Python"
+s3 = '''This is 
+a multi-line 
+string'''
+
+print(s1)
+print(s2)
+print(s3)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output1"></pre>
+    </section>
+
+    <section>
+      <h2>Accessing Characters in a String</h2>
+      <p>
+        Since strings are sequences, you can access characters using their index.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Indexing starts at <code>0</code>. 
+      Negative indexing begins from <code>-1</code> (last character).</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="6" cols="50">
+s = "Python"
+print(s[0])    # First character
+print(s[-1])   # Last character
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output2"></pre>
+    </section>
+
+    <section>
+      <h2>String Slicing</h2>
+      <p>
+        You can extract a substring using slicing. Syntax: string[start:end].
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> The slice includes the start index but excludes the end index.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code3" class="auto-expand" rows="6" cols="50">
+s = "Python Programming"
+print(s[0:6])    # "Python"
+print(s[7:])     # "Programming"
+print(s[:6])     # First 6 characters
+print(s[-11:-1]) # Slice with negative index
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output3"></pre>
+    </section>
+
+    <section>
+      <h2>String Length</h2>
+      <p>
+        The <code>len()</code> function returns the total number of characters in a string.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code4" class="auto-expand" rows="4" cols="50">
+s = "Hello Python"
+print(len(s))
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output4"></pre>
+    </section>
+
+    <section>
+      <h2>String Concatenation and Repetition</h2>
+      <p>
+        You can join two or more strings (concatenation) or repeat them multiple times using operators.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Concatenation uses <code>+</code> and repetition uses <code>*</code>.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code5" class="auto-expand" rows="6" cols="50">
+s1 = "Hello"
+s2 = "World"
+print(s1 + " " + s2)   # Concatenation
+print(s1 * 3)          # Repetition
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output5"></pre>
+    </section>
+
+    <section>
+      <h2>Checking Substrings</h2>
+      <p>
+        You can check if a string contains another string using <code>in</code> or <code>not in</code>.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code6" class="auto-expand" rows="5" cols="50">
+s = "Python Programming"
+print("Python" in s)
+print("Java" not in s)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output6"></pre>
+    </section>
+
+    <section>
+      <h2>Escape Characters</h2>
+      <p>
+        Escape sequences let you insert special characters into strings.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Use <code>\n</code> for newline, <code>\t</code> for tab, and <code>\\</code> for backslash.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code7" class="auto-expand" rows="6" cols="50">
+s = "Hello\nPython"
+print(s)
+
+s = "Tab\tSpace"
+print(s)
+
+s = "Backslash: \\\\"
+print(s)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output7"></pre>
+    </section>
+
+    <section>
+      <h2>Common String Methods</h2>
+      <p>
+        Python provides built-in string methods to transform and analyze strings.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> String methods always return a new string, leaving the original unchanged.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code8" class="auto-expand" rows="10" cols="50">
+s = "  hello python  "
+print(s.upper())       # Uppercase
+print(s.lower())       # Lowercase
+print(s.strip())       # Remove whitespace
+print(s.replace("hello", "hi")) 
+print(s.split())       # Split into list of words
+print(s.find("python"))  # Find substring
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output8"></pre>
+    </section>
+
+    <section>
+      <h2>Formatted Strings (f-Strings)</h2>
+      <p>
+        f-Strings provide an easier and more readable way to embed expressions inside string literals.  
+        Introduced in Python 3.6, you simply prefix the string with <code>f</code> and use curly braces {} 
+        to insert variables or expressions directly.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> f-Strings are faster and more convenient than 
+      using concatenation or the <code>format()</code> method.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code9" class="auto-expand" rows="6" cols="50">
+name = "Nav"
+age = 21
+print(f"My name is {name} and I am {age} years old.")
+print(f"Next year I will be {age + 1}.")
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output9"></pre>
+    </section>
+
+    <section>
+      <h2>New String Methods (Python 3.9+)</h2>
+      <p>
+        Python keeps improving its string handling. Recent versions added useful methods:
+      </p>
+      <ul>
+        <li><code>removeprefix()</code>: Removes the specified prefix from a string.</li>
+        <li><code>removesuffix()</code>: Removes the specified suffix from a string.</li>
+        <li><code>casefold()</code>: Returns a case-insensitive version of the string, more aggressive than <code>lower()</code>.</li>
+      </ul>
+
+      <div class="note-box"><i><strong>Note:</strong> Use these methods to clean up text data efficiently without manual slicing.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code10" class="auto-expand" rows="8" cols="50">
+s = "PythonProgramming.py"
+print(s.removesuffix(".py"))   # Remove file extension
+
+s2 = "unwanted_prefix_text"
+print(s2.removeprefix("unwanted_"))
+
+s3 = "Straße"
+print(s3.lower())     # "strasse" (may fail in some cases)
+print(s3.casefold())  # "strasse" (better for comparisons)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output10"></pre>
+    </section>
+
+    <h2>Recommended Problems</h2>
+    <ul>
+      <li><b>Problem 1:</b> Reverse a string</li>
+      <li><b>Problem 2:</b> Check if a string is a palindrome</li>
+      <li><b>Problem 3:</b> Count vowels and consonants in a string</li>
+      <li><b>Problem 4:</b> Find frequency of each character in a string</li>
+      <li><b>Problem 5:</b> Remove all duplicate characters from a string</li>
+      <li><b>Problem 6:</b> Find longest word in a sentence</li>
+      <li><b>Problem 7:</b> Check if two strings are anagrams</li>
+      <li><b>Problem 8:</b> Convert string to title case without using <code>title()</code></li>
+      <li><b>Problem 9:</b> Replace all spaces in a string with underscores</li>
+      <li><b>Problem 10:</b> Extract all digits from a string</li>
+      <li><b>Problem 11:</b> Format a string using f-Strings (example: "My name is X and I am Y years old")</li>
+      <li><b>Problem 12:</b> Remove a prefix or suffix from a filename using <code>removeprefix()</code> / <code>removesuffix()</code></li>
+    </ul>
+    <br>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

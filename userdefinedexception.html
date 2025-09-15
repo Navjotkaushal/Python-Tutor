@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User-defined Exceptions</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+    <nav>
+      <h1>User-defined Exceptions in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header>  
+<main>
+  <section>
+    <h2>User-defined Exceptions in Python </h2>
+    <p>
+      User-defined exceptions are created by defining a new class that inherits from Python's built-in Exception class or one of its subclasses. By doing this, we can create custom error messages and handle specific errors in a way that makes sense for our application.
+    </p>
+    <h2>Steps to Create and Use User-defined Exceptions</h2>
+    <p>
+      Follow these steps to create and use User-Defined Exceptions in Python:
+    </p>
+    <ul>
+      <li><strong>Define a New Exception Class: </strong>Create a new class that inherits from Exception or any of its subclasses.</li>
+      <li><strong>Raise the Exception: </strong>Use the raise statement to raise the user-defined exception when a specific condition occurs.</li>
+      <li><strong>Handle the Exception: </strong>Use try-except blocks to handle the user-defined exception.</li>
+    </ul>
+    <p>
+      <strong>Example: </strong>In this example, we create a custom exception InvalidAgeError to ensure that age values fall within a valid range (0–120).
+    </p>
+     <textarea id="code1" class="auto-expand" rows="5" cols="60">
+# Step 1: Define a custom exception class
+class InvalidAgeError(Exception):
+    def __init__(self, age, msg="Age must be between 0 and 120"):
+        self.age = age
+        self.msg = msg
+        super().__init__(self.msg)
+
+    def __str__(self):
+        return f'{self.age} -> {self.msg}'
+
+# Step 2: Use the custom exception in your code
+def set_age(age):
+    if age < 0 or age > 120:
+        raise InvalidAgeError(age)
+    else:
+        print(f"Age set to: {age}")
+
+# Step 3: Handling the custom exception
+try:
+    set_age(150)  # This will raise the custom exception
+except InvalidAgeError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>InvalidAgeError class inherits from Exception. It defines an __init__ method to accept age and message.</li>
+        <li>The __str__ method returns a readable string representation of the error.</li>
+        <li>In set_age(), if the age is outside the valid range (0–120), the exception is raised.</li>
+        <li>The try-except block catches the exception and prints the error message.</li>
+      </ul>
+      <h2>Customizing Exception Classes</h2>
+      <p>
+        When we create a custom exception, we subclass Python’s built-in Exception class (or a subclass like ValueError, TypeError, etc.). We can then add our own attributes, methods or custom logic to make our exception more informative.
+      </p>
+      <p>
+        We can also enhance custom exceptions by adding extra attributes or overriding methods.
+      </p>
+      <p>
+        <strong>Example: </strong>Here, we improve the InvalidAgeError by adding an error code and customizing the error message.
+      </p>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+class InvalidAgeError(Exception):
+    def __init__(self, age, msg="Age must be between 0 and 120", error_code=1001):
+        self.age = age
+        self.msg = msg
+        self.error_code = error_code
+        super().__init__(self.msg)
+
+    def __str__(self):
+        return f"[Error Code {self.error_code}] {self.age} -> {self.msg}"
+        
+try:
+    set_age(150)  # This will raise the custom exception
+except InvalidAgeError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>InvalidAgeError now has an additional attribute error_code.</li>
+        <li>__str__ method is overridden to display both the error code and the age.</li>
+        <li>When set_age(150) is executed, the exception is raised and caught in the try-except block.</li>
+        <li>The customized error message is printed, making the error more descriptive.</li>
+      </ul>
+      <h2>Using Standard Exceptions as a Base Class</h2>
+      <p>
+        Sometimes, instead of directly inheriting from Exception, we can create a custom exception by subclassing a standard exception such as RuntimeError, ValueError, etc. This is useful when your custom exception should be treated as a specific kind of error.
+      </p>
+      <p>
+        <strong>Example: </strong>This example shows how to create a custom exception NetworkError by inheriting from RuntimeError, which is a standard built-in exception.
+      </p>
+       <textarea id="code3" class="auto-expand" rows="5" cols="60">
+# NetworkError has base RuntimeError and not Exception
+class NetworkError(RuntimeError):
+    def __init__(self, arg):
+        self.args = (arg,)   # store as tuple
+
+try:
+    raise NetworkError("Connection failed")
+except NetworkError as e:
+    print(e.args)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>NetworkError inherits from RuntimeError, which is a built-in exception type.</li>
+        <li>When raised, the message is stored in the args attribute as a tuple.</li>
+        <li>The exception is caught and its stored arguments are displayed.</li>
+      </ul>
+      <h2>Real-World Example: Invalid Email Error</h2>
+      <p>
+        Here’s a simple example where we raise a custom exception if the email address is not valid:
+      </p>
+       <textarea id="code4" class="auto-expand" rows="5" cols="60">
+class InvalidEmailError(Exception):
+    def __init__(self, email, msg="Invalid email format"):
+        self.email = email
+        self.msg = msg
+        super().__init__(self.msg)
+
+    def __str__(self):
+        return f"{self.email} -> {self.msg}"
+
+def set_email(email):
+    if "@" not in email:
+        raise InvalidEmailError(email)
+    print(f"Email set to: {email}")
+
+try:
+    set_email("userexample.com")
+except InvalidEmailError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>A new exception class InvalidEmailError is defined to validate email addresses.</li>
+        <li>If the given email does not contain "@", the exception is raised.</li>
+        <li>The try-except block catches the error and prints the formatted message.</li>
+      </ul>
+      <h2>When to Use User-Defined Exceptions?</h2>
+      <p>
+        User-defined exceptions should be considered in the following scenarios:
+      </p>
+      <ul>
+        <li>Representing specific errors in an application (e.g., InvalidAgeError, DatabaseConnectionError).</li>
+        <li>Providing clearer and more descriptive error messages.</li>
+        <li>Handling a group of related errors separately using except.</li>
+      </ul>
+      <p>
+        By using user-defined exceptions, programs become more readable, maintainable and easier to debug.
+      </p>
+  </section>
+</main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

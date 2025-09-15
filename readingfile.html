@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading File</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Reading a File in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header> 
+<main>
+    <section>
+        <h2>Reading a File in Python</h2>
+        <p>
+            Reading from a file in Python means accessing and retrieving contents of a file, whether it be text, binary data or formats like CSV and JSON. It is widely used in real-world applications such as reading configuration files, processing logs or handling datasets in data science.
+        </p>
+        <p>
+            <strong>Example File: </strong>tutor.txt
+        </p>
+        <div class="syntax-box">
+Hello World 
+Hello Coders!
+        </div>
+        <h2>Basic File Reading</h2>
+        <p>
+            Basic file reading involves opening a file, reading its contents, and closing it properly to free up system resources.
+        </p>
+        <h3>Steps:</h3>
+        <ul>
+            <li><strong>Open the file: </strong>open("filename", "mode") opens the file in a specified mode (e.g., read mode "r").</li>
+            <li><strong>Read content: </strong>Using read(), readline() or readlines() methods.</li>
+            <li><strong>Close the file: </strong>close() ensures system resources are released.</li>
+        </ul>
+        <p>
+            <strong>Example: </strong>This code opens a file, reads all its contents at once, prints them and then closes the file.
+        </p>
+        <textarea id="code1" class="auto-expand" rows="5" cols="60">
+# Open the file in read mode
+file = open("tutor.txt", "r")
+
+# Read the entire content of the file
+content = file.read()
+print(content)
+
+# Close the file
+file.close()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This code opens geeks.txt in read mode, reads all its content into a string, prints it and then closes the file to free resources.
+      </p>
+      <h2>Best Practice: Using with Statement</h2>
+      <p>
+        Instead of manually closing files, we can use the with statement. It ensures the file is automatically closed when the block ends.
+      </p>
+      <p>
+        <strong>Example: </strong>This code opens the file, reads its contents and automatically closes it after use.
+      </p>
+        <textarea id="code2" class="auto-expand" rows="5" cols="60">
+with open("tutor.txt", "r") as file:
+    content = file.read()
+    print(content)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        With with open(...), the file is closed automatically, preventing resource leaks.
+      </p>
+      <h2>Reading a File Line by Line</h2>
+      <p>
+        We may want to read a file line by line, especially for large files where reading the entire content at once is not practical. It is done with following two methods:
+      </p>
+      <ul>
+        <li><strong>for line in file: </strong>Iterates over each line in the file.</li>
+        <li><strong>line.strip(): </strong>Removes any leading or trailing whitespace, including newline characters.</li>
+</ul>
+<p><strong>Example 1: </strong>Using a Loop to Read Line by Line</p>
+<p>
+    This code reads each line one by one and removes extra newline characters.
+</p>
+ <textarea id="code2" class="auto-expand" rows="5" cols="60">
+file = open("tutor.txt", "r")
+for line in file:
+    print(line.strip())  # .strip() to remove newline characters
+file.close()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This method reads each line of the file one at a time and prints it after removing leading/trailing whitespace.
+      </p>
+      <p>
+        <strong>Example 2: Using readline()</strong>
+        <P>
+          The readline() method reads one line at a time. We can keep calling it inside a loop until no lines are left.
+        </P>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+file = open("tutor.txt", "r")
+line = file.readline()
+while line:
+    print(line.strip())
+    line = file.readline()
+file.close()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This method reads one line at a time, making it useful for processing very large files where loading entire content into memory at once is not efficient.
+      </p>
+      <h2>Reading Binary Files</h2>
+      <p>
+        Binary files store data in a format not meant to be read as text. These can include images, executables or any non-text data. We are using following methods to read binary files:
+      </p>
+      <div class="syntax-box">
+open("example.bin", "rb"): Opens the file 
+example.bin in read binary mode.
+      </div>
+      <p><strong>Example: </strong>Reading a Binary File</p>
+      <p>
+        This code reads an entire binary file and prints its raw byte content.
+      </p>
+       <textarea id="code4" class="auto-expand" rows="5" cols="60">
+file = open("example.bin", "rb")
+content = file.read()
+print(content)
+file.close()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        This code reads a file in binary mode ("rb") and prints its content as bytes, which is necessary for handling non-text files.
+      </p>
+      <h2>Reading Specific Parts of a File</h2>
+      <p>
+        Sometimes, we may only need to read a specific part of a file, such as the first few bytes, a specific line, or a range of lines.
+      </p>
+      <p>
+        <strong>Example: </strong>This code reads only the first 10 characters of the file.
+      </p>
+      <textarea id="code5" class="auto-expand" rows="5" cols="60">
+file = open("tutor.txt", "r")
+content = file.read(10)
+print(content)
+file.close()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Reading a limited number of characters is useful for quickly previewing content without loading the whole file.
+      </p>
+      <h2>Reading CSV Files</h2>
+      <p>
+        CSV (Comma-Separated Values) is widely used for storing tabular data. Python’s csv module helps parse CSV easily. Here, instead of needing an external file, we’ll simulate one using io.StringIO.
+      </p>
+      <p><strong>Example: </strong>This code creates an in-memory CSV string, then reads it row by row.</p>
+      <textarea id="code6" class="auto-expand" rows="5" cols="60">
+import csv
+import io
+
+# Create a CSV sample in memory
+csv_data = """Year,Industry,Value
+2014,Manufacturing,769400
+2014,Manufacturing,48000
+2014,Manufacturing,12
+"""
+csvfile = io.StringIO(csv_data)
+csvreader = csv.reader(csvfile)
+for row in csvreader:
+    print(row)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Instead of a physical file, we used StringIO to create a file-like object. The CSV reader parses each line into a list of values.
+      </p>
+      <h2>Reading JSON Files</h2>
+      <P>
+        Reading JSON (JavaScript Object Notation) files are widely used in APIs and web applications for data transfer. Python's json module allows us to easily load JSON into dictionaries for further processing.
+      </P>
+      <p>
+        <strong>Example: </strong>This code opens a JSON file, loads its data, and prints it as a Python dictionary.
+      </p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+import json
+with open("sample1.json", "r") as jsonfile:
+    data = json.load(jsonfile)
+    print(data)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The JSON file content is converted into a Python dictionary, which can be used directly in programs.
+      </p>
+    </section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

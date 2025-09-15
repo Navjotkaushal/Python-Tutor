@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Functions</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+        <nav>
+            <h1>Python filter() Function</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            
+            </ul>
+        </nav>
+    </header>
+<main>
+    <section>
+        <h2>filter() in python</h2>
+        <p>
+            filter() function is used to extract elements from an iterable (like a list, tuple or set) that satisfy a given condition. It works by applying a function to each element and keeping only those for which function returns True.
+        </p>
+        <h3>Basic Example</h3>
+        <p>
+            This simple example shows how to keep only the words starting with the letter 'a' from a list of fruits.
+        </p>
+          <textarea class="auto-expand" id="code1" rows="5" cols="50">
+def starts_a(w):
+    return w.startswith("a")
+
+li = ["apple", "banana", "avocado", "cherry", "apricot"]
+res = filter(starts_a, li)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            <h3>Explanation:</h3>
+            <p>function starts_a checks if a word begins with 'a' and <code>filter()</code> applies this function to each fruit and returns only matching ones.</p>
+            <h3>Syntax</h3>
+            <div class="syntax-box">
+filter(function, iterable)
+            </div>
+            <h3>Parameters</h3>
+            <ul>
+                <li><b>function: </b>tests each element and if return, True - Keep the element, if False - Discard the element.</li>
+                <li><b>iterable: </b>any iterable(list, tuple, set, etc.).</li>
+            </ul>
+            <p><b>Return Value: </b>A filter object (an iterator), which can be converted into a list, tuples, set, etc.</p>
+            <h2>Examples of filter function</h2>
+            <p>
+                Let's explore some examples pf <code>filter()</code> function and see how it is used.
+            </p>
+    </section>
+    <section>
+    <h3>Example 1: Using filter() with a Named Function</h3>
+    <p>
+        This code defines a regular function to check if a number is even and then uses filter() to extract all even numbers from a list.
+    </p>
+     <textarea class="auto-expand" id="code2" rows="5" cols="50">
+def even(n):
+    return n % 2 == 0
+
+a = [1, 2, 3, 4, 5, 6]
+b = filter(even, a)
+print(list(b)) # Convert filter object to a list
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>even</b> function checks if a number is divisible by 2.</li>
+                <li><code>filter()</code> applies this function to each element in list <b>a</b> and returns only the even numbers.</li>
+                <li>The result is converted to a list for easy viewing.</li>
+            </ul>
+        <h3>Example 2: Using filter() with a Lambda Function</h3>
+        <p>
+            Instead of creating a separate named function, use a lambda function for concise code. Below code uses a lambda function with filter() to select even numbers from a list.
+        </p>
+        <textarea class="auto-expand" id="code3" rows="5" cols="50">
+a = [1, 2, 3, 4, 5, 6]
+b = filter(lambda x: x % 2 == 0, a)
+print(list(b))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                In this Example lambda functions is used with filter() and map() to first get even numbers from a list and then double them.
+            </p>
+            <textarea class="auto-expand" id="code4" rows="5" cols="50">
+a = [1, 2, 3, 4, 5, 6]
+b = filter(lambda x: x % 2 == 0, a)
+c = map(lambda x: x * 2, b)
+print(list(c))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>filter(lambda x: x % 2 == 0, a):</b> Selects only even numbers from the list ([2, 4, 6]).</li>
+                <li><b>map(lambda x: x * 2, b): </b>Doubles each of the filtered even numbers ([4, 8, 12]).</li>
+            </ul>
+            <h3>Example 4: Filtering Strings</h3>
+            <p>
+                Here, lambda function is used with filter() to keep only words that have more than 5 letters from a list of fruits.
+            </p>
+             <textarea class="auto-expand" id="code5" rows="5" cols="50">
+a = ["apple", "banana", "cherry", "kiwi", "grape"]
+b = filter(lambda w: len(w) > 5, a)
+print(list(b))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+            <h3>Example 5: Filtering with None (Truthiness Check)</h3>
+            <p>
+                This code uses <code>filter()</code> with None as the function to remove all falsy values (like empty strings, None and 0) from a list.
+            </p>
+              <textarea class="auto-expand" id="code6" rows="5" cols="50">
+L = ["apple", "", None, "banana", 0, "cherry"]
+A = filter(None, L)
+print(list(A))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                <b>filter(None, L) </b>removes all falsy values (empty string, None and 0) and keeps only truthy ones.
+            </p>
+</section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deque</title>
+    <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Deque in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>
+<main>
+    <section>
+        <h2>Deque in Python</h2>
+        <p>
+            A deque (double-ended queue) is a data structure that allows you to add and remove elements from both ends efficiently. It is part of the collections module in Python.</p>
+        <p>
+            Unlike normal queues (which usually follow First In, First Out), a deque supports both FIFO and LIFO operations. This makes it very flexible and useful in real-world applications like task scheduling, sliding window problems and real-time data processing.
+        </p>
+        <h3>Example</h3>
+          <textarea id="code1" class="auto-expand" rows="5" cols="60">
+from collections import deque 
+    
+# Declaring deque 
+de = deque(['name','age','DOB'])  
+    
+print(de)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250701150127717176/Deque.webp" alt="Deque Image" style="max-width: 100%; height: auto;">
+      <h2>Why do We Need deque</h2>
+      <ul>
+        <li>It supports O(1) time for adding/removing elements from both ends.</li>
+        <li>It is more efficient than lists for front-end operations.</li>
+        <li>It can function as both a queue (FIFO) and a stack (LIFO).</li>
+        <li>It is thread-safe for appending and popping from opposite ends.</li>
+        <li>It has a rich set of methods for various operations.</li>
+        <li>It is part of the standard library, so no external installation is needed.</li>
+        <li>It is highly optimized for performance.</li>
+      </ul>
+    </section>
+    <section>
+        <h2>Types of Restricted Deque Input</h2>
+        <ul>
+            <li><strong>Input Restricted Deque:</strong> In this type of deque, insertion is allowed at only one end (either front or rear), while deletion can be performed from both ends. This restriction makes it suitable for scenarios where you want to limit the addition of elements but still need the flexibility to remove them from either end.</li>
+            <li><strong>Output Restricted Deque:</strong> In this type of deque, deletion is allowed at only one end (either front or rear), while insertion can be performed at both ends. This restriction is useful in situations where you want to control the removal of elements but still need the ability to add them from either end.</li>
+        </ul>
+        <h3>Operation on deque</h3>
+        <p>Here are some common operations that can be performed on a deque:</p>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deque Operations</title>
+</head>
+<body>
+  <h2>Deque Operations and Time Complexity</h2>
+
+  <table>
+    <tr>
+      <th>Operation</th>
+      <th>Description</th>
+      <th>Time Complexity</th>
+    </tr>
+    <tr>
+      <td>append(x)</td>
+      <td>Adds x to the right end of the deque.</td>
+      <td>O(1)</td>
+    </tr>
+    <tr>
+      <td>appendleft(x)</td>
+      <td>Adds x to the left end of the deque.</td>
+      <td>O(1)</td>
+    </tr>
+    <tr>
+      <td>pop()</td>
+      <td>Removes and returns an element from the right end of the deque.</td>
+      <td>O(1)</td>
+    </tr>
+    <tr>
+      <td>popleft()</td>
+      <td>Removes and returns an element from the left end of the deque.</td>
+      <td>O(1)</td>
+    </tr>
+    <tr>
+      <td>extend(iterable)</td>
+      <td>Adds all elements from iterable to the right end of the deque.</td>
+      <td>O(k)</td>
+    </tr>
+    <tr>
+      <td>extendleft(iterable)</td>
+      <td>Adds all elements from iterable to the left end of the deque (reversed order).</td>
+      <td>O(k)</td>
+    </tr>
+    <tr>
+      <td>remove(value)</td>
+      <td>Removes the first occurrence of value from the deque. Raises ValueError if not found.</td>
+      <td>O(n)</td>
+    </tr>
+    <tr>
+      <td>rotate(n)</td>
+      <td>Rotates the deque n steps to the right. If n is negative, rotates to the left.</td>
+      <td>O(k)</td>
+    </tr>
+    <tr>
+      <td>clear()</td>
+      <td>Removes all elements from the deque.</td>
+      <td>O(n)</td>
+    </tr>
+    <tr>
+      <td>count(value)</td>
+      <td>Counts the number of occurrences of value in the deque.</td>
+      <td>O(n)</td>
+    </tr>
+    <tr>
+      <td>index(value)</td>
+      <td>Returns the index of the first occurrence of value in the deque. Raises ValueError if not found.</td>
+      <td>O(n)</td>
+    </tr>
+    <tr>
+      <td>reverse()</td>
+      <td>Reverses the elements of the deque in place.</td>
+      <td>O(n)</td>
+    </tr>
+  </table>
+    </section>
+    <section>
+        <h2>Appending and Deleting Dequeue Items</h2>
+        <ul>
+            <li><strong>append(x): </strong>Adds c to the right end of the deque.</li>
+            <li><strong>appendleft(x): </strong>Adds c to the left end of the deque.</li>
+            <li><strong>pop(): </strong>Removes and returns an element from the
+                right end of the deque.</li>
+            <li><strong>popleft(): </strong>Removes and returns an element from the
+                left end of the deque.</li>
+            <li><strong>extend(iterable): </strong>Adds all elements from iterable to the
+                right end of the deque.</li>
+            <li><strong>extendleft(iterable): </strong>Adds all elements from iterable to the
+                left end of the deque (reversed order).</li>
+            <li><strong>remove(value): </strong>Removes the first occurrence of value from
+                the deque. Raises ValueError if not found.</li>
+            <li><strong>rotate(n): </strong>Rotates the deque n steps to the right. If n
+                is negative, rotates to the left.</li>
+            <li><strong>clear(): </strong>Removes all elements from the deque.</li>
+            <li><strong>count(value): </strong>Counts the number of occurrences of value
+                in the deque.</li>
+            <li><strong>index(value): </strong>Returns the index of the first occurrence of
+                value in the deque. Raises ValueError if not found.</li>
+            <li><strong>reverse(): </strong>Reverses the elements of the deque in place.</li>   
+        </ul>
+        <h3>Example</h3>
+            <textarea id="code2" class="auto-expand" rows="5" cols="60">    
+from collections import deque
+
+dq = deque([10, 20, 30])
+
+# Add elements to the right
+dq.append(40)  
+
+# Add elements to the left
+dq.appendleft(5)  
+
+# extend(iterable)
+dq.extend([50, 60, 70]) 
+print("After extend([50, 60, 70]):", dq)
+
+# extendleft(iterable)
+dq.extendleft([0, 5])  
+print("After extendleft([0, 5]):", dq)
+
+# remove method
+dq.remove(20)
+print("After remove(20):", dq)
+
+# Remove elements from the right
+dq.pop()
+
+# Remove elements from the left
+dq.popleft()  
+
+print("After pop and popleft:", dq)
+
+# clear() - Removes all elements from the deque
+dq.clear()  # deque: []
+print("After clear():", dq)
+            </textarea><br>
+        <button class="run-button" onclick="runPython('code2','output2')">Run Code</button> 
+        <h2>Output</h2><pre id="output2"></pre>
+        <h2>Accessing Item and length of Deque</h2>
+        <ul>
+            <li><strong>Accessing Items:</strong> You can access elements in a deque using indexing, similar to lists. For example, dq[0] gives you the first element, and dq[-1] gives you the last element.</li>
+            <li><strong>Length of Deque:</strong> You can find the number of elements in a deque using the len() function. For example, len(dq) returns the number of elements in the deque.</li>
+        </ul>
+        <h3>Example</h3>
+          <textarea id="code3" class="auto-expand" rows="5" cols="60">
+import collections
+
+dq = collections.deque([1, 2, 3, 3, 4, 2, 4])
+
+# Accessing elements by index
+print(dq[0])  
+print(dq[-1]) 
+
+# Finding the length of the deque
+print(len(dq))
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code3','output3')">Run Code</button> 
+        <h2>Output</h2><pre id="output3"></pre>
+        <h3>Count, Rotation and Reversal of a deque</h3>
+        <ul>
+            <li><strong>Count:</strong> The count(value) method returns the number of occurrences of value in the deque. For example, dq.count(3) will return how many times 3 appears in the deque.</li>
+            <li><strong>Rotation:</strong> The rotate(n) method rotates the deque n steps to the right. If n is negative, it rotates to the left. For example, dq.rotate(2) will move the last two elements to the front.</li>
+            <li><strong>Reversal:</strong> The reverse() method reverses the elements of the deque in place. For example, dq.reverse() will reverse the order of elements in the deque.</li>
+        </ul>
+        <h3>Example</h3>
+          <textarea id="code4" class="auto-expand" rows="5" cols="60">  
+from collections import deque
+
+# Create a deque
+dq = deque([10, 20, 30, 40, 50, 20, 30, 20])
+
+# 1. Counting occurrences of a value
+print(dq.count(20))  # Occurrences of 20
+print(dq.count(30))  # Occurrences of 30
+
+# 2. Rotating the deque
+dq.rotate(2)  # Rotate the deque 2 steps to the right
+print(dq)
+
+dq.rotate(-3)  # Rotate the deque 3 steps to the left
+print(dq)
+
+# 3. Reversing the deque
+dq.reverse()  # Reverse the deque
+print(dq)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code4','output4')">Run Code</button> 
+        <h2>Output</h2><pre id="output4"></pre>
+    </section>
+</main>
+</body>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First-Class Functions</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body>
+     <header>
+        <nav>
+            <h1>First Class functions in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <h1>First Class functions in Python</h1>
+    <main>
+        <section>
+            <p>
+                In Python, functions are treated as first-class objects. This means they can be used just like numbers, strings, or any other variable. You can:
+            </p>
+            <ul>
+                <li>Assign functions to variables.</li>
+                <li>Pass them as arguments to other functions.</li>
+                <li>Return them from functions.</li>
+                <li>Store them in data structures such as lists or dictionaries.</li>
+            </ul>
+            <p>
+                This ability allows you to write reusable, modular and powerful code.
+            </p>
+        </section>
+        <section>
+            <h2>Characterstics of First-Class Functions</h2>
+            <p>
+                Functions in Python have the following important characteristics. Let’s see them one by one with examples:
+            </p>
+            <h3>1. Assigning Functions to Variables</h3>
+            <p>
+                We can assign a function to a variable and use the variable to call the function.
+            </p>
+            <h3>Example:</h3>
+            <textarea class="auto-expand" id="code1" rows="5" cols="60">
+def msg(name):
+    return f"Hello, {name}!"
+
+# Assigning the function to a variable
+f = msg
+
+# Calling the function using the variable
+print(f("Emma"))
+                </textarea>
+                <br>
+                <button class="run-button" onclick="runPython('code1', 'output1')">Run Code</button>
+                <h2>Output</h2>
+                <pre id="output1"></pre>
+                <h3>Explanation:</h3>
+                <ul>
+                    <li>The function msg is assigned to the variable f.</li>
+                    <li>Now f can be used to call msg, showing that functions behave like variables.</li>
+                </ul>
+                <h3>Passing Functions as Arguments</h3>
+                <p>
+                    Functions can be passed as arguments to other functions, enabling higher-order functions.
+                </p>
+                <h3>Example</h3>
+                <textarea class="auto-expand" id="code2" rows="5" cols="60">
+def msg(name):
+    return f"Hello, {name}!"
+
+def fun1(fun2, name):
+    return fun2(name)
+
+# Passing the msg function as an argument
+print(fun1(msg, "Alex"))
+                    </textarea>
+                    <br>
+                    <button class="run-button" onclick="runPython('code2', 'output2')">Run Code</button>
+                    <h2>Output</h2>
+                    <pre id="output2"></pre>
+                    <h3>Explanation:</h3>
+                    <ul>
+                        <li>The function func1 takes another function <code>(fun2)</code> as input.</li>
+                        <li>msg is passed to fun1, which then calls it with "Alex".</li>
+
+                    </ul>
+                    <h3>3. Returning Functions from Other Functions.</h3>
+                    <p>
+                        A function can return another function, allowing for the creation of function factories.
+                    </p>
+                    <h3>Example</h3>
+                    <textarea class="auto-expand" id="code3" rows="5" cols="60">
+def fun1(msg):
+    def fun2():
+        return f"Message: {msg}"
+    return fun2
+
+# Getting the inner function
+func = fun1("Hello, World!")
+print(func())
+                    </textarea>
+                    <br>
+                    <button class="run-button" onclick="runPython('code3', 'output3')">Run Code</button>
+                    <h2>Output</h2>
+                    <pre id="output3"></pre>
+                    <h3>Explanation:</h3>
+                    <ul>
+                        <li>The function fun1 defines another function fun2 and returns it.</li>
+                        <li>func stores the returned function fun2, which can be executed later.</li>
+                    </ul>
+                    <h3>4. Storing Functions in Data Structures</h3>
+                    <p>
+                        Functions can be stored in data structures like lists or dictionaries.
+                    </p>
+                    <h3>Example</h3>
+                    <textarea class="auto-expand" id="code4" rows="5" cols="60">
+def add(x, y):
+    return x + y
+
+def subtract(x, y):
+    return x - y
+
+# Storing functions in a dictionary
+d = {
+    "add": add,
+    "subtract": subtract
+}
+
+# Calling functions from the dictionary
+print(d["add"](5, 3))       
+print(d["subtract"](5, 3))
+                    </textarea>
+                    <br>
+                    <button class="run-button" onclick="runPython('code4', 'output4')">Run Code</button>
+                    <h2>Output</h2>
+                    <pre id="output4"></pre>
+                    <h3>Explanation:</h3>
+                    <ul>
+                        <li>Functions add and subtract are stored in a dictionary.</li>
+                        <li>They are accessed using their Keys and executed directly.</li>
+                    </ul>
+        </section>
+    </main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

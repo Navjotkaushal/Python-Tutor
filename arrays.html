@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arrays in Python</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Arrays in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Introduction to Arrays</h2>
+      <p>
+        Python's built-in lists are flexible and used like arrays in many cases. The <code>array</code> module provides compact, typed arrays for numeric data.
+        For heavy numeric computing, NumPy arrays are recommended (brief mention below).
+      </p>
+      <ul>
+        <li><strong>array module:</strong> Efficient storage of basic C-style data types (ints, floats, chars).</li>
+        <li><strong>NumPy arrays:</strong> Powerful multidimensional arrays with many math functions (external package).</li>
+        <li><strong>Lists vs Arrays:</strong> Lists can hold mixed types and are more flexible; arrays are for homogeneous data and memory efficiency.</li>
+      </ul>
+      <div class="note-box"><i><strong>Note:</strong> Use <code>array</code> when you need memory-efficient homogeneous arrays; otherwise prefer lists for general use.</i></div><br>
+
+      <textarea id="code1" class="auto-expand" rows="5" cols="60">
+a = [1, "Hello", [3.14, "world"]]
+a.append(2)  # Add an integer to the end
+print(a)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <div class="note-box"><strong>Note : </strong>Python does not have built-in array support in the same way that languages like C and Java do, but it provides something similar through the array module for storing elements of a single type.</div>
+      <h2>NumPy Arrays</h2>
+      <p>NumPy is a powerful library for numerical computing in Python, providing support for large, multi-dimensional arrays and matrices along with a collection of mathematical functions to operate on these arrays.</p>
+      <h3>Key Features:</h3>
+      <ul>
+        <li>Efficient storage and manipulation of large datasets.</li>
+        <li>Support for multi-dimensional arrays (matrices).</li>
+        <li>Vectorized operations for performance.</li>
+        <li>Extensive mathematical functions and linear algebra capabilities.</li>
+        <li>Integration with other scientific computing libraries.</li>
+      </ul>
+      <textarea id="code_numpy1" class="auto-expand" rows="5" cols="60">
+import numpy as np
+a = np.array([1, 2, 3, 4])
+
+# Element-wise operations
+print(a * 2)  
+
+# Multi-dimensional array
+res = np.array([[1, 2], [3, 4]])
+print(res * 2)
+        </textarea>
+        <button class="run-button" onclick="runPython('code_numpy1','output_numpy1')">Run Code</button>
+        <h2>Output</h2><pre id="output_numpy1"></pre>
+        <div class="note-box"><strong>Note: </strong>hoose NumPy arrays for scientific computing, where you need to handle complex operations or work with multi-dimensional data.
+      </div>
+      <h2>Python Arrays</h2>
+      <p>The <code>array</code> module provides an array() object that is like a list but stores only homogeneous data types (all elements must be of the same type).</p>
+      <h3>Example:</h3>
+      <textarea id="code_array1" class="auto-expand" rows="5" cols="60">
+import array as arr
+a = arr.array('i', [1, 2, 3])
+
+# accessing First Araay
+print(a[0])
+
+# adding element to array
+a.append(5)
+print(a)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code_array1','output_array1')">Run Code</button>
+      <h2>Output</h2><pre id="output_array1"></pre>
+      <h2>Create an Array in Python</h2>
+      <p>
+        Array in Python can be created by importing an array module. array( data_type , value_list ) is used to create array in Python with data type and value list specified in its arguments.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code_array2" class="auto-expand" rows="5" cols="60">
+import array as arr
+a = arr.array('i', [1, 2, 3])
+
+for i in range(0, 3):
+    print(a[i], end=" ")
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code_array2','output_array2')">Run Code</button>
+      <h2>Output</h2><pre id="output_array2"></pre>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250719165045791029/2.webp" alt="Array Example Image" style="max-width:100%;height:auto;">
+    </section>
+
+    <section>
+      <h2>adding Elements tp an Array</h2>
+      <p>
+        Elements can be added to the Python Array by using built-in insert() function. Insert is used to insert one or more data elements into an array. Based on the requirement, a new element can be added at the beginning, end, or any given index of array. append() is also used to add the value mentioned in its arguments at the end of the Python array.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+import array as arr
+a = arr.array('i', [1, 2, 3])
+print(*a)
+
+a.insert(1, 4)  # Insert 4 at index 1
+print(*a)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <div class="note-box"><strong>Note : </strong>In the above code, we have created an array of integers and added a new element 4 at index 1 using insert() function.</div>
+      <h2>Accessing Array Items</h2>
+      <p>
+        In order to access the array items refer to the index number. Use the index operator [ ] to access an item in a array in Python. The index must be an integer.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code4" class="auto-expand" rows="5" cols="60">
+import array as arr
+a = arr.array('i', [1, 2, 3, 4, 5, 6])
+
+print(a[0])
+print(a[3])
+
+b = arr.array('d', [2.5, 3.2, 3.3])
+print(b[1])
+print(b[2])
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h2>Removing Elements from the Array</h2>
+      <p>
+        Elements can be removed from the Python array by using built-in remove() function. It will raise an Error if element doesn’t exist. Remove() method only removes the first occurrence of the searched element. To remove range of elements, we can use an iterator.
+      </p>
+      <p>
+        pop() function can also be used to remove and return an element from the array. By default it removes only the last element of the array. To remove element from a specific position, index of that item is passed as an argument to pop() method.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code5" class="auto-expand" rows="5" cols="60">
+import array
+a = array.array('i', [1, 2, 3, 1, 5])
+
+# remove first occurance of 1
+a.remove(1)
+print(a)
+
+# remove item at index 2
+a.pop(2)
+print(a)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h2>Slicing of an Array</h2>
+      <p>
+        In Python array, there are multiple ways to print the whole array with all the elements, but to print a specific range of elements from the array, we use Slice operation .
+      </p>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250719165315761058/1.webp" alt="code" style="max-width:100%;height:auto;">
+      <ul>
+        <li>Elements from begininng to a range use [:Index]</li>
+        <li>Elements from end to use[:-Index]</li>
+        <li>Elements from specific Index till the end use [Index:]</li>
+        <li>Elements within a range, use [Start Index:End Index]</li>
+        <li>Print complete List, use[:]</li>
+        <li>For Reverse list, use[::-1]</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code6" class="auto-expand" rows="5" cols="60">
+import array as arr
+a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+b = arr.array('i', a)
+
+res = a[3:8]
+print(res)
+
+res = a[5:]
+print(res)
+
+res = a[:]
+print(res)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h2>Searching Element in a Array</h2>
+      <p>
+        In order to search an element in a array, we can use index() function. It returns the index of first occurrence of the searched element. If element doesn’t exist, it raises an Error.</p>
+      <h3>Example</h3>
+      <textarea id="code7" class="auto-expand" rows="5" cols="60">
+import array
+a = array.array('i', [1, 2, 3, 1, 2, 5])
+
+# index of 1st occurrence of 2
+print(a.index(2))
+
+# index of 1st occurrence of 1
+print(a.index(1))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h2>Updating Elements in a Array</h2>
+      <p>
+        In order to update an element in a array, refer to the index number. Use the index operator [ ] to update an item in a array in Python. The index must be an integer.</p>
+      <h3>Example</h3>
+      <textarea id="code8" class="auto-expand" rows="5" cols="60">
+import array
+a = array.array('i', [1, 2, 3, 1, 2, 5])
+
+# update item at index 2
+a[2] = 6
+print(a)
+
+# update item at index 4
+a[4] = 8
+print(a)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2><pre id="output8"></pre>
+    </section>
+    <section>
+      <h2>Different Operations on Python Arrays</h2>
+      <h3>Counting Elements in an Array</h3>
+      <p>
+        count() function is used to count the occurrences of an element in a array. It returns the total number of occurrences of the searched element.</p>
+      <h3>Example</h3>
+      <textarea id="code9" class="auto-expand" rows="5" cols="60">
+import array
+a = array.array('i', [1, 2, 3, 4, 2, 5, 2])
+
+count = a.count(2)
+print(count)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+      <h2>Output</h2><pre id="output9"></pre>
+      <h3>Reversing Elements in an Array</h3>
+      <p>
+        reverse() function is used to reverse the elements of a array. It doesn’t take any argument and reverses the original array.</p></section>
+      <h3>Example</h3>
+      <textarea id="code10" class="auto-expand" rows="5" cols="60">
+import array
+a = array.array('i', [1, 2, 3, 4, 5])
+
+a.reverse()
+print(*a)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+      <h2>Output</h2><pre id="output10"></pre>
+      <h3>Extend Element from Array</h3>
+      <p>
+        extend() function is used to add multiple elements to the end of a array. It takes a single argument, which is an iterable (like list, tuple, or another array) containing the elements to be added.</p>
+      <h3>Example</h3>
+      <textarea id="code11" class="auto-expand" rows="5" cols="60">
+import array as arr 
+a = arr.array('i', [1, 2, 3,4,5])
+
+a.extend([6,7,8,9,10])
+print(a)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+      <h2>Output</h2><pre id="output11"></pre>
+ <h2>Recommended Problems</h2>
+    <ul>
+      <li>Implement moving average using array or NumPy array.</li>
+      <li>Convert a list of floats to typed array with correct typecode.</li>
+      <li>Read binary data into array and parse values (byte-level).</li>
+    </ul>
+  </section>
+  </main>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

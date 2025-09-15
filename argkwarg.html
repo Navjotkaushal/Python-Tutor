@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>*args and **kwargs in Function</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+        <nav>
+            <h1>*args and **kwargs in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+        <h2>*args and **kwargs in Python</h2>
+        <p>
+            In Python, *args and **kwargs are used to allow functions to accept an arbitrary number of arguments. These features provide great flexibility when designing functions that need to handle a varying number of inputs.<br><br>
+            Let's see an example to understand it.
+        </p>
+        <p>
+            <b>Example: </b>This example shows how *args collects multiple positional arguments into a tuple and how **kwargs collects keyword arguments into a dictionary.
+        </p>
+         <textarea id = 'code1' class="auto-expand" rows = '5' cols = '50'>
+# *args example
+def fun(*args):
+    return sum(args)
+
+print(fun(5, 10, 15))   
+
+# **kwargs example
+def fun(**kwargs):
+    for k, val in kwargs.items():
+        print(k, val)
+
+fun(a=1, b=2, c=3)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            </section>
+            <section>
+                <h2>Symbols for Handling Variable Arguments</h2>
+                <p>Python provides two special synbols for passing variable numbers of arguments"</p>
+                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250830125445580079/symbols_for_handling_variable_arguments.webp" alt = "argkwarg">
+                <ul>
+                    <li><b>*args: </b>Non-Keyword (positional) arguments</li>
+                    <li><b>**kwargs: </b>Keyword arguments</li>
+                </ul>
+                <div class="note-box">
+                    <strong>Note: </strong>“We use the "wildcard" or "*" notation like this - *args OR **kwargs - as our function's argument when we have doubts about the number of  arguments we should pass in a function.” 
+                </div>
+            </section>
+            <section>
+                <h2>Non-Keyword arguments (*args)</h2>
+                <p>
+                    The special syntax *args allows us to pass any number of positional (non-keyword) arguments to a function. These arguments are collected into a tuple, which means we can loop through them or use them with built-in functions.<br><br>
+                    This is useful when you don’t know in advance how many values will be passed.
+                </p>
+                <p><b>Example 1:</b> This example shows how *args can collect multiple values and let us iterate through them.</p>
+                 <textarea id = 'code2' class="auto-expand" rows = '5' cols = '50'>
+def myFun(*argv):
+    for arg in argv:
+        print(arg)
+
+myFun('Hello', 'Welcome', 'to', 'Python Tutor')
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>def myFun(*argv): </b>Defines a function that accepts any number of positional arguments.</li>
+                <li><b>for arg in argv</b>Loops through the tuple of arguments.</li>
+            </ul>
+            <p><b>Example 2: </b>Here we use *args to multiply any number of values.</p>
+            <textarea id = 'code3' class="auto-expand" rows = '5' cols = '50'>
+def multiply(*args):
+    result = 1
+    for num in args:
+        result *= num
+    return result
+
+print(multiply(2, 3, 4))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>def multiply(*args): </b>Accepts multiple numbers as input.</li>
+                <li><b>result = 1: </b>Initialize result to 1 (since we are multiplying).</li>
+                <li><b>for num in args: </b>Loop through all arguments.</li>
+                <li><b>result *= num: </b>Multiply each number with result.</li>
+                </ul>
+                <h2>Keyword Arguments (**kwargs)</h2>
+                <p>
+                    The special syntax **kwargs allows us to pass any number of keyword arguments (arguments in the form key=value). These arguments are collected into a dictionary, where:
+                </p>
+                <ul>
+                    <li>keys = Argument names</li>
+                    <li>Values = Argument Values</li>
+                </ul>
+                <p>
+                    This is useful when you want your function to accept flexible, named inputs.
+                </p>
+                <p><b>Example 1:</b>This example shows how **kwargs stores arguments in a dictionary.</p>
+                 <textarea id = 'code4' class="auto-expand" rows = '5' cols = '50'>
+def fun(**kwargs):
+    for k, val in kwargs.items():
+        print(k, "=", val)
+
+fun(s1='Python', s2='is', s3='Awesome')
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+            </section>
+            <section>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>def fun(**kwargs): </b>Defines a function that accepts any number of keyword arguments.</li>
+                <li><b>kwargs.items(): </b>Returns key-value pairs from the dictionary.</li>
+            </ul>
+            <p>
+                <b>Example 2: </b>Here we use **kwargs to create a formatted string from the arguments.
+            </p>
+            <textarea id = 'code5' class="auto-expand" rows = '5' cols = '50'>
+def introduce(**kwargs):
+    details = []
+    for k, v in kwargs.items():
+        details.append(k + ": " + str(v))
+    return ", ".join(details)
+
+print(introduce(Name="Alice", Age=25, City="New York"))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>def introduce(**kwargs): </b>Accepts flexible keyword arguments.</li>
+                <li><b>for k, v in kwargs.items(): </b>Loop through each key-value pair.</li>
+                <li><b>details.append(k + ":" + str(v)): </b>format each pair as key: value and add to list.</li>
+                <li><b>",".join(details): </b>join list items into a single string separated by commas.</li>
+            </ul>
+            </section>
+            <section>
+                <h2>Using both *args and **kwargs</h2>
+                <p>
+                    We can also combine *args and **kwargs in the same function. This way, the function can accept both positional and keyword arguments at once.
+                </p>
+                <h3>Example:</h3>
+                <textarea id = 'code6' class="auto-expand" rows = '5' cols = '50'>
+def student_info(*args, **kwargs):
+    print("Subjects:", args)        # Positional arguments
+    print("Details:", kwargs)       # Keyword arguments
+
+# Passing subjects as *args and details as **kwargs
+student_info("Math", "Science", "English", Name="Alice", Age=20, City="New York")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>*args: </b>Collects positional arguments into a tuple.</li>
+                <li><b>**kwargs: </b>Collects keyword arguments into a dictionary.</li>
+            </ul>
+            </section>
+    </main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

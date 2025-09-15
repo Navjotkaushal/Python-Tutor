@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Python Uses 'Self' as Default Argument</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Why Python Uses 'Self' as Default Argument</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+        <h2>Understanding 'self' in Python Classes</h2>
+        <p>
+            In Python, when defining methods inside a class, first parameter is always self. It is not a keyword, but a naming convention that plays a key role in Python’s object-oriented programming.
+        </p>
+        <p>
+            The self parameter represents instance of the class itself, allowing you to access and modify its attributes and methods.
+        </p>
+        <p>
+            <b>Example:</b> This example shows how self is used to store data in an object and access it through methods.
+        </p>
+        <textarea id = 'code1' class="auto-expand" rows = '5' cols = '50'>
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand  # Set instance attribute
+        self.model = model  # Set instance attribute
+
+    def display(self):
+        return self.brand, self.model
+
+# Create an instance of Car
+car1 = Car("Toyota", "Corolla")
+
+# Call the display method
+print(car1.display())
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li>The __init__ method initializes the object's attributes using self to refer to the instance.</li>
+                <li>The <code>display() </code>method uses self to access the instance's attributes and return their values.</li>
+                <li>When we create an instance of Car (car1), we can call its methods and access its data through self.</li>
+            </ul>
+            <p>
+                Now, Let's understand why python uses self.
+            </p>
+            </section>
+            <section>
+                <h2>Why use Self?</h2>
+                <p>
+                    The main reason Python uses self is to make object-oriented programming explicit rather than implicit. By requiring the instance of the class as the first parameter, Python ensures:
+                </p>
+                <ul>
+                    <li><b>Clarity: </b>Following Python’s “explicit is better than implicit” rule, it makes code easier to read.</li>
+                    <li><b>Flexibility: </b>You can use any name (like this), but self is the standard.</li>
+                    <li><b>Consistency: </b>Keeps all methods uniform across classes.</li>
+                </ul>
+                <h3>Why Not Implicit?</h3>
+                <p>
+                    Unlike some other programming languages, Python doesn’t hide this reference automatically. This makes it clear and unambiguous that the method is operating on an instance of the class, which improves readability and avoids confusion (especially in inheritance).
+                </p>
+                <h2>Examples</h2>
+                <h3>Example 1: Object Initialization & Method Invocation</h3>
+                <p>
+                    In this example, self is used to initialize an object’s topic and access it inside a method.
+                </p>
+                <textarea id = 'code2' class="auto-expand" rows = '5' cols = '50'>
+class gfg:
+    def __init__(self, topic):
+        self._topic = topic  # Store parameter value in instance variable
+
+    def topic(self):
+        print("Topic:", self._topic)  # Access the renamed variable
+
+# Creating an instance of gfg
+ins = gfg("Python")
+
+# Calling the topic method
+ins.topic()
+                    </textarea>
+                    <br>
+                    <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+                    <h2>Output</h2>
+                    <pre id="output2"></pre>
+                    <h3>Explanation</h3>
+                    <ul>
+                        <li><b>self._topic = topic</b>assigns "Python" to the instance ins.</li>
+                        <li>Inside <b>topic(), self._topic </b>refers to that stored value (Python automatically provides self when you call ins.topic()).</li>
+                    </ul>
+                    <h3>Example 2: Circle Class for Area Calculation</h3>
+                    <p>
+                        This example shows how self is used to access attributes of the correct instance while performing calculations.
+                    </p>
+                    <textarea id = 'code3' class="auto-expand" rows = '5' cols = '50'>
+class Circle:
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        a = 3.14 * self.r ** 2
+        return a
+
+# Creating an instance of Circle
+ins = Circle(5)
+
+# Calling the area method
+print("Area of the circle:", ins.area())
+                        </textarea>
+                        <br>
+                        <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+                        <h2>Output</h2> 
+                        <pre id="output3"></pre>
+                        <h3>Explanation:</h3>
+                        <ul>
+                            <li><b>self.r = r</b>assigns 5 as the radius of the circle instance ins.</li>
+                            <li>Inside <b><code>area(), self.r</code></b> ensures radius belongs to that specific circle (Python automatically provides self).</li>
+                            <li>This way, even if we create multiple circles with different radii, each object uses its own value of self.r.</li>
+                        </ul>
+            </section>
+    </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

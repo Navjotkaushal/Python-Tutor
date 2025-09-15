@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory Management</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Python Directory Management</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header> 
+  <main>
+    <section>
+      <h2>Python Directory Management</h2>
+      <p>
+        Python Directory Management refers to creating, deleting, navigating, renaming, and listing directories programmatically. Python makes this easier using built-in modules like os, os.path, pathlib and shutil, all of which provide cross-platform support.
+      </p>
+      <h2>Why do we need Directory Management?</h2>
+      <ul>
+        <li>Automates common folder operations (create, delete, rename, navigate) and helps in organizing files into structured workflows.</li>
+        <li>Works consistently across operating systems (Windows, Linux, macOS) using built-in modules.</li>
+        <li>Enables dynamic control over the working directory and supports nested folder handling.</li>
+      </ul>
+      <h2>os and os.path module</h2>
+      <p>
+        os module provides functions to interact with the operating system, such as managing directories, files, processes and environment variables. It is cross-platform and adapts to the underlying OS (e.g., Windows, Linux, macOS).
+      </p>
+      <h2>Creating a new Directory</h2>
+      <p>
+        Sometimes your program needs to create folders on the fly to store files or organize data. Python makes this easy with os.mkdir() for a single folder and os.makedirs() for creating nested directories in one go.
+      </p>
+      <ul>
+        <li><strong>os.mkdir(path): </strong>Creates a single directory at the specified path (error if it already exists).</li>
+        <li><strong>os.makedirs(path): </strong>Creates a directory along with any missing parent directories.</li>
+      </ul>
+      <p><strong>Example: </strong>This code creates one simple directory and one nested directory.</p>
+        <textarea id="code1" class="auto-expand" rows="5" cols="60">
+import os
+os.mkdir("my_directory")  # single directory
+os.makedirs("parent_directory/child_directory")  # nested directories
+      </textarea><br>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>os.mkdir(:my_directory"): </strong>makes a folder in the current location.</li>
+        <li><strong>os.makedirs(): </strong>creates both parent_directory and child_directory if they don’t already exist.</li>
+      </ul>
+      <h2>Getting Current Working Directory (CWD)</h2>
+      <p>
+        When working with relative paths, it’s important to know the folder where your Python script is running. Python provides two functions for this:
+      </p>
+      <ul>
+        <li><strong>os.getcwd(): </strong>Returns the current directory as a normal string.</li>
+        <li><strong>os.getcwdb(): </strong>Returns the same path as a byte string.</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>This code prints the current working directory in two formats.
+      </p>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+import os
+print("String format :", os.getcwd())
+print("Byte string format :", os.getcwdb())
+      </textarea><br>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>os.getcwd(): </strong>returns directory as a human-readable string.</li>
+        <li><strong>os.getcwdb(): </strong>returns the same path but in raw byte format.</li>
+      </ul>
+      <h2>Renaming a directory</h2>
+      <p>
+        Sometimes you may need to change a folder’s name or move it into a different location. Python provides:
+      </p>
+      <ul>
+        <li><strong>os.rename(src, dst): </strong>Renames or moves a file/directory.</li>
+        <li><strong>os.rename(src, dst): </strong>Same as above, but also creates any missing intermediate directories in the path.</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>This code shows both simple renaming and renaming with path changes.
+      </p>
+       <textarea id="code3" class="auto-expand" rows="5" cols="60">
+import os
+
+# Simple rename
+os.rename("my_directory", "renamed_directory")
+
+# Rename and create missing parent directories if needed
+os.renames("old_dir", "new_parent/new_child/renamed_directory")
+      </textarea><br>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>os.rename() changes the name of a file or directory. If "my_directory" exists, it's renamed to "renamed_directory".</li>
+        <li>os.renames() renames the directory and also creates any missing intermediate directories in the destination path.</li>
+      </ul>
+      <h2>Changing Current Working Directory (CWD)</h2>
+      <p>
+        You can change where your script is working from. This helps when you want to run file operations inside a specific folder. os.chdir(path): Changes the working directory to the given path.
+      </p>
+      <p>
+        <strong>Example: </strong>This code shows the directory before and after changing it.
+      </p>
+       <textarea id="code4" class="auto-expand" rows="5" cols="60">
+import os
+
+# Simple rename
+os.rename("my_directory", "renamed_directory")
+
+# Rename and create missing parent directories if needed
+os.renames("old_dir", "new_parent/new_child/renamed_directory")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>os.getcwd() confirms the working directory before and after the change.</li>
+        <li>os.chdir() changes the current working directory to /home/nav/Desktop/.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Listing Files in a Directory</h2>
+      <p>
+        You can get the names of all files and folders inside a directory.
+      </p>
+      <ul>
+        <li><strong>os.listdir(path): </strong>Lists all files and subdirectories in the given path (non-recursive).</li>
+        <li>For recursive listing, use os.walk().</li>
+      </ul>
+      <p>
+        <strong>Example: </strong> This code lists everything in the current directory.
+      </p>
+       <textarea id="code5" class="auto-expand" rows="5" cols="60">
+import os
+print("Files in CWD are :", os.listdir(os.getcwd()))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        os.listdir() lists all files and folders in the current working directory (os.getcwd()).
+      </p>
+      <h2>Removing a directory</h2>
+      <p>
+        Directories can be removed, but methods differ depending on whether they are empty or contain files.
+      </p>
+      <ul>
+        <li><strong>os.rmdir(path): </strong>Removes an empty directory.</li>
+        <li>,<strong>>shutil.remove(path): </strong>Removes a directory and all its contents (use with caution).</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>This code checks if a directory is empty before deleting it.
+      </p>
+       <textarea id="code6" class="auto-expand" rows="5" cols="60">
+import os
+dir_path = "k:/files"
+if not os.listdir(dir_path):
+    os.rmdir(dir_path)
+    print("Directory removed successfully")
+else:
+    print("Error! Directory not empty.")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Checks if the directory 'k:/files' is empty using os.listdir(dir_path).</li>
+        <li>If it is empty, removes it using os.rmdir(); otherwise, prints an error message.</li>
+      </ul>
+      <h2>Check Whether it is a Directory</h2>
+      <p>
+        Before performing operations, it’s good practice to confirm if a given path is actually a directory. os.path.isdir(path) Returns True if the path is a directory, else False.
+      </p>
+      <p>
+        ><strong>>Example: </strong>This code checks two paths to see if they are directories.
+      </p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+import os
+
+cwd = '/'
+print(os.path.isdir(cwd))  # True if cwd is a directory
+
+other = 'K:/'
+print(os.path.isdir(other))  # Checks another directory
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h2>Working with Directories using pathlib</h2>
+      <p>
+        pathlib is a modern, object-oriented alternative to os and os.path. It makes code cleaner and easier to read.
+      </p>
+      <ul>
+        <li><strong>Path().mkdir(): </strong>Creates a directory.</li>
+        <li><strong>Path().iterdir(): </strong>Lists files/folders in a directory.</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>This code creates a folder and lists files in the current directory.
+      </p>
+         <textarea id="code8" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+Path("my_new_dir").mkdir(exist_ok=True)
+for file in Path(".").iterdir():
+    print(file)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2><pre id="output8"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Path("my_new_dir").mkdir(exist_ok=True) creates the folder if it doesn’t already exist.</li>
+        <li>Path(".").iterdir() lists all files and directories in the current working directory.</li>
+      </ul>
+      <h2>Get Size of the Directory</h2>
+      <p>
+        To calculate the size of a directory, you need to add up the sizes of all its files (recursively).
+      </p>
+      <ul>
+        <li><strong>os.path.getsize(path): </strong>Returns size of a file in bytes.</li>
+        <li><strong>os.walk(path): </strong>Iterates through all subfolders and files.</li>
+      </ul>
+      <p>
+        <strong>
+          Example: 
+        </strong>This code computes the total size of the current directory.
+      </p>
+         <textarea id="code9" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+Path("my_new_dir").mkdir(exist_ok=True)
+for file in Path(".").iterdir():
+    print(file)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+      <h2>Output</h2><pre id="output9"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        os.walk() iterates through all files in the directory tree and os.path.getsize() adds up their sizes, giving the total size of contents.
+      </p>
+      <h2>Getting Access and Modification Times</h2>
+      <p>
+        Let’s explore how to retrieve the last access and modification times of files or directories in Python. This is useful for tracking file usage, backups or system monitoring tasks.
+      </p>
+      <ul>
+        <li><strong>os.path.getatime(path): </strong>Returns the last access time of a file or directory as a timestamp.</li>
+        <li><strong>os.path.getmtime(path): </strong>Returns the last modification time as a timestamp.</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>Getting access and modification time of Pythontutor (root) directory
+      </p>
+       <textarea id="code10" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+Path("my_new_dir").mkdir(exist_ok=True)
+for file in Path(".").iterdir():
+    print(file)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+      <h2>Output</h2><pre id="output10"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        time.ctime() converts the timestamp into human-readable format.
+      </p>
+      <h2>Shutil module</h2>
+      <p>
+        Shutil module in Python is a high-level file and directory management library. It provides functions for copying, moving and removing files and directories.
+      </p>
+      <h3>shutil.copytree()</h3>
+      <p>
+        Recursively copies an entire directory tree (source directory and all its contents) to a destination. Creates a new directory at the destination path and copies all files and subdirectories. Raises FileExistsError if the destination exists and dirs_exist_ok is False.
+      </p>
+      <h3>Syntax</h3>
+      <div class="syntax-box">
+shutil.copytree(src, dst, dirs_exist_ok=False)
+      </div>
+      <h3>Parameters</h3>
+      <ul>
+        <li><strong>src: </strong>Path to source directory.</li>
+        <li><strong>dst: </strong>Path to the destination directory.</li>
+        <li><strong>dirs_exist_ok: </strong>If True, allows copying into an existing directory. If False (default), raises an error if the destination already exists.</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>This code copies all files and folders from source_dir into destination_dir.
+      </p>
+       <textarea id="code1" class="auto-expand" rows="5" cols="60">
+import shutil
+shutil.copytree("source_dir", "destination_dir", dirs_exist_ok=True)
+print("Directory copied successfully")
+      </textarea><br>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>shutil.rmtree()</h3>
+      <p>
+        Deletes an entire directory tree, including all its files and subdirectories. This operation is irreversible. Be careful when specifying the path.
+      </p>
+      <h3>Syntax</h3>
+      <div class="syntax-box">
+shutil.rmtree(path, ignore_errors=False)
+      </div>
+      <h3>Parameters</h3>
+      <ul>
+        <li><strong>path: </strong>Path to the directory to be removed.</li>
+        <li><strong>ignore_errors: </strong>If True, ignores errors during removal. If False (default), raises an error.</li>
+      </ul>
+      <p>
+        <strong>Example: </strong>This code permanently deletes the destination_dir folder and everything inside it.
+      </p>
+        <textarea id="code2" class="auto-expand" rows="5" cols="60">
+import shutil
+shutil.rmtree("destination_dir")
+print("Directory removed successfully")
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Recursively deletes destination_dir and all its contents.
+      </p>
+      <h3>shutil.remove(s, d)</h3>
+      <p>
+        Moves a file or directory to a new location. If the source and destination are on the same filesystem, this is equivalent to renaming. Otherwise, it copies the source to the destination and then deletes the original.
+      </p>
+      <h3>Syntax</h3>
+      <div class="syntax-box">
+shutil.move(src, dst)
+      </div>
+      <h3>Parameters</h3>
+      <ul>
+        <li><strong>src: </strong>Path to the source file or directory.</li>
+        <li><strong>dst: </strong>Path to the destination file or directory.</li>
+      </ul>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+import shutil
+shutil.move("source_dir", "new_location")
+print("Directory moved successfully")
+      </textarea><br>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Moves the entire source_dir to new_location. If both are on the same filesystem, it's a rename operation otherwise, it copies and deletes the source.
+      </p>
+    </section>
+  </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

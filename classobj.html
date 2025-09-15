@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes and Objects</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+    <nav>
+      <h1>Python Classes and Objects</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>  
+<main>
+    <section>
+        <h2>Python Classes and Objects</h2>
+        <p>
+            Python’s object-oriented programming (OOP) allows you to model real-world entities in code, making programs more organized, reusable and easier to maintain. By grouping related data and behavior into a single unit, classes and objects help you write cleaner, more logical code for everything from small scripts to large applications.
+        </p>
+        <h2>Class</h2>
+        <p>
+            A class in Python is a user-defined template for creating objects. It bundles data and functions together, making it easier to manage and use them. When we create a new class, we define a new type of object. We can then create multiple instances of this object type.
+        </p>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250906151500826906/420046617.webp" alt="class">
+        <h3>Creating Class</h3>
+        <p>
+            Classes are created using class keyword. Attributes are variables defined inside class and represent properties of the class. Attributes can be accessed using dot . operator (e.g., MyClass.my_attribute).
+        </p>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+# define a class
+class Dog:
+    sound = "bark"  # class attribute
+      </textarea><br>
+      <!-- <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre> -->
+      <h2>Object</h2>
+      <p>
+        An object is a specific instance of a class. It holds its own set of data (instance variables) and can invoke methods defined by its class. Multiple objects can be created from same class, each with its own unique attributes.
+      </p>
+      <p>Let's create an object from dog class</p>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+class Dog:
+    sound = "bark"
+
+dog1 = Dog() # Creating object from class
+print(dog1.sound) # Accessing the class
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        sound attribute is a class attribute. It is shared across all instances of Dog class, so can be directly accessed through instance dog1.
+      </p>
+      <h2>Why do we need Classes and Objects</h2>
+      <ul>
+        <li>Supports object-oriented programming using reusable templates (classes) and real-world models (objects).</li>
+        <li>Promotes code reusability and modular design with organized methods and attributes.</li>
+        <li>Simplifies complex programs by grouping related data and behavior.</li>
+        <li>Enables key OOP concepts like inheritance, encapsulation and polymorphism.</li>
+      </ul>
+      <h2>Using __init__() Function</h2>
+      <p>
+        In Python, class has __init__() function which automatically initializes object attributes when an object is created. The __init__() method is the constructor in Python.
+      </p>
+      <p>
+        Let’s see how to create a class with __init__() to set up attributes when an object is made:
+      </p>
+        <textarea id="code3" class="auto-expand" rows="5" cols="60">
+class Dog:
+    species = "Canine"  # Class attribute
+
+    def __init__(self, name, age):
+        self.name = name  # Instance attribute
+        self.age = age  # Instance attribute
+      </textarea><br>
+      <h3>Explanation:</h3>
+      <ul>
+  <li><strong>class Dog:</strong> Defines a class named <code>Dog</code>.</li>
+  <li><strong>species</strong>: Class attribute shared by all instances of the class.</li>
+  <li><strong>__init__ method</strong>: Initializes <code>name</code> and <code>age</code> attributes when a new object is created.</li>
+</ul>
+<h3>Initiate Object with __init__()</h3>
+<p>Let's create an object using __init() method and see how it initializes attributes:</p>
+<textarea id="code4" class="auto-expand" rows="5" cols="60">
+class Dog:
+    species = "Canine"  # Class attribute
+
+    def __init__(self, name, age):
+        self.name = name  # Instance attribute
+        self.age = age  # Instance attribute
+
+# Creating an object of the Dog class
+dog1 = Dog("Buddy", 3)
+
+print(dog1.name)  
+print(dog1.species)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+        <ul>
+        <li><strong>Dog("Buddy", 3):</strong> Creates an object of Dog</code> class with name</code> as "Buddy" and <code>age</code> as 3.</li>
+        <li><strong>dog1.name:</strong> Accesses instance attribute name</code> of <code>dog1</code> object.</li>
+        <li><strong>dog1.species:</strong> Accesses class attribute species</code> of <code>dog1</code> object.</li>
+      </ul>
+      <h2>Self Parameter</h2>
+      <p>
+        self parameter is a reference to the current instance of class. It allows us to access the attributes and methods of the object.
+      </p>
+      <p>
+        Let’s see an example of how the self parameter works in accessing attributes and methods:
+      </p>
+      <textarea id="code5" class="auto-expand" rows="5" cols="60">
+class Dog:
+    def __init__(self, name, age):  
+        self.name = name 
+        self.age = age
+
+    def bark(self): 
+        print(f"{self.name} is barking!")
+
+# Creating an instance of Dog
+dog1 = Dog("Buddy", 3)
+dog1.bark()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Inside bark(), self.name accesses specific dog's name and prints it.</li>
+        <li>When we call dog1.bark(), Python automatically passes dog1 as self, allowing access to its attributes.</li>
+      </ul>
+      <h2>__str__() Method</h2>
+      <p>
+        __str__ method in Python allows us to define a custom string representation of an object. By default, when we print an object or convert it to a string using str(), Python uses the default implementation, which returns a string like <__main__.ClassName object at 0x00000123>.
+      </p>
+      <p>
+        Let’s look at an example of using __str__() method to provide a readable string output for an object:
+      </p>
+       <textarea id="code6" class="auto-expand" rows="5" cols="60">
+class Dog:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"{self.name} is {self.age} years old."
+dog1 = Dog("Buddy", 3)
+dog2 = Dog("Charlie", 5)
+
+print(dog1)  
+print(dog2)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>Explanation:</h3>
+       <ul>
+        <li><strong>__str__ Implementation:</strong> Defined as a method in Dog class. Uses self parameter to access instance's attributes (name and age).</li>
+        <li><strong>Readable Output:</strong> When print(dog1) is called, Python automatically uses __str__ method to get a string representation of object. Without __str__, calling print(dog1) would produce something like <__main__.Dog object at 0x00000123>.</li>
+      </ul>
+      <h2>Class and Instance Variable in Python</h2>
+      <p>
+        In Python, variables defined in a class can be either class variables or instance variables and understanding distinction between them is crucial for object-oriented programming.
+      </p>
+      <h3>Class Variables</h3>
+      <p>
+        These are variables that are shared across all instances of a class. It is defined at class level, outside any methods. All objects of class share same value for a class variable unless explicitly overridden in an object.
+      </p>
+      <h3>Instance Variables</h3>
+      <p>
+        Variables that are unique to each instance (object) of a class. These are defined within __init__() method or other instance methods. Each object maintains its own copy of instance variables, independent of other objects.
+      </p>
+      <h3>Example: </h3>
+      <p>
+        This code shows how class variables are shared across all objects, while instance variables are unique to each object.
+      </p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+class Dog:
+    # Class variable
+    species = "Canine"
+
+    def __init__(self, name, age):
+        # Instance variables
+        self.name = name
+        self.age = age
+
+# Create objects
+dog1 = Dog("Buddy", 3)
+dog2 = Dog("Charlie", 5)
+
+# Access class and instance variables
+print(dog1.species)  # (Class variable)
+print(dog1.name)     # (Instance variable)
+print(dog2.name)     # (Instance variable)
+
+# Modify instance variables
+dog1.name = "Max"
+print(dog1.name)     # (Updated instance variable)
+
+# Modify class variable
+Dog.species = "Feline"
+print(dog1.species)  # (Updated class variable)
+print(dog2.species)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Class Variable (species): </strong>Shared by all instances of class. Changing Dog.species affects all objects, as it's a property of class itself.</li>
+        <li><strong>Instance Variables (name, age): </strong>Defined in __init__() method. Unique to each instance (e.g., dog1.name and dog2.name are different).</li>
+        <li><strong>Accessing Variables: </strong>Class variables can be accessed via class name (Dog.species) or an object (dog1.species). Instance variables are accessed via object (dog1.name).</li>
+        <li><strong>Updating Variables: </strong>Changing Dog.species affects all instances. Changing dog1.name only affects dog1 and does not impact dog2.</li>
+      </ul>
+      <h2>Additional Important Concepts in Python Classes and Objects</h2>
+      <h3>1. Getter and Setter Methods</h3>
+      <p>
+        Getter and Setter methods provide controlled access to an object's attributes. In Python, these methods are used to retrieve(getter) or modify(setter) values of private attributes, allowing for data encapsulation.
+      </p>
+      <p>
+        Python doesn't have explicit get and set methods like other languages, but it supports this functionality using property decorators.
+      </p>
+      <ul>
+        <li><strong>Getter: </strong>Used to access value of an attribute.</li>
+        <li><strong>Setter: </strong>Used to modify value of an attribute.</li>
+      </ul>
+      <p>
+        Let’s see an example of implementing getter and setter methods using @property decorators:
+      </p>
+      <textarea id="code8" class="auto-expand" rows="5" cols="60">
+class Dog:
+    def __init__(self, name, age):
+        self._name = name  # Conventionally private variable
+        self._age = age  # Conventionally private variable
+
+    @property
+    def name(self):
+        return self._name  # Getter
+
+    @name.setter
+    def name(self, value):
+        self._name = value  # Setter
+
+    @property
+    def age(self):
+        return self._age  # Getter
+
+    @age.setter
+    def age(self, value):
+        if value < 0:
+            print("Age cannot be negative!")
+        else:
+            self._age = value  # Setter
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2><pre id="output8"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>__init__: </strong>Initializes private attributes _name and _age.</li>
+        <li><strong>@property name: </strong>Returns _name value.</li>
+        <li><strong>@name.setter: </strong>Updates _name</li>
+        <li><strong>@property age: </strong>Returns _age value.</li>
+        <li><strong>@age.setter: </strong>Updates _age if it's not negative.</li>
+      </ul>
+      <h3>2. Method Overriding</h3>
+      <p>
+        Method overriding occurs when a subclass provides a specific implementation of a method that is already defined in its superclass. This allows subclasses to modify or extend behavior of inherited methods.
+      </p>
+      <p>
+        Let’s look at an example of method overriding, where a subclass changes the behavior of an inherited method:
+      </p>
+        <textarea id="code9" class="auto-expand" rows="5" cols="60">
+class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def sound(self):  # Method overriding
+        print("Woof")
+
+dog = Dog()
+dog.sound()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+      <h2>Output</h2><pre id="output9"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Animal class: </strong>Defines a sound() method.</li>
+        <li><strong>Dog subclass: </strong>Overrides sound() to give a new implementation.</li>
+        <li><strong>dog.sound(): </strong>Calls overridden method, printing "woof".</li>
+      </ul>
+    </section>
+    <section>
+        <h3>3. Static Methods and class Methods</h3>
+        <p>
+            Static methods and class methods are bound to the class, not instances of the class.
+        </p>
+        <ul>
+            <li><strong>Static Method: </strong>A method that does not require access to instance or class. It’s defined using @staticmethod decorator.</li>
+            <li><strong>Class Method: </strong>A method that receives the class as its first argument (cls). It’s defined using @classmethod decorator.</li>
+        </ul>
+        <p>
+            Let’s see how to define and use @staticmethod and @classmethod in Python:
+        </p>
+        <textarea id="code10" class="auto-expand" rows="5" cols="60">
+class Dog:
+    @staticmethod
+    def info():
+        print("Dogs are loyal animals.")
+
+    @classmethod
+    def count(cls):
+        print("There are many dogs of class", cls)
+
+dog = Dog()
+dog.info()  # Static method call
+dog.count()  # Class method call
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+      <h2>Output</h2><pre id="output10"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>@staticmethod info(): </strong>No access to instance or class; prints a general message.</li>
+        <li><strong>@classmethod count(cls): </strong>Receives the class as cls and prints a message including the class.</li>
+        <li><strong>dog.info(): </strong>Calls static method.</li>
+        <li><strong>dog.count(): </strong>Calls class method.</li>
+      </ul>
+      <h3>4. Abstract Classes and Interfaces</h3>
+      <p>
+        Abstract classes provide a template for other classes. These classes can't be instantiated directly. They contain abstract methods, which are methods that must be implemented by subclasses.
+      </p>
+      <p>
+        Abstract classes are defined using abc module in Python. Let’s see an example of using an abstract class to define a required method for subclasses:
+      </p>
+       <textarea id="code11" class="auto-expand" rows="5" cols="60">
+from abc import ABC, abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+
+class Dog(Animal):
+    def sound(self):
+        print("Woof")
+
+dog = Dog()
+dog.sound()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+      <h2>Output</h2><pre id="output11"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>from abc import ABC, abstractmethod: </strong>Imports tools for creating abstract classes.</li>
+        <li><strong>class Animal(ABC): </strong>Defines an abstract base class.</li>
+        <li><strong>@abstractmethod sound(): </strong>Declares a method that must be implemented by subclasses.</li>
+        <li><strong>class Dog(Animal): </strong>ubclass that implements sound().</li>
+        <li><strong>dog.sound(): </strong>Calls implemented method, printing "Woof".</li>
+      </ul>
+      <h3>5. Class Variables vs. Instance Variables</h3>
+      <ul>
+        <li>Class Variables are shared by all instances of a class. They are defined inside the class but outside any methods.</li>
+        <li>Instance Variables are unique to each instance and are defined in __init__() method.</li>
+      </ul>
+      <p>
+        Let’s see difference between a class variable and an instance variable in Python:
+      </p>
+       <textarea id="code12" class="auto-expand" rows="5" cols="60">
+class Dog:
+    species = "Canine"  # Class variable
+    
+    def __init__(self, name, age):
+        self.name = name  # Instance variable
+        self.age = age  # Instance variable
+
+dog1 = Dog("Buddy", 3)
+dog2 = Dog("Lucy", 2)
+
+print(dog1.species)  # Accessing class variable
+print(dog2.name)  # Accessing instance variable
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code12','output12')">Run Code</button>
+      <h2>Output</h2><pre id="output12"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>species = "Canine": </strong>Class variable shared by all Dog objects.</li>
+        <li><strong>self.name, self.age: </strong>Instance variables unique to each object.</li>
+        <li><strong>dog1 = Dog(...) / dog2 = Dog(...): </strong>Creates two instances with different names and ages.</li>
+        <li><strong>dog1.species: </strong>Accesses the class variable.</li>
+        <li><strong>dog2.name: </strong>Accesses an instance variable.</li>
+      </ul>
+    </section>
+</main>
+</body>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python pass Statement</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Python pass Statement</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<main>
+    <Section>
+     <h2>Python pass Statement</h2>
+     <p>
+        The pass statement in Python is a placeholder that does nothing when executed. It is used to keep code blocks valid where a statement is required but no logic is needed yet, such as in empty functions, classes, loops or conditional blocks. Without pass, leaving these blocks empty would cause an error.
+     </p>
+     <p>
+        <b>
+            Example:
+        </b>The block does nothing, but the program remains valid and error-free.
+     </p>
+     <div class="syntax-box">
+if True:
+    pass
+     </div>
+     <p>
+        Now, Let's explore different methods how we can use pass statement.
+     </p>
+    </Section>
+    <section>
+        <h2>Using in Functions</h2>
+        <p>
+            The pass keyword in a function is used when we define a function but don't want to implement its logic immediately. It allows the function to be syntactically valid, even though it doesn’t perform any actions yet.
+        </p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code1" rows="5" cols="50">
+def greet():
+    print("Hello, welcome to Python Tutor by Nav!")
+
+greet()
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output1"></pre>
+    <p>
+        <b>Explanation: </b><code>fun()</code> is defined but contains pass statement, so it does nothing when called and program continues execution without any errors. 
+    </p>
+    </section>
+    <section>
+        <h2>
+            Using in Conditional Statements
+        </h2>
+        <p>
+            Sometimes, when using conditional statements we may not want to perform any action for a condition but still need the block to exist. The pass statement ensures the code remains valid without adding logic.
+        </p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code2" rows="5" cols="50">
+x = 10
+
+if x > 5:
+    pass  # Placeholder for future logic
+else:
+    print("x is 5 or less")
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output2"></pre>
+    <h3>Explanantion: </h3>
+    <ul>
+        <li>When x > 5, the pass statement runs, so nothing happens.</li>
+        <li>If x <= 5, else block executes and prints the message.</li>
+    </ul>
+    <h2>Using in Loops</h2>
+    <p>
+        In loops, pass can be used to skip writing any action during a specific iteration while still keeping the loop structure correct.
+    </p>
+    <h3>Example</h3>
+    <textarea class="auto-expand" id="code3" rows="5" cols="50">
+for i in range(5):
+    if i == 3:
+        pass  # Do nothing when i is 3
+    else:
+        print(i)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output3"></pre>
+    <h3>Explanation: </h3>
+    <ul>
+        <li>For i == 3, the pass statement ensures nothing happens.</li>
+        <li>For other values, the loop prints the number.</li>
+    </ul>
+    <h2>Using in Classes</h2>
+    <p>
+        The pass statement allows defining empty classes or methods that act as placeholders until actual functionality is added later.
+    </p>
+    <h3>Example</h3>
+    <textarea class="auto-expand" id="code4" rows="5" cols="50">
+class EmptyClass:
+    pass  # No methods or attributes yet
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    def greet(self):
+        pass  # Placeholder for greet method
+
+# Creating an instance of the class
+p = Person("Emily", 30)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output4"></pre>
+    <h3>Explanation: </h3>
+    <ul>
+        <li>EmptyClass is valid even without methods or attributes because of pass.</li>
+        <li><code>greet()</code> method exists but does nothing yet, letting us build the structure first.</li>
+    </ul>
+    </section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+
+
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Built-in Exceptions</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Python Built-in Exceptions</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header>  
+<main>
+    <section>
+        <h2>Python Built-in Exceptions</h2>
+        <p>
+            In Python, exceptions are events that can alter the flow of control in a program. These errors can arise during program execution and need to be handled appropriately. Python provides a set of built-in exceptions, each designed to signal a specific type of error and help you debug more effectively.
+        </p>
+        <p>
+            These built-in exceptions can be viewed using the local() built-in functions as follows :
+        </p>
+        <div class="syntax-box">
+>>> locals()['__builtins__']
+        </div>
+        <p>
+            This returns a dictionary of built-in exceptions, functions and attributes.
+        </p>
+        <h2>Example of Built in Exceptions</h2>
+        <p>Let's understand each exception in detail:</p>
+        <h3>1. BaseException</h3>
+        <p>
+            The BaseException class is the root of Python’s exception hierarchy. All other exceptions directly or indirectly inherit from it. While it is rarely used directly in code, it is important because it forms the foundation of Python’s error-handling system.
+        </p>
+        <p>
+            <strong>Example: </strong>This example manually raises a BaseException and catches it to show how the root exception works.
+        </p>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+try:
+    raise BaseException("This is a BaseException")
+except BaseException as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Here, we forcefully raise a BaseException. Since we catch it in the except block, message is printed instead of the program crashing.
+      </p>
+      <h3>2. Exception</h3>
+      <p>
+        The Exception class is the base for all non-exit exceptions. You will often catch Exception in general error-handling code when you are not targeting a specific error type.
+      </p>
+      <p>
+        <strong>Example: </strong>This code raises a generic Exception and handles it inside the except block.
+      </p>
+       <textarea id="code2" class="auto-expand" rows="5" cols="60">
+try:
+    raise Exception("This is a generic exception")
+except Exception as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        We manually raise an Exception with a message. The error is caught and message is displayed instead of halting the program.
+      </p>
+      <h3>3. ArithmeticError</h3>
+      <p>
+        The ArithmeticError class is the base for all errors related to mathematical operations. You don’t usually raise it directly, but it provides a way to catch all math-related errors in one block.
+      </p>
+      <p>
+        <strong>Example: </strong>This example raises an ArithmeticError manually to demonstrate how it works.
+      </p>
+       <textarea id="code3" class="auto-expand" rows="5" cols="60">
+try:
+    raise ArithmeticError("Arithmetic error occurred")
+except ArithmeticError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        We raise an ArithmeticError with a custom message. The program catches it and prints the error message, preventing a crash.
+      </p>
+      <h3>4. ZeroDivisionError</h3>
+      <p>
+        A ZeroDivisionError occurs when you attempt to divide a number by zero. Since division by zero is undefined in mathematics, Python raises this exception to signal the error.
+      </p>
+      <p><strong>Example: </strong>This code attempts to divide 10 by 0, which triggers a ZeroDivisionError.</p>
+      <textarea id="code4" class="auto-expand" rows="5" cols="60">
+try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The operation 10 / 0 is invalid. Python raises a ZeroDivisionError, which is then caught in the except block. Instead of crashing, program prints the error message.
+      </p>
+      <h3>5. OverflowError</h3>
+      <p>
+        An OverflowError occurs when the result of a numerical operation is too large for Python to represent. While Python handles large integers well, certain floating-point operations (like very large exponentials) can still cause this error.
+      </p>
+      <p>
+        <strong>Example: </strong>This example uses the math.exp() function with a very large input, which causes an overflow.
+      </p>
+        <textarea id="code5" class="auto-expand" rows="5" cols="60">
+import math
+try:
+    result = math.exp(1000)  # Exponential function with a large argument
+except OverflowError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The exponential function with input 1000 produces a number too large to handle. Python raises an OverflowError, which is caught and displayed as an error message.
+      </p>
+      <h3>6. FloatingPointError</h3>
+      <p>
+        The FloatingPointError occurs when a floating-point calculation fails. By default, Python handles most floating-point issues silently (like dividing by zero results in inf or nan). However, you can explicitly enable floating-point error reporting with libraries like NumPy.
+      </p>
+      <p>
+        <strong>Example: </strong>This example enables error reporting in NumPy and performs a division by zero to trigger FloatingPointError.
+      </p>
+        <textarea id="code6" class="auto-expand" rows="5" cols="60">
+import numpy as np
+np.seterr(all='raise')
+
+try:
+    np.divide(1, 0)
+except FloatingPointError as e:
+    print("FloatingPointError caught:", e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Normally, NumPy would return inf for 1/0. But since we enabled error raising, the division explicitly throws a FloatingPointError, which we catch and print.
+      </p>
+      <h3>7. AssertionError</h3>
+      <p>
+        An AssertionError is raised when the assert statement fails. The assert keyword is often used for debugging or testing assumptions in code.
+      </p>
+      <p>
+        <strong>Example: </strong>This example checks if 1 == 2 using assert. Since the condition is false, it raises an AssertionError.
+      </p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+try:
+    assert 1 == 2, "Assertion failed"
+except AssertionError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The assert statement expects 1 == 2 to be true, but it isn’t. Therefore, Python raises an AssertionError with the message "Assertion failed".
+      </p>
+      <h3>8. AttributeError</h3>
+      <p>
+        An AttributeError occurs when you try to access or assign an attribute that does not exist for an object.
+      </p>
+      <p>
+        <strong>Example: </strong>This example tries to access a non-existent attribute in a class instance.
+      </p>
+         <textarea id="code8" class="auto-expand" rows="5" cols="60">
+class MyClass:
+    pass
+
+obj = MyClass()
+
+try:
+    obj.some_attribute
+except AttributeError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2><pre id="output8"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The object obj is created from MyClass, which has no attributes. Attempting to access some_attribute raises an AttributeError.
+      </p>
+      <h3>9. IndexError</h3>
+      <p>
+        An IndexError happens when you try to access a list (or any sequence) element with an index that is out of range.
+      </p>
+      <p>
+        <strong>Example: </strong>This example tries to access the 6th element of a list that only has 3 elements.
+      </p>
+      <textarea id="code9" class="auto-expand" rows="5" cols="60">
+my_list = [1, 2, 3]
+
+try:
+    element = my_list[5]
+except IndexError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+      <h2>Output</h2><pre id="output9"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The list has only indices 0, 1, 2. When we try to access index 5, Python raises an IndexError.
+      </p>
+      <h3>10. KeyError</h3>
+      <p>
+        A KeyError occurs when you try to access a dictionary key that doesn’t exist.
+      </p>
+      <p>
+        <strong>Example: </strong>This example tries to access the key "key2" in a dictionary that only has "key1".
+      </p>
+      <textarea id="code10" class="auto-expand" rows="5" cols="60">
+d = {"key1": "value1"}
+
+try:
+    val = d["key2"]
+except KeyError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+      <h2>Output</h2><pre id="output10"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The dictionary does not contain "key2". Attempting to retrieve it raises a KeyError, which is caught and printed.
+      </p>
+      <h3>11. MemoryError</h3>
+      <p>
+        A MemoryError occurs when Python cannot allocate enough memory for an operation. This usually happens when trying to create extremely large data structures.
+      </p>
+      <p>
+        <strong>Example: </strong>This example tries to create a very large list, which may exceed memory limits.
+      </p>
+       <textarea id="code11" class="auto-expand" rows="5" cols="60">
+try:
+    li = [1] * (10**10)
+except MemoryError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+      <h2>Output</h2><pre id="output11"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Attempting to create a list with 10**10 elements requires more memory than available. Python raises a MemoryError.
+      </p>
+      <h3>12. NameError</h3>
+      <p>
+        Attempting to create a list with 10**10 elements requires more memory than available. Python raises a MemoryError.
+      </p>
+      <p>
+        <strong>Example: </strong>This example tries to print a variable that was never declared.
+      </p>
+      <textarea id="code12" class="auto-expand" rows="5" cols="60">
+try:
+    print(var)
+except NameError as e:
+    print(e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code12','output12')">Run Code</button>
+      <h2>Output</h2><pre id="output12"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        Since var was never defined in the code, Python raises a NameError.
+      </p>
+      <h3>13. OSError (and related errors)</h3>
+      <p>
+        Raised when a system-related operation (like file I/O, opening files, or interacting with the OS) fails. In Python 3:
+      </p>
+      <ul>
+        <li>IOError is just an alias for OSError (they are the same).</li>
+        <li>FileNotFoundError is a subclass of OSError, specifically raised when a file or directory does not exist.</li>
+      </ul>
+      <p><strong>Example: </strong>This example attempts to open a missing file, which triggers FileNotFoundError (a subclass of OSError).</p>
+       <textarea id="code13" class="auto-expand" rows="5" cols="60">
+try:
+    open("non_existent_file.txt")  # File does not exist
+except FileNotFoundError as e:     # More specific
+    print("FileNotFoundError caught:", e)
+except OSError as e:               # General OS-related error
+    print("OSError caught:", e)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code13','output13')">Run Code</button>
+      <h2>Output</h2><pre id="output13"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        The missing file raises FileNotFoundError, which is a subclass of OSError. Since we catch it specifically, the error is displayed clearly.
+      </p>
+      <h2>More Built-in Exceptions</h2>
+      <p>
+        Apart from the exceptions we explored with examples above, Python provides several other built-in exceptions. These usually occur in specific situations. Below is a summary table of these exceptions and what they represent:
+      </p>
+      <table>
+    <tr>
+      <th>Exception Name</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>TypeError</td>
+      <td>Raised when an operation or function is applied to an object of inappropriate type (e.g., adding a string to an integer).</td>
+    </tr>
+    <tr>
+      <td>ValueError</td>
+      <td>Raised when a function receives an argument of the correct type but with an invalid value (e.g., converting "abc" to an integer).</td>
+    </tr>
+    <tr>
+      <td>ImportError</td>
+      <td>Raised when there is a problem with an import statement.</td>
+    </tr>
+    <tr>
+      <td>ModuleNotFoundError</td>
+      <td>Raised when a module cannot be found.</td>
+    </tr>
+    <tr>
+      <td>IOError</td>
+      <td>Alias for OSError (in modern Python both refer to the same base error).</td>
+    </tr>
+    <tr>
+      <td>FileNotFoundError</td>
+      <td>Raised when a file or directory is requested but cannot be found.</td>
+    </tr>
+    <tr>
+      <td>StopIteration</td>
+      <td>Raised when the <code>next()</code> function is called but the iterator has no more items.</td>
+    </tr>
+    <tr>
+      <td>KeyboardInterrupt</td>
+      <td>Raised when the user interrupts the program’s execution (e.g., pressing Ctrl+C).</td>
+    </tr>
+    <tr>
+      <td>SystemExit</td>
+      <td>Raised when <code>sys.exit()</code> is called to terminate the program.</td>
+    </tr>
+    <tr>
+      <td>NotImplementedError</td>
+      <td>Raised when a method that should be implemented in a subclass is not implemented.</td>
+    </tr>
+    <tr>
+      <td>RuntimeError</td>
+      <td>Raised when an error occurs that doesn’t fall under other categories.</td>
+    </tr>
+    <tr>
+      <td>RecursionError</td>
+      <td>Raised when maximum recursion depth is exceeded.</td>
+    </tr>
+    <tr>
+      <td>SyntaxError</td>
+      <td>Raised when there is a mistake in Python syntax.</td>
+    </tr>
+    <tr>
+      <td>IndentationError</td>
+      <td>Raised when indentation is not correct in Python code.</td>
+    </tr>
+    <tr>
+      <td>TabError</td>
+      <td>Raised when there is inconsistent use of tabs and spaces in indentation.</td>
+    </tr>
+    <tr>
+      <td>UnicodeError</td>
+      <td>Raised when encoding or decoding Unicode text fails.</td>
+    </tr>
+  </table>
+    </section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

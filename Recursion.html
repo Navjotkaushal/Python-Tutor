@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursion in Python</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+        <nav>
+            <h1>Functions in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Recursion in Python</h2>
+            <p>
+                Recursion is a programming technique where a function calls itself either directly or indirectly to solve a problem by breaking it into smaller, simpler subproblems.
+                <br><br>
+                In Python, recursion is especially useful for problems that can be divided into identical smaller tasks, such as mathematical calculations, tree traversals or divide-and-conquer algorithms.
+            </p>
+            <h2>Working of Recursion</h2>
+            <p>
+                A recursive function is just like any other Python function except that it calls itself in its body. Let's see basic structure of recursive function:
+            </p>
+            <h3>Syntax</h3>
+            <div class="syntax-box">
+def recursive_function(parameters):
+    if base_case_condition:
+        return base_result
+    else:
+        return recursive_function(modified_parameters)
+            </div>
+            <br>
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20200707093844/recursion.jpeg" alt="recursion">
+        <p><b>Recursive functions contain two key parts:</b></p>
+            <ul>
+                <li><b>Base Case: </b>The stopping condition that prevents infinite recursion.</li>
+                <li><b>Recursive Case: </b>The part of the function where it calls itself with modified parameters.</li>
+            </ul>
+            <h2>Example of Recursion</h2>
+            <p>
+                Let's understand recursion better with the help of some examples.
+            </p>
+            <h2>Example 1: Factorial Calculation</h2>
+            <p>This code defines a recursive function to calculate factorial of a number, where function repeatedly calls itself with smaller values until it reaches the base case.</p>
+            <textarea id = 'code1' class="auto-expand" rows = '5' cols = '50'>
+def factorial(n):
+    if n == 0:  # Base case
+        return 1
+    else:       # Recursive case
+        return n * factorial(n - 1)
+
+print(factorial(5))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>Base Case:</b> when n==0, recursion stops and returns 1.</li>
+                <li><b>Recursive Case:</b> Multiplies n with the factorial of n=1 until it reaches the base case.</li>
+            </ul>
+            <h2>Example 2: Fibonacci Sequence</h2>
+            <p>
+                This code defines a recursive function to calculate nth Fibonacci number, where each number is the sum of the two preceding ones, starting from 0 and 1.
+            </p>
+            <textarea id = 'code2' class="auto-expand" rows = '5' cols = '50'>
+def fibonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
+
+print(fibonacci(10))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>Base Cases: </b>If n == 0, the function returns 0. If n == 1, the function returns 1. These two cases are necessary to stop the recursion.</li>
+                <li><b>Recursive Case:</b> Function calls itself twice with decrements of n (i.e., fibonacci(n-1) and fibonacci(n-2)), summing results of these calls.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Types of Recursion in Python</h2>
+            <p>
+                Recursion can be broadly classified into two types: tail recursion and non-tail recursion. The main difference between them is related to what happens after recursive call.
+            </p>
+            <ul>
+                <li><b>Tail Recursion: </b>The recursive call is the last thing the function does, so nothing happens after it returns. Some languages can optimize this to work like a loop, saving memory.</li>
+                <li><b>Non-Tail Recursion: </b>The function does more work after the recursive call returns, so it can’t be optimized into a loop.</li>
+                </ul>
+                <h3>Example:</h3>
+                <p>
+                    This code compares tail recursion and non-tail recursion using two versions of factorial function one with an accumulator (tail-recursive) and one with multiplication after recursive call (non-tail-recursive).
+                </p>
+            
+        <textarea id = 'code3' class="auto-expand" rows = '5' cols = '50'>
+def tail_fact(n, acc=1):
+    # Base case
+    if n == 0:
+        return acc
+    # Tail recursive call with an accumulator
+    else:
+        return tail_fact(n-1, acc * n)
+
+def nontail_fact(n):
+    # Base case
+    if n == 1:
+        return 1
+    # Non-tail recursive call because the multiplication happens after the call
+    else:
+        return n * nontail_fact(n-1)
+
+# Example usage
+print(tail_fact(5))  
+print(nontail_fact(5))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>def tail_fact(n, acc=1): </b>Defines a tail-recursive factorial function with an accumulator acc to store intermediate results.</li>
+                <li><b>if n==0: return acc-Base case : </b>Defines a tail-recursive factorial function with an accumulator acc to store intermediate results.</li>
+                <li><b>return tail_fact(n-1, acc*n) - Tail-recursive call: </b>Defines a tail-recursive factorial function with an accumulator acc to store intermediate results.</li>
+                <li><b>if n==1: return 1 : </b>Defines a tail-recursive factorial function with an accumulator acc to store intermediate results.</li>
+                <li><b>return n*nontail_fact(n-1) - Non-tail call: </b>Defines a tail-recursive factorial function with an accumulator acc to store intermediate results.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Recursion vs Iteration</h2>
+            <h3>Recursion</h3>
+            <p>
+                It is often more intuitive and easier to implement when the problem is naturally recursive, like tree traversals. It can lead to solutions that are easier to understand compared to iterative ones.
+            </p>
+            <h3>Iteration</h3>
+            <p>
+                Iteration involves loops (for, while) to repeat the execution of a block of code. It is generally more memory-efficient as it does not involve multiple stack frames like recursion.
+            </p>
+            <h2>When to Avoid Recursion</h2>
+            <ul>
+                <li>When the problem can be solved easily with loops.</li>
+                <li>When recursion depth is large enough to risk a stack overflow.</li>
+                <li>When performance is critical and function call overhead matters.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Advantages</h2>
+            <ul>
+                <li><b>Simplicity: </b>Recursive code is generally simpler and cleaner, especially for problems inherently recursive in nature (e.g., tree traversals, dynamic programming problems).</li>
+                <li><b>Reduced Code Length: </b>Recursion can reduce the length of the code since the repetitive tasks are handled through repeated function calls.</li>
+            </ul>
+            <h2>Disadvantages</h2>
+            <ul>
+                <li><b>Memory Overhead: </b>Each recursive call adds a new layer to the stack, which can result in significant memory use, especially for deep recursion.</li>
+                <li><b>Perfomance Issues: </b>Recursive functions may lead to slower responses due to overheads like function calls and returns.</li>
+                <li><b>Risk of Stack Overflow: </b>Excessive recursion can lead to a stack overflow error if the recursion depth exceeds the stack limit.</li>
+            </ul>
+        </section>
+    </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

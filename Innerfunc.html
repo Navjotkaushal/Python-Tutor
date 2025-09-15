@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inner Functions</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+        <nav>
+            <h1>Python Inner Functions</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2> Understanding Python Inner Functions</h2>
+            <p>
+                In Python, an inner function (also called a nested function) is a function defined inside another function. They are mainly used for:
+            </p>
+            <ul>
+                <li><b>Encapsulation: </b>Hiding helper logic from external access.</li>
+                <li><b>Code Organization: </b>Grouping related functionality for cleaner code.</li>
+                <li><b>Closures and Decorators: </b>Supporting advanced features like closures (functions that remember values) and function decorators.</li>
+                <li><b>Access to Outer Variables: </b>Inner functions can use variables of the enclosing (outer) function.</li>
+            </ul>
+            <p>
+                This makes inner functions powerful for structuring programs, maintaining readability and reusing logic effectively.
+            </p>
+            <p><b>Example: </b>This example shows a simple inner function where the inner function prints a message from the outer function.</p>
+            <textarea class="auto-expand" id="code1" rows="5" cols="60">
+def fun1(msg):  # outer function
+    def fun2():  # inner function
+        print(msg)  # access variable from outer scope
+    fun2()
+fun1("Hello")
+        </textarea>
+        <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output1"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            Here, <code>fun2()</code> is defined inside <code>fun1()</code> and it accesses the variable msg from the enclosing scope.
+        </p>
+        <h2>Scope of Variables in inner functions</h2>
+        <p>
+            Inner functions follow Python’s LEGB rule (Local --> Enclosing --> Global --> Built-in). They can access outer function variables, but modifying them requires special keywords like nonlocal.
+        </p>
+        <h3>Example 1: Local Variable Access</h3>
+        <p>
+            This example demonstrates how an inner function can access a variable from its enclosing (outer) function.
+        </p>
+        <textarea class="auto-expand" id="code2" rows="5" cols="60">
+def fun1(): 
+    msg = "Python Tutor"
+    def fun2(): 
+        print(msg) 
+    fun2()
+fun1()
+        </textarea>
+        <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output2"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            <code>fun1()</code> creates a local variable msg and defines <code>fun2()</code> , which prints msg. Because of lexical scoping, fun2() can access msg from fun1() and calling fun1() runs fun2() and prints the message. 
+        </p>
+        <h3>Example 2: Modifying variables using nonlocal</h3>
+        <p>
+            This example shows how the nonlocal keyword allows the inner function to modify a variable from the outer function instead of creating a new local copy.
+        </p>
+        <textarea class="auto-expand" id="code3" rows="5" cols="60">
+def fun1(): 
+    a = 45
+    def fun2(): 
+        nonlocal a 
+        a=54
+        print(a)
+    fun2()
+    print(a)
+fun1()
+        </textarea>
+        <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output3"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            nonlocal tells Python to use the variable a from the outer scope instead of creating a new local one. Thus, both prints show 54.
+        </p>
+        </section>
+        <section>
+            <h3>Example</h3>
+            <p>
+                This example shows a closure, where the inner function remembers the value from the outer function even after it has finished executing.
+            </p>
+             <textarea class="auto-expand" id="code4" rows="5" cols="60">
+def fun1(a):  
+    def fun2():
+        print(a)  
+    return fun2 
+
+closure_func = fun1("Hello, Closure!")
+closure_func()
+        </textarea>
+        <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output4"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            Even after fun1() finishes, fun2() still remembers the value of a. This behavior is called a closure.
+        </p>
+        </section>
+        <section>
+            <h2>Real World Application of Inner Functions</h2>
+            <p>
+                Inner functions are useful in real-world scenarios for better code organization, encapsulation and reusability. Below are some practical applications:
+            </p>
+            <h3>Example1: Encapsulation of helper functions</h3>
+            <p>
+                This example uses an inner function to encapsulate a helper task of cleaning whitespace from a list of strings.
+            </p>
+             <textarea class="auto-expand" id="code5" rows="5" cols="60">
+def process_data(data):
+    def clean_data():
+        return [item.strip() for item in data] 
+    return clean_data()
+print(process_data(["  Python  ", "  Inner Function  "]))
+        </textarea>
+        <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output5"></pre>
+        <h3>Explanation:</h3>
+        <p><code>process_data()</code> defines an inner <code>clean_data()</code> that trims spaces using .strip(). It returns the cleaned list: ['Python', 'Inner Function'].</p>
+        <h3>Example2: Function wrapper and logging</h3>
+        <p>
+            This example uses an inner function as a wrapper to log details before calling the actual function. It’s a common use case in decorators.
+        </p>
+        <textarea class="auto-expand" id="code6" rows="5" cols="60">
+import logging
+logging.basicConfig(level=logging.INFO) 
+
+def logger(func):
+    def wrapper(*args, **kwargs):
+        logging.info(f"Executing {func.__name__} with {args}, {kwargs}") 
+        return func(*args, **kwargs) 
+    return wrapper
+
+@logger
+def add(a, b):
+    return a + b  
+print(add(3, 4))
+        </textarea>
+        <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output6"></pre>
+        <h3>Explanation:</h3>
+        <P>
+            Logger function defines <code>wrapper()</code> , which logs the function name and arguments before calling it. *args collects positional arguments, **kwargs collects keyword arguments, so wrapper works for any function.
+        </P>
+        </section>
+    </main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

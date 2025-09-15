@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lambda Functions</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+        <nav>
+            <h1>Python Lambda Functions</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+<main>
+    <section>
+        <h2>Understanding Python Lambda Functions</h2>
+        <p>
+            Lambda Functions are anonymous functions means that the function is without a name. As we already know def keyword is used to define a normal function in Python. Similarly, lambda keyword is used to define an anonymous function in Python. 
+        </p>
+        <p>
+            <b>Example: </b>n the example, we defined a lambda function (upper) to convert a string to its upper case using <code>upper()</code>.
+        </p>
+        <textarea class="auto-expand" id="code1" rows="5" cols="60">
+s1 = 'Python Tutor'
+s2 = lambda func: func.upper()
+print(s2(s1))
+        </textarea>
+        <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output1"></pre>
+        <p>
+            <b>Explanation: </b>s2 is a lambda function that takes a string and returns it in uppercase. Applying it to 'GeeksforGeeks' gives the result.
+        </p>
+        <h3>Syntax</h3>
+        <div class="syntax-box">
+lambda arguments : expression
+        </div>
+        <ul>
+            <li><b>Lambda: </b>The KEyword to define the function.</li>
+            <li><b>arguments: </b>A commo-separated list of input parameters (like in a regular function).</li>
+            <li><b>expression: </b>A single expression that is evaluated and returned.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Use Cases of Lambda Functions</h2>
+        <p>Let's see some of the practical uses of the Python lambda function.</p>
+        <h3>1. Using with Condition Checking</h3>
+        <p>
+            A lambda function can include conditions using if statements.
+        </p>
+        <p>
+            <b>Example 1: </b>Here, the lambda function uses nested if-else logic to classify numbers as Positive, Negative or Zero.
+        </p>
+        <textarea class="auto-expand" id="code2" rows="5" cols="60">
+n = lambda x: "Positive" if x > 0 else "Negative" if x < 0 else "Zero"
+print(n(5))   
+print(n(-3))  
+print(n(0))
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output2"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda function takes x as input.</li>
+            <li>It uses nested if-else statements to return "Positive," "Negative," or "Zero".</li>
+        </ul>
+         <p>
+            <b>Example 2: </b>This lambda checks divisibility by 2 and returns "Even" or "Odd" accordingly.
+        </p>
+         <textarea class="auto-expand" id="code3" rows="5" cols="60">
+check = lambda x: "Even" if x % 2 == 0 else "Odd"
+print(check(4))  
+print(check(7))
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output3"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda checks if a number is divisible by 2 (x % 2 == 0).</li>
+            <li>Returns "Even" for true and "Odd" otherwise.</li>
+            <li>This approach is useful for labeling or categorizing values based on simple conditions.</li>
+        </ul>
+    </section>
+    <section>
+        <h3>2. Using with List Comprehension</h3>
+        <p>
+            Combining lambda with list comprehensions enables us to apply transformations to data in a concise way.
+        </p>
+        <p>
+            <b>Example: </b>This code creates a list of lambda functions, each multiplying its input by 10 and then executes them one by one.
+        </p>
+        <textarea class="auto-expand" id="code4" rows="5" cols="60">
+li = [lambda arg=x: arg * 10 for x in range(1, 5)]
+for i in li:
+    print(i())
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output4"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda function multiplies each element by 10.</li>
+            <li>The list comprehension iterates through li and applies the lambda to each element.</li>
+            <li>This is ideal for applying transformations to datasets in data preprocessing or manipulation tasks.</li>
+        </ul>
+        <h3>3. Using for Returning Multiple Results</h3>
+        <p>
+            Lambda functions do not allow multiple statements, however, we can create two lambda functions and then call the other lambda function as a parameter to the first function.
+        </p>
+        <p>
+            <b>Example: </b>The lambda calculates both sum and product of two numbers and returns them as a tuple.
+        </p>
+        <textarea class="auto-expand" id="code5" rows="5" cols="60">
+calc = lambda x, y: (x + y, x * y)
+res = calc(3, 4)
+print(res)
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output5"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda function performs both addition and multiplication and returns a tuple with both results.</li>
+            <li>This is useful for scenarios where multiple calculations need to be performed and returned together.</li>
+        </ul>
+        <h3>4. Using with filter()</h3>
+        <p>
+            The <code>filter()</code> function in Python takes in a function and a list as arguments. This offers an elegant way to filter out all the elements of a sequence "sequence", for which the function returns True.
+        </p>
+        <p>
+            <b>Example: </b>Here, the lambda is used as a filtering condition to keep only even numbers from the list.
+        </p>
+        <textarea class="auto-expand" id="code6" rows="5" cols="60">
+n = [1, 2, 3, 4, 5, 6]
+even = filter(lambda x: x % 2 == 0, n)
+print(list(even))
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output6"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda function checks if a number is even (x % 2 == 0).</li>
+            <li><code>filter()</code> applies this condition to each element in nums.</li>
+        </ul>
+        <h3>5. Using with map()</h3>
+        <p>
+            The <code>map()</code> function in Python takes in a function and a list as an argument. The function is called with a lambda function and a new list is returned which contains all the lambda-modified items returned by that function for each item.
+        </p>
+        <p><b>Example: </b> This code doubles each element of the list using a lambda function and returns a new list.</p>
+         <textarea class="auto-expand" id="code7" rows="5" cols="60">
+a = [1, 2, 3, 4]
+b = map(lambda x: x * 2, a)
+print(list(b))
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output7"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda function double each number.</li>
+            <li><code>map()</code> iterates through a and applies the transformation.</li>
+        </ul>
+    </section>
+    <section>
+        <h3>6. Using with reduce()</h3>
+        <p>
+            The <code>reduce()</code> function in Python takes in a function and a list as an argument. The function is called with a lambda function and an iterable and a new reduced result is returned. This performs a repetitive operation over the pairs of the iterable. The <code>reduce()</code> function belongs to the functools module. 
+        </p>
+        <p><b>Example:</b>Example: Here, the lambda multiplies two numbers at a time and <code>reduce()</code> applies this across the whole list to calculate the product.</p>
+         <textarea class="auto-expand" id="code8" rows="5" cols="60">
+from functools import reduce
+a = [1, 2, 3, 4]
+b = reduce(lambda x, y: x * y, a)
+print(b)
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output8"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>The lambda multiplies two numbers at a time.</li>
+            <li><code>reduce()</code> applies this operation across the list.</li>
+        </ul>
+        <h3>Difference Between lambda and def keyword</h3>
+        <p>
+            In Python, both lambda and def can be used to define functions, but they serve slightly different purposes. While def is used for creating standard reusable functions, lambda is mainly used for short, anonymous functions that are needed only temporarily.
+        </p>
+        <p>Let’s see an example to understand this better:</p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code9" rows="5" cols="60">
+# Using lambda
+sq = lambda x: x ** 2
+print(sq(3))
+
+# Using def
+def sqdef(x):
+    return x ** 2
+print(sqdef(3))
+        </textarea>
+        <br>
+        <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+        <h2>Output</h2>
+        <pre id="output9"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>lambda function sq takes a number and returns its square.</li>
+            <li>regular function sqdef does the same but is defined using the def keyword.</li>
+            <li>Both approaches give the same result, but lambda is more concise.</li>
+        </ul>
+        <p>
+            Now, let’s see a comparison between these two in tabular form:
+        </p>
+         <table>
+    <tr>
+      <th>Feature</th>
+      <th>Lambda Function</th>
+      <th>Regular Function (def)</th>
+    </tr>
+    <tr>
+      <td>Definition</td>
+      <td>Single expression with lambda.</td>
+      <td>Multiple lines of code.</td>
+    </tr>
+    <tr>
+      <td>Name</td>
+      <td>Anonymous (or named if assigned).</td>
+      <td>Must have a name.</td>
+    </tr>
+    <tr>
+      <td>Statements</td>
+      <td>Single expression only.</td>
+      <td>Can include multiple statements.</td>
+    </tr>
+    <tr>
+      <td>Documentation</td>
+      <td>Cannot have a docstring.</td>
+      <td>Can include docstrings.</td>
+    </tr>
+    <tr>
+      <td>Reusability</td>
+      <td>Best for short, temporary functions.</td>
+      <td>Better for reusable and complex logic.</td>
+    </tr>
+  </table>
+    </section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

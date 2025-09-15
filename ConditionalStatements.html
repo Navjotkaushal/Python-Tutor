@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional Statements in Python</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Conditional Statements in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+        </nav>
+    </header>
+    <main>
+        <section>
+        <h2>Conditional Statements in Python</h2>
+        <P>
+            Conditional statements in Python are used to execute certain blocks of code based on specific conditions. These statements help control the flow of a program, making it behave differently in different situations.
+        </P>  
+        <p>
+            Let's explore different types of conditional statements in python.
+        </p>
+        <h2>If Conditional Statement</h2>
+        <p>
+            If statement is the simplest form of a conditional statement. It executes a block of code if the given condition is true.
+        </p>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250716182224807781/if---------statement.webp" alt="if statement">
+        <h3>Example</h3>
+        <textarea id="code1" class="auto-expand" rows="5" cols="50">
+age = 20
+if age >= 18:
+    print("Eligible to vote.")
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code1', 'output1')">Run Code</button>
+    <h2>Output</h2>
+    <pre id ="output1"></pre>
+    <h3>Short Hand if</h3>
+    <p>
+       Short-hand if statement allows us to write a single-line if statement. 
+    </p>
+    <h3>Example</h3>
+    <textarea id = 'code2' class="auto-expand" cols = '50' rows="5">
+age = 19
+if age > 18: print("Eligible to Vote")
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output2"></pre>
+        </section>
+        <section>
+            <h2>If else Conditional Statement</h2>
+            <p>
+                If Else allows us to specify a block of code that will execute if the condition(s) associated with an if or elif statement evaluates to False. Else block provides a way to handle all other cases that don't meet the specified conditions.
+            </p>
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250716182254852339/if---------else---------statement.webp" alt="if else">
+            <h3>Example</h3>
+            <textarea id = 'code3' class="auto-expand" cols="50" rows="5">
+age = 10
+if age <= 12:
+    print("Travel for free.")
+else:
+    print("Pay for ticket")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <pre id="output3"></pre>
+            <h3>Short Hand if-else</h3>
+            <p>
+                The short-hand if-else statement allows us to write a single-line if-else statement.
+            </p>
+            <h3>Example</h3>
+            <textarea id = 'code4' class="auto-expand" cols = '50' rows = '5'>
+marks = 45
+res = "pass" if marks >= 40 else "Fail"
+print(f"Result: {res}")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+            <p>
+            <div class="note-box" >
+            <i><strong>Note:</strong> This method is also known as ternary operator. Ternary Operator essentially a shorthand for the if-else statement that allows us to write more compact and readable code, especially for simple conditions.</i></div>
+            </p>
+        </section>
+        <section>
+            <h2>elif Statement</h2>
+            <p>
+                elif statement in Python stands for "else if." It allows us to check multiple conditions, providing a way to execute different blocks of code based on which condition is true. Using elif statements makes our code more readable and efficient by eliminating the need for multiple nested if statements.
+            </p>
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250716182337330909/If-elif-else-Statement-.webp" alt="elseif" >
+            <h3>Example</h3>
+            <textarea id = 'code5' class="auto-expand" cols = '50' rows = '5'>
+age = 25
+
+if age <= 12:
+    print("Child.")
+elif age <= 19:
+    print("Teenager.")
+elif age <= 35:
+    print("Young adult.")
+else:
+    print("Adult.")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+            <p>
+                The code checks the value of age using if-elif-else. Since age is 25, it skips the first two conditions (age <= 12 and age <= 19), and the third condition (age <= 35) is True, so it prints "Young adult.".
+            </p>
+        </section>
+        <section>
+            <h2>Nested If else Conditional Statement</h2>
+            <p>
+                Nested if..else means an if-else statement inside another if statement. We can use nested if statements to check conditions within conditions.
+            </p>
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250716182337948840/Nested-statement.webp" alt= "nest if else" >
+            <h3>Example</h3>
+            <textarea id = 'code6' class="auto-expand" cols = '50' rows = '5'>
+age = 70
+is_member = True
+
+if age >= 60:
+    if is_member:
+        print("30% senior discount!")
+    else:
+        print("20% senior discount.")
+else:
+    print("Not eligible for a senior discount.")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+        </section>
+        <section>
+            <h2>Ternary Conditional Statement</h2>
+            <p>
+                A ternary conditional statement is a compact way to write an if-else condition in a single line. It’s sometimes called a "conditional expression."
+            </p>
+            <h3>Example</h3> 
+            <textarea id = 'code7' class="auto-expand" cols = '50' rows = '5'>
+# Assign a value based on a condition
+age = 20
+s = "Adult" if age >= 18 else "Minor"
+print(s)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output7"></pre>
+            <p>Here:</p>
+            <ul>
+                <li>If age >= 18 is True, status is assigned "Adult".</li>
+                <li>Otherwise, status is assigned "Minor".</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Match-Case Statement</h2>
+            <p>
+                Match-case statement is Python's version of a switch-case found in other languages. It allows us to match a variable's value against a set of patterns.
+            </p>
+            <h3>Example:</h3>
+             <textarea id = 'code8' class="auto-expand" cols = '50' rows = '5'>
+number = 2
+
+match number:
+    case 1:
+        print("One")
+    case 2 | 3:
+        print("Two or Three")
+    case _:
+        print("Other number")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output8"></pre>
+            <h2>Recommended Problems</h2>
+            <ul>
+                <li>Even or Odd</li>
+                <li>Positive, Negative, or Zero</li>
+                <li>Largest of Two Numbers</li>
+                <li>Grade Calculator</li>
+                <li>Leap Year Checker</li>
+                <li>Closest Number</li>
+                <li>Factorial</li>
+                <li>Check Strong Number</li>
+            </ul>
+        </section>
+    </main>
+    <br>
+    <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

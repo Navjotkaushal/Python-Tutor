@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lists in Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Lists in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Introduction to Lists</h2>
+      <p>
+        A list in Python is an ordered collection of items. 
+        Unlike strings, lists are <b>mutable</b>, meaning you can change, add, or remove elements after creation.  
+        Lists are written using square brackets <b>[]</b>, and items are separated by commas.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Lists can hold numbers, strings, booleans, and even other lists inside them.</i></div>
+
+      <h3>Example: Creating Lists</h3>
+      <textarea id="code1" class="auto-expand" rows="6" cols="50">
+numbers = [1, 2, 3, 4, 5]
+mixed = [10, "Python", 3.14, True]
+nested = [1, [2, 3], [4, 5]]
+
+print(numbers)
+print(mixed)
+print(nested)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output1"></pre>
+    </section>
+
+    <section>
+      <h2>Accessing List Elements</h2>
+      <p>
+        Elements in a list can be accessed using indexes.  
+        The first item is at index 0, the second at index 1, and so on.  
+        You can also use negative indexes: -1 refers to the last element, -2 to the second last, etc.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Slicing allows you to extract a part of the list without modifying it.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="6" cols="50">
+fruits = ["apple", "banana", "cherry", "date"]
+print(fruits[0])    # First element
+print(fruits[-1])   # Last element
+print(fruits[1:3])  # Slice from index 1 to 2
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output2"></pre>
+    </section>
+
+    <section>
+      <h2>Modifying Lists</h2>
+      <p>
+        Since lists are mutable, you can change their contents. lists support various methods to modify them. It includes:
+      <ul>
+        <li><b>Changing Elements:</b> Assign a new value to a specific index.</li>
+        <li><b>Adding Elements:</b> Use <code>append()</code> to add to the end, or <code>insert()</code> to add at a specific position.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code3" class="auto-expand" rows="7" cols="50">
+fruits = ["apple", "banana", "cherry"]
+fruits[1] = "blueberry"
+fruits.append("date")
+fruits.insert(1, "kiwi")
+print(fruits)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output3"></pre>
+    </section>
+
+    <section>
+      <h2>Removing Elements</h2>
+      <p>
+        You can remove elements from a list using several methods.
+      <ul>
+        <li><b>remove(value)</b>: Removes the first occurrence of the specified value.</li>
+        <li><b>pop([index])</b>: Removes and returns the item at the given index (last item if index not specified).</li>
+        <li><b>del list[index]</b>: Deletes the item at the specified index.</li>
+        <li><b>clear()</b>: Removes all items from the list.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code4" class="auto-expand" rows="8" cols="50">
+fruits = ["apple", "banana", "cherry", "date"]
+fruits.remove("banana")
+print(fruits)
+
+fruits.pop()   # Removes last
+print(fruits)
+
+del fruits[0]  # Delete by index
+print(fruits)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output4"></pre>
+    </section>
+
+    <section>
+      <h2>List Functions and Methods</h2>
+      <p>
+        Python lists come with built-in functions and methods to perform common tasks:
+      <ul>
+        <li><b>len(list)</b>: Returns the number of items in the list.</li>
+        <li><b>min(list)</b>: Returns the smallest item in the list.</li>
+        <li><b>max(list)</b>: Returns the largest item in the list.</li>
+        <li><b>sum(list)</b>: Returns the sum of all items in a numeric list.</li>
+        <li><b>list.sort()</b>: Sorts the list in ascending order.</li>
+        <li><b>list.reverse()</b>: Reverses the order of the list.</li>
+        <li><b>list.count(value)</b>: Returns how many times a value appears in the list.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code5" class="auto-expand" rows="10" cols="50">
+numbers = [5, 2, 9, 1, 7]
+print(len(numbers))
+print(min(numbers))
+print(max(numbers))
+print(sum(numbers))
+
+numbers.sort()
+print(numbers)
+
+numbers.reverse()
+print(numbers)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output5"></pre>
+    </section>
+
+    <section>
+      <h2>List Comprehension</h2>
+      <p>
+        List comprehension provides a short and elegant way to create lists.  
+        It is often used instead of loops when building lists from sequences.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> List comprehensions are faster and cleaner than using a for-loop for simple tasks.</i></div>
+
+      <h3>Example</h3>
+      <textarea id="code6" class="auto-expand" rows="8" cols="50">
+squares = [x**2 for x in range(6)]
+print(squares)
+
+evens = [x for x in range(10) if x % 2 == 0]
+print(evens)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output6"></pre>
+    </section>
+
+    <section>
+      <h2>Newer Features (Python 3.8+)</h2>
+      <p>
+        Recent Python versions added useful features for lists:
+      </p>
+      <ul>
+        <li><b>Walrus operator (:=)</b>: Assign values inside expressions, including comprehensions.</li>
+        <li><b>copy()</b>: Makes a shallow copy of the list.</li>
+        <li><b>clear()</b>: Removes all elements, leaving an empty list.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code7" class="auto-expand" rows="10" cols="50">
+# Walrus operator in list comprehension
+numbers = [1, 2, 3, 4, 5, 6]
+squares = [y for x in numbers if (y := x**2) > 10]
+print(squares)
+
+# Copy and clear
+nums = [1, 2, 3]
+nums_copy = nums.copy()
+print(nums_copy)
+
+nums.clear()
+print(nums)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output7"></pre>
+    </section>
+
+    <section>
+      <h2>Advanced List Operations</h2>
+      <p>
+        Beyond basics, Python lists support powerful techniques:
+      </p>
+      <ul>
+        <li><b>Unpacking:</b> Assign list elements directly to variables.</li>
+        <li><b>zip():</b> Combine two or more lists element-wise.</li>
+        <li><b>map() and filter():</b> Apply functions to lists without explicit loops.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code8" class="auto-expand" rows="12" cols="50">
+# Unpacking
+nums = [1, 2, 3]
+a, b, c = nums
+print(a, b, c)
+
+# zip()
+names = ["Nav", "Sam", "Leo"]
+scores = [90, 85, 88]
+combined = list(zip(names, scores))
+print(combined)
+
+# map() and filter()
+numbers = [1, 2, 3, 4, 5]
+doubles = list(map(lambda x: x*2, numbers))
+print(doubles)
+
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+print(evens)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output8"></pre>
+    </section>
+
+    <h2>Recommended Problems</h2>
+    <ul>
+      <li><b>Problem 1:</b> Find the largest element in a list</li>
+      <li><b>Problem 2:</b> Reverse a list without using built-in functions</li>
+      <li><b>Problem 3:</b> Remove duplicates from a list</li>
+      <li><b>Problem 4:</b> Merge two lists into one sorted list</li>
+      <li><b>Problem 5:</b> Check if a list is a palindrome</li>
+      <li><b>Problem 6:</b> Find the second largest number in a list</li>
+      <li><b>Problem 7:</b> Flatten a nested list using list comprehension</li>
+      <li><b>Problem 8:</b> Rotate a list left by k positions</li>
+      <li><b>Problem 9:</b> Count frequency of elements in a list</li>
+      <li><b>Problem 10:</b> Remove all even numbers from a list</li>
+      <li><b>Problem 11:</b> Pair two lists element-wise using zip()</li>
+      <li><b>Problem 12:</b> Apply a function to all list elements using map()</li>
+    </ul>
+    <br>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

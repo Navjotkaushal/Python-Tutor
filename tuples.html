@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuples in Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Tuples in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Introduction to Tuples</h2>
+      <p>
+        A tuple is an <b>ordered</b> collection of items in Python, very similar to lists.  
+        The key difference is that tuples are <b>immutable</b>, meaning once created, their elements cannot be changed.  
+        Tuples are written using parentheses <b>()</b>, and items are separated by commas.
+      </p>
+      <div class="note-box"><i><strong>Note:</strong> Because tuples are immutable, they are faster than lists and can be used as keys in dictionaries.</i></div>
+
+      <h3>Example: Creating Tuples</h3>
+      <textarea id="code1" class="auto-expand" rows="7" cols="50">
+# Different types of tuples
+empty = ()
+single = (10,)          # Single-element tuple needs a comma
+numbers = (1, 2, 3, 4)
+mixed = (1, "Python", 3.14, True)
+
+print(empty)
+print(single)
+print(numbers)
+print(mixed)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output1"></pre>
+    </section>
+
+    <section>
+      <h2>Accessing Tuple Elements</h2>
+      <p>
+        Tuple elements are accessed by their index numbers, starting from 0.  
+        Negative indexing works the same as lists, where <code>-1</code> gives the last element.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="6" cols="50">
+fruits = ("apple", "banana", "cherry", "date")
+print(fruits[0])    # First element
+print(fruits[-1])   # Last element
+print(fruits[1:3])  # Slice from index 1 to 2
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output2"></pre>
+    </section>
+
+    <section>
+      <h2>Tuple Immutability</h2>
+      <p>
+        Once created, a tuple cannot be modified. You cannot add, remove, or change elements.  
+        However, if a tuple contains a mutable object like a list, that list can still be modified.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code3" class="auto-expand" rows="8" cols="50">
+t = (1, 2, 3)
+# t[0] = 10   # ❌ This will cause an error
+
+nested = (1, [2, 3], 4)
+nested[1].append(5)  # ✅ The list inside tuple can change
+print(nested)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output3"></pre>
+    </section>
+
+    <section>
+      <h2>Tuple Functions and Methods</h2>
+      <p>
+        Tuples support a few built-in functions and methods:
+        </p>
+        <ul>
+            <li><b>len(tuple)</b>: Returns the number of items in the tuple.</li>
+            <li><b>max(tuple)</b>: Returns the largest item in the tuple.</
+            <li><b>min(tuple)</b>: Returns the smallest item in the tuple.</li>
+            <li><b>sum(tuple)</b>: Returns the sum of all items in a numeric tuple.</li>
+            <li><b>tuple.count(value)</b>: Returns how many times a value appears in the tuple.</li>
+            <li><b>tuple.index(value)</b>: Returns the index of the first occurrence
+            of the specified value.</li>
+
+        </ul>
+      <h3>Example</h3>
+      <textarea id="code4" class="auto-expand" rows="9" cols="50">
+t = (5, 2, 7, 2, 9)
+
+print(len(t))
+print(max(t))
+print(min(t))
+print(sum(t))
+
+print(t.count(2))
+print(t.index(7))
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output4"></pre>
+    </section>
+
+    <section>
+      <h2>Packing and Unpacking Tuples</h2>
+      <p>
+        Tuples allow you to pack multiple values into one variable and unpack them into multiple variables easily.  
+        This is widely used in Python for returning multiple values from a function.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code5" class="auto-expand" rows="8" cols="50">
+# Packing
+person = ("Nav", 21, "Student")
+
+# Unpacking
+name, age, role = person
+print(name)
+print(age)
+print(role)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output5"></pre>
+    </section>
+
+    <section>
+      <h2>Advanced Tuple Usage</h2>
+      <p>
+        Tuples are used in many advanced scenarios:
+      </p>
+      <ul>
+        <li>As <b>keys in dictionaries</b> (because they are hashable).</li>
+        <li>In <b>nested structures</b> like a tuple of tuples.</li>
+        <li>For <b>multiple assignments</b> in one line.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code6" class="auto-expand" rows="10" cols="50">
+# Tuple as dictionary key
+coords = {(0,0): "Origin", (1,2): "Point A"}
+print(coords[(1,2)])
+
+# Multiple assignment
+a, b, c = (10, 20, 30)
+print(a, b, c)
+
+# Nested tuple
+nested = ((1, 2), (3, 4), (5, 6))
+print(nested)
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output6"></pre>
+    </section>
+
+    <section>
+      <h2>Newer Features (Python 3.9+)</h2>
+      <p>
+        Python has introduced type hinting improvements for tuples:
+      </p>
+      <ul>
+        <li><b>tuple[int, str, float]</b> → A tuple with fixed types for each element.</li>
+        <li><b>tuple[int, ...]</b> → A tuple of variable length, but all elements must be integers.</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code7" class="auto-expand" rows="8" cols="50">
+# Type hints for tuples (Python 3.9+)
+def student_info(data: tuple[str, int]):
+    name, age = data
+    print(f"Name: {name}, Age: {age}")
+
+student_info(("Nav", 21))
+      </textarea>
+      <br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2>
+      <pre id="output7"></pre>
+    </section>
+
+    <h2>Recommended Problems</h2>
+    <ul>
+      <li><b>Problem 1:</b> Find the maximum and minimum in a tuple</li>
+      <li><b>Problem 2:</b> Convert a tuple to a list and back</li>
+      <li><b>Problem 3:</b> Check if an element exists in a tuple</li>
+      <li><b>Problem 4:</b> Count the frequency of elements in a tuple</li>
+      <li><b>Problem 5:</b> Write a function that returns multiple values as a tuple</li>
+      <li><b>Problem 6:</b> Create a dictionary with tuple keys</li>
+        
+    </ul>
+    <br>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

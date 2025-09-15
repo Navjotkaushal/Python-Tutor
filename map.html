@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Function</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+        <nav>
+            <h1>Python map() Function</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+<main>
+    <section>
+        <h2>Python map() function</h2>
+        <p>
+            <code>map()</code> function in Python applies a given function to each element of an iterable (list, tuple, set, etc.) and returns a map object (iterator). It is a higher-order function used for uniform element-wise transformations, enabling concise and efficient code.
+        </p>
+        <p>
+            Let's start with a simple example of using map() to convert a list of strings into a list of integers.
+        </p>
+        <h3>Example</h3>
+         <textarea class="auto-expand" id="code1" rows="5" cols="50">
+s = ['1', '2', '3', '4']
+res = map(int, s)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                <code>map()</code> applies <code>int()</code> to each element in s which changes their datatype from string to int.
+            </p>
+            <h3>Syntax</h3>
+            <div class="syntax-box">
+map(function, iterable,..)  
+            </div>
+            <h3>Parametres:</h3>
+            <ul>
+                <li><b>function: </b>The function to apply to every element of the iterable.</li>
+                <li><b>iterable: </b>One or more iterable objects (list, tuple, etc.) whose elements will be processed.</li>
+            </ul>
+            <div class="note-box">
+                <strong>Note:</strong>You can pass multiple iterables if the function accepts multiple arguments. 
+            </div>
+    </section>
+    <section>
+        <h2>Converting map objects to a list</h2>
+        <p>
+            By default, <code>map()</code> function returns a map object, which is an iterator. In many cases, we will need to convert this iterator to a list to work with the results directly.
+        </p>
+        <p>
+            <b>Example: </b>Let's see how to double each elements of the given list.
+        </p>
+         <textarea class="auto-expand" id="code2" rows="5" cols="50">
+# Custom function to be applied
+# in map
+def double(val):
+    return val * 2
+
+# Let us apply double on every member
+a = [1, 2, 3, 4]    
+res = list(map(double, a))
+print(res)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>map(double, a)</b> applies <code>double()</code> to each element in a.</li>
+                <li><code>list()</code> converts the map object to a list.</li>
+            </ul>
+    </section>
+    <section>
+    <h2>map() with lambda</h2>
+    <p>
+        We can use a lambda function instead of a custom function with map() to make code shorter and easier. Let's see how to improve above code for better readability.
+    </p>
+     <textarea class="auto-expand" id="code3" rows="5" cols="50">
+a = [1, 2, 3, 4]
+res = list(map(lambda x: x ** 2, a))
+print(res)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                <b>lambda x: </b> x ** 2 squares each number and the results are converted into a list.
+            </p>
+            <h2>map() with multiple iterables</h2>
+            <p>We can use <code>map()</code> with multiple iterables if the function we are applying takes more than one argument.</p>
+            <p>
+                <b>Example:</b> In this example, <code>map()</code> takes two iterables (a and b) and applies lambda function to add corresponding elements from both lists.
+            </p>
+            <textarea class="auto-expand" id="code4" rows="5" cols="50">
+a = [1, 2, 3]
+b = [4, 5, 6]
+res = map(lambda x, y: x + y, a, b)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                <code>map()</code> takes x from a aand y from b and adds them.
+            </p>
+            <h2>Converting strings to Uppercase</h2>
+            <p>
+                This example show how we can use map() to convert a list of strings to uppercase.
+            </p>
+             <textarea class="auto-expand" id="code5" rows="5" cols="50">
+fruits = ['apple', 'banana', 'cherry']
+res = map(str.upper, fruits)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                str.upper method is applied to each element in the list fruits using map(). The result is a list of uppercase versions of each fruit name.
+            </p>
+            <h2>Extracting first characcter from strings</h2>
+            <p>
+                In this example, we use map() to extract the first character from each string in a list.
+            </p>
+             <textarea class="auto-expand" id="code6" rows="5" cols="50">
+words = ['apple', 'banana', 'cherry']
+res = map(lambda s: s[0], words)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                lambda s: s[0] extracts first character from each string in the list words. map() applies this lambda function to every element, resulting in a list of the first characters of each word.
+            </p>
+            <h2>Remove whitespaces from strings</h2>
+            <p>
+                This example demonstrates how to use map() to remove leading and trailing whitespaces from each string in a list.
+            </p>
+             <textarea class="auto-expand" id="code7" rows="5" cols="50">
+s = ['  hello  ', '  world ', ' python  ']
+res = map(str.strip, s)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output7"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                str.strip method removes leading and trailing whitespaces from each string in list strings. map() function applies str.strip to each element and returning a list of trimmed strings.
+            </p>
+            <h2>Calculate fahrenheit from celsius</h2>
+            <p>
+                In this example, we use <code>map()</code> to convert a list of temperatures from Celsius to Fahrenheit.
+            </p>
+             <textarea class="auto-expand" id="code8" rows="5" cols="50">
+s = ['  hello  ', '  world ', ' python  ']
+res = map(str.strip, s)
+print(list(res))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output8"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                <b>lambda c: (c * 9/5) + 32 </b>converts each Celsius temperature to Fahrenheit using standard formula. map() function applies this transformation to all items in the list celsius.
+            </p>
+    </section>
+</main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

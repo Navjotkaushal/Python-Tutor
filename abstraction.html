@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstraction</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Abstraction in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header>  
+  <main>
+    <section>
+        <h2>Data Abstraction in Python</h2>
+        <p>
+            Data abstraction means showing only the essential features and hiding the complex internal details.
+        </p>
+        <p>
+            Technically, in Python abstraction is used to hide the implementation details from the user and expose only necessary parts, making the code simpler and easier to interact with.
+        </p>
+        <h3>Example of Data Abstraction</h3>
+        <p>
+            A smartphone is a great real-life example of data abstraction you can make calls or take photos without knowing how signals or storage work. Only essential features are shown, complex details are hidden.
+        </p>
+        <h2>Why do we need Data Abstraction?</h2>
+        <ul>
+            <li>It hides internal logic and only shows the necessary details, making it easier to use complex systems.</li>
+            <li>Sensitive or unnecessary details are not exposed, reducing chances of misuse or accidental changes.</li>
+            <li>Users can focus on what the object does instead of how it does it.</li>
+            <li>Internal changes don’t affect external code, making it easier to update or modify code components.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Abstarct Base Class</h2>
+        <p>
+           In Python, an Abstract Base Class (ABC) is used to achieve data abstraction by defining a common interface for its subclasses. It cannot be instantiated directly and serves as a blueprint for other classes. 
+        </p>
+        <p>
+            Abstract classes are created using abc module and @abstractmethod decorator, allowing developers to enforce method implementation in subclasses while hiding complex internal logic.
+        </p>
+        <h3>Example</h3>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+from abc import ABC, abstractmethod
+
+class Greet(ABC):
+    @abstractmethod
+    def say_hello(self):
+        pass  # Abstract method
+
+class English(Greet):
+    def say_hello(self):
+        return "Hello!"
+
+g = English()
+print(g.say_hello())
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Greet is an abstract class with a method say_hello() that has no implementation.</li>
+        <li>English implements this method and returns a greeting.</li>
+        <li>This keeps structure fixed while letting subclasses define their own behavior.</li>
+      </ul>
+      <h2>Components of Abstraction</h2>
+      <p>
+        Abstraction in Python is made up of key components like abstract methods, concrete methods, abstract properties and class instantiation rules. These elements work together to define a clear and enforced structure for subclasses while hiding unnecessary implementation details. Let's discuss them one by one.
+      </p>
+      <h3>Abstarct Method</h3>
+      <p>
+        Abstract methods are method declarations without a body defined inside an abstract class. They act as placeholders that force subclasses to provide their own specific implementation, ensuring consistent structure across derived classes.
+      </p>
+      <h3>Example</h3>
+       <textarea id="code2" class="auto-expand" rows="5" cols="60">
+from abc import ABC, abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def make_sound(self):
+        pass  # Abstract method, no implementation here
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        <code>make_sound()</code> is an abstract method in Animal class, so it doesn't have any code inside it.
+      </p>
+      <h3>Concrete Method</h3>
+      <p>
+        Concrete methods are fully implemented methods within an abstract class. Subclasses can inherit and use them directly, promoting code reuse without needing to redefine common functionality.
+      </p>
+      <h3>Example</h3>
+        <textarea id="code3" class="auto-expand" rows="5" cols="60">
+from abc import ABC, abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def make_sound(self):
+        pass  # Abstract method, to be implemented by subclasses
+
+    def move(self):
+        return "Moving"  # Concrete method with implementation
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <p><code>move()</code></p> method is a concrete method in Animal class. It is implemented and does not need to be overridden by Dog class.
+      <h3>Abstract Proprties</h3>
+      <p>
+        Abstract properties work like abstract methods but are used for properties. These properties are declared with @property decorator and marked as abstract using @abstractmethod. Subclasses must implement these properties.
+      </p>
+      <h3>Example</h3>
+        <textarea id="code4" class="auto-expand" rows="5" cols="60">
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @property
+    @abstractmethod
+    def species(self):
+        pass  # Abstract property, must be implemented by subclasses
+
+class Dog(Animal):
+    @property
+    def species(self):
+        return "Canine"
+
+# Instantiate the concrete subclass
+dog = Dog()
+print(dog.species)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>species is an abstract property in Animal class and it is marked as @abstractmethod.</li>
+        <li>Dog class implements species property, making it a concrete subclass that can be instantiated.</li>
+        <li>Abstract properties enforce that a subclass provides property’s implementation.</li>
+      </ul>
+      <h3>Abstarct Class Instantiation</h3>
+      <p>
+        Abstract classes cannot be instantiated directly. This is because they contain one or more abstract methods or properties that lack implementations. Attempting to instantiate an abstract class results in a TypeError.
+      </p>
+       <textarea id="code5" class="auto-expand" rows="5" cols="60">
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def make_sound(self):
+        pass
+
+animal = Animal()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Animal class is abstract because it has make_sound() method as an abstract method.</li>
+        <li>Instantiating Animal() raises a TypeError because abstract classes with unimplemented methods can't be instantiated, only fully implemented subclasses can.</li>
+      </ul>
+    </section>
+  </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

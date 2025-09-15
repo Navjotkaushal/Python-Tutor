@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathlib Module</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+    <nav>
+      <h1>Pathlib Module in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header> 
+<main>
+    <section>
+        <h2>Pathlib Module in Python</h2>
+        <p>
+            The pathlib module in Python (introduced in version 3.4) provides an object-oriented way to work with filesystem paths. Unlike traditional os.path which treats paths as plain strings, pathlib represents them as objects, making operations like path joining, file reading/writing and checking existence much cleaner and cross-platform.
+        </p>
+        <p>
+            Path class in pathlib module is the main class used to represent and interact with file and directory paths on the actual file system.
+        </p>
+        <h2>why do we need Pathlib module?</h2>
+        <ul>
+            <li>Provides an object-oriented alternative to os.path and string-based file handling.</li>
+            <li><strong>Cross-platform compatibility: </strong>same code works on Windows, Linux, macOS.</li>
+            <li>Simplifies common tasks like file reading, writing and directory traversal.</li>
+            <li><strong>Safer operations: </strong>avoids manual string concatenation by offering methods and operator overloading (/).</li>
+        </ul>
+        <h2>Importing Path Class</h2>
+        <p>
+            To begin using pathlib, import the Path class:
+        </p>
+        <div class="syntax-box">
+from pathlib import Path
+        </div>
+
+        <h2>Common File and Directory Operations</h2>
+        <p>
+            The pathlib module simplifies everyday tasks like listing folders, checking file details and reading or writing files. Let’s explore some examples.
+        </p>
+        <h3>Listing Subdirectories</h3>
+        <p>
+            To view all subdirectories within a given directory, use iterdir() method and filter results using .is_dir(). This helps you easily identify folders without scanning files.
+        </p>
+        <p>
+            <strong>Example: </strong>This code lists all subdirectories inside root (/ on Linux or C:/ on Windows).
+        </p>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+p = Path('/')
+for subdir in p.iterdir():
+    if subdir.is_dir():
+        print(subdir)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Path('/'): </strong>Creates a Path object pointing to root directory (/ in Unix/Linux or C:/ in Windows).</li>
+        <li><strong>iterdir(): </strong>Returns all immediate entries (files and directories) in path p.</li>
+        <li><strong>is_dir(): </strong>Checks if the current entry is a directory (ignores files).</li>
+      </ul>
+      <h2>Listing Python Source Files in this Directory Tree</h2>
+      <p>
+        To find all Python files (.py) within a folder and its subfolders, use rglob() method from pathlib. It performs a recursive search, making it easy to scan entire directory trees for specific file types.
+      </p>
+      <p>
+        <strong>Example: </strong>This code recursively searches for all .py files in the root directory.
+      </p>
+          <textarea id="code2" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+p = Path('/')
+files = p.rglob('*.py')
+for f in files:
+    print(f)
+      </textarea><br>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+
+      <p>
+        Here, unlike iterdir() which lists only immediate contents, rglob(*.py) recursively finds all .py files under the directory tree.
+      </p>
+      <h2>Navigating Inside a Directory Tree</h2>
+      <p>
+        Pathlib makes directory navigation simple by overloading / operator. This allows you to join paths cleanly and create new Path objects without using manual string concatenation.
+      </p>
+      <p>
+        <strong>Example: </strong>This code joins an existing path with "example.txt" to create a new path object.
+      </p>
+               <textarea id="code3" class="auto-expand" rows="5" cols="60">
+sp = p / 'example.txt'
+print(sp)
+      </textarea><br>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>/ operator: </strong>Overloaded by pathlib to join paths in an object-oriented way.</li>
+        <li><strong>p / 'example.txt': </strong>Creates a new Path object by joining p (a directory) with 'example.txt'.</li>
+      </ul>
+      <div class="note-box">
+<strong>Note: </strong>The exact output depends on your operating system (/example.txt on Linux/macOS, \example.txt on Windows).
+      </div>
+      <h2>Querying Path Properties</h2>
+      <p>
+        The pathlib module makes it easy to inspect various properties of a file or directory path, such as whether it's absolute, its name, extension, parent directory, etc all using simple methods.
+      </p>
+      <p>
+        <strong>Example: </strong>This code checks whether the path is absolute, retrieves the file name, extension and parent directory.
+      </p>
+        <textarea id="code4" class="auto-expand" rows="5" cols="60">
+# Check if the path is absolute
+print("Is absolute:", sp.is_absolute())
+
+# Get the file name
+print("File name:", sp.name)
+
+# Get the extension
+print("Extension:", sp.suffix)
+
+# Get the parent directory
+print("Parent directory:", sp.parent)
+      </textarea><br>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h2>Reading and Writing to a File</h2>
+      <p>
+        Pathlib makes file handling easy by allowing you to open, read and write files directly through Path objects no need for manual path strings or separate functions.
+      </p>
+      <p>
+        <strong>Example: </strong>This code reads content from example.txt and writes "Hello, tutor!" into output.txt.
+      </p>
+      <textarea id="code5" class="auto-expand" rows="5" cols="60">
+# Reading from a file
+with (p / 'example.txt').open('r') as file:
+    content = file.read()
+    print(content)
+
+# Writing to a file
+with (p / 'output.txt').open('w') as file:
+    file.write("Hello, tutor!")
+      </textarea><br>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>open('r') opens file in read mode and open('w') opens file in write mode (creates or overwrites).</li>
+        <li>read() reads file's content and write() writes text to file.</li>
+      </ul>
+      <h2>Hierarchy of Path Classes in pathlib Module</h2>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250723184919331831/purepath.webp" alt="pathliib">
+      <h2>Types of Pathlib Module</h2>
+      <p>
+        Path classes in pathlib module are divided into Pure paths and Concrete paths. Let's discuss it clearly with examples.
+      </p>
+      <h3>Pure paths</h3>
+      <p>
+        Pure path classes perform only path manipulations without touching the file system. They are useful for cross-platform string-based path handling (join, split, normalize).
+      </p>
+      <p>
+        PurePaths can be instantiated in following ways using:
+      </p>
+      <h3>1. PurePath class</h3>
+      <p>
+        It allows you to work with and manipulate path strings. When instantiated, it automatically returns a PurePosixPath or PureWindowsPath based on operating system, making it ideal for cross-platform path handling.
+      </p>
+      <p>
+        <strong>Example: </strong>This code imports PurePath class and creates a path object using PurePath('foo/bar') which represents path as a string. Then print() function displays resulting path object.
+      </p>
+      <textarea id="code6" class="auto-expand" rows="5" cols="60">
+from pathlib import PurePath
+obj = PurePath('foo/bar') # Instantiate PurePath class
+print(obj)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>2. PurePosixPath class</h3>
+      <p>
+        This class from pathlib module represents UNIX-style paths (used in Linux and macOS). It is meant for systems that use forward slashes / and should not be used on Windows.
+      </p>
+      <p>
+        <strong>Example: </strong>This code imports PurePosixPath class and creates a UNIX-style path object using PurePosixPath('foo/bar'), which represents given path purely as a string.
+      </p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+from pathlib import PurePosixPath
+obj = PurePosixPath('foo/bar') # Instantiate PurePosixPath class
+print(obj)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h3>3. PureWindowPath class</h3>
+      <p>
+        This class is used to handle Windows-style file system paths. PureWindowsPath understands Windows path conventions (like backslashes and drive letters), making it useful for creating or manipulating Windows paths even on non-Windows systems.
+      </p>
+      <p>
+        <strong>Example: </strong>This code imports PureWindowsPath class and creates a path object using PureWindowsPath('foo/bar'), print() function displays resulting path object using backslashes (\) as per Windows path conventions.
+      </p>
+      <textarea id="code8" class="auto-expand" rows="5" cols="60">
+from pathlib import PureWindowsPath
+obj = PureWindowsPath('foo/bar') # Instantiate PureWindowsPath class
+print(obj)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+      <h2>Output</h2><pre id="output8"></pre>
+      <h2>Concrete Paths</h2>
+      <p>
+        Concrete path classes interact with actual file system and support both path manipulations and file I/O operations. They provide methods for reading, writing, checking file existence, creating directories, etc.
+      </p>
+      <p>
+        We can instantiate a concrete path in following ways using:
+      </p>
+      <h3>1. Path class:</h3>
+      <p>
+        It represents a path and allows for a variety of methods that interact directly with the filesystem. Depending on system Python is running on, Path will behave like either PosixPath or WindowsPath.
+      </p>
+      <p>
+        <strong>Example: </strong>This code imports Path and creates a concrete path object using Path('/usr/local/bin'), which represents a real path in file system. The print() function displays resulting Path object.
+      </p>
+        <textarea id="code9" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+obj = Path('/usr/local/bin') # Instantiate Path class
+print(obj)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+      <h2>Output</h2><pre id="output9"></pre>
+      <h3>2. PosixPath class:</h3>
+      <p>
+        This class is used specifically in UNIX-like systems (Linux, macOS). It inherits all methods from Path and PurePosixPath. It provides methods for UNIX-specific filesystem interaction.
+      </p>
+      <p>
+        <strong>
+            Example: 
+        </strong>This code imports PosixPath class and creates a concrete path object using PosixPath('/usr/local/bin') which represents a Unix-style file system path.
+      </p>
+         <textarea id="code10" class="auto-expand" rows="5" cols="60">
+from pathlib import PosixPath
+obj = PosixPath('/usr/local/bin') # Instantiate PosixPath class
+print(obj)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+      <h2>Output</h2><pre id="output10"></pre>
+      <h3>3. WindowPath class:</h3>
+      <p>
+    This class is used on Windows systems. It inherits from Path and PureWindowsPath, adapting path operations to Windows standards. This includes handling paths with drive letters and backslashes.
+      </p>
+      <p>
+        <strong>Example: </strong>This code imports WindowsPath class and creates a concrete path object using WindowsPath('C:/Program Files/') which represents a Windows-style file system path.
+      </p>
+       <textarea id="code11" class="auto-expand" rows="5" cols="60">
+from pathlib import WindowsPath
+obj = WindowsPath('C:/Program Files/') # Instantiate WindowsPath class
+print(obj)
+      </textarea><br>
+      <h2>Output</h2><pre id="output11"></pre>
+      <p>
+        Below are few methods provided by Path class:
+      </p>
+      <h3>1. cwd() method:</h3>
+      <p>
+        This method returns a new path object which represents current working directory. For instance, calling Path.cwd() will give us path from where your Python script is executed.
+      </p>
+      <p>
+        <strong>Example: </strong>This code gets the current working directory where the Python script is executed.
+      </p>
+       <textarea id="code12" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+dir = Path.cwd()
+print(dir)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code12','output12')">Run Code</button>
+      <h2>Output</h2><pre id="output12"></pre>
+      <h3>2. exists() method:</h3>
+      <p>
+        It checks whether specified path exists on the disk. It returns True if the path exists, otherwise False.
+      </p>
+      <p>
+        <strong>Example: </strong>This code checks whether the given path exists.
+      </p>
+       <textarea id="code13" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+path = '/home/Nav/Desktop'
+obj = Path(path) # Create Path object
+print(obj.exists())
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code13','output13')">Run Code</button>
+      <h2>Output</h2><pre id="output13"></pre>
+      <h3>3. is_dir() method:</h3>
+      <p>
+        This method is used to determine if path points to a directory. It returns True if the path is a directory, otherwise False.
+      </p>
+      <p>
+        <strong>Example: </strong>This code checks whether the given path is a directory.
+      </p>
+       <textarea id="code14" class="auto-expand" rows="5" cols="60">
+from pathlib import Path
+path = '/home/Nav/Desktop'
+obj = Path(path) # Instantiate the Path class
+print(obj.is_dir())
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code14','output14')">Run Code</button>
+      <h2>Output</h2><pre id="output14"></pre>
+    </section>
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

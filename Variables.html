@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Variables</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Skulpt (if you’ll run Python in browser later) -->
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <h1>🐍 Python Variables</h1>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Intro -->
+    <section>
+      <p>In Python, variables are used to store data that can be referenced and manipulated during program execution. A variable is essentially a name that is assigned to a value. Unlike many other programming languages, Python variables do not require explicit declaration of type—the type is inferred based on the value assigned.</p>
+      <p>Variables act as placeholders for data. They allow us to store and reuse values in our program.</p>
+      <h3>Example:</h3>
+      <textarea id="code1" rows="5" cols="50">
+# Assigning a value to a variable
+x = 10  
+name = "nav"
+print(x)
+print(name)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+    </section>
+
+    <!-- Table of Contents -->
+    <section>
+      <h2>Table of Contents</h2>
+      <ul>
+        <li>Rules for Naming Variables</li>
+        <li>Assigning Values to Variables</li>
+        <li>Multiple Assignments</li>
+        <li>Type Casting a Variable</li>
+        <li>Getting the Type of a Variable</li>
+        <li>Object References</li>
+        <li>Deleting Variables with <code>del</code></li>
+        <li>Practical Examples</li>
+        <li>Recommended Problems</li>
+      </ul>
+    </section>
+
+    <!-- Rules -->
+    <section>
+      <h2>Rules for Naming Variables</h2>
+      <ul>
+        <li>Names can contain letters, digits, and underscores (_).</li>
+        <li>Names cannot start with a digit.</li>
+        <li>Names are case-sensitive ( <code>myVar</code> ≠ <code>myvar</code> ).</li>
+        <li>Avoid Python keywords ( <code>if</code> , <code>for</code> , <code>else</code> , etc. ).</li>
+      </ul>
+      <h3>Valid Example:</h3>
+            <textarea id="code2" rows="5" cols="50">
+age = 21
+_color = "ilac"
+total_score = 95.5
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+            <h3>Unvalid Example:</h3>
+            <textarea id="code3" rows="5" cols="50">
+1name == "error"
+class = 10
+user-name = "Doe"
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+    </section>
+
+    <!-- Assigning -->
+    <section>
+      <h2>Assigning Values to Variables</h2>
+      <h3>Basic Assignment</h3>
+      <p>Use the assignment operator (=): <code>x = 5</code></p>
+      <h3>Try Python Code:</h3>
+            <textarea id="code4" rows="5" cols="50">
+x = 5
+y = 3.14
+z= "Hii"
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+
+      <h3>Dynamic Typing</h3>
+      <p>Python infers the type at runtime. Example: <code>x = "Hello"</code> makes <code>x</code> a string.</p>
+      <h3>Try Python Code:</h3>
+            <textarea id="code5" rows="5" cols="50">
+x = 10
+x = "Now I'm a string"
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+    </section>
+
+    <!-- Multiple Assignments -->
+    <section>
+      <h2>Multiple Assignments</h2>
+      <h3>Assigning the Same Value</h3>
+      <p>Python allows assigning the same value to multiple variables in a single line, which can be useful for initializing variables with the same value</p>
+      <h3>Try Python Code:</h3>
+            <textarea id="code6" rows="5" cols="50">
+a = b = c = 100
+print(a, b, c)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6 ')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+      <h3>Assigning Different Values</h3>
+      <p>We can assign different values to multiple variables simultaneously, making the code concise and easier to read.</p>
+      <h3>Try Python Code:</h3>
+            <textarea id="code7" rows="5" cols="50">
+x, y, z = 1, 2.5, "Python"
+print(x, y, z)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output7"></pre>
+    </section>
+
+    <!-- Type Casting -->
+    <section>
+      <h2>Type Casting a Variable</h2>
+      <p>Convert values using built-in functions:</p>
+      <ul>
+        <li><code>int()</code> → integer</li>
+        <li><code>float()</code> → floating-point</li>
+        <li><code>str()</code> → string</li>
+        <li><code>list()</code> , <code>tuple()</code> , <code>dict()</code></li>
+      </ul>
+      <h3>Try Python Code:</h3>
+            <textarea id="code8" rows="13" cols="50">
+# Casting variables
+s = "10"  # Initially a string
+n = int(s)  # Cast string to integer
+cnt = 5
+f = float(cnt)  # Cast integer to float
+age = 25
+s2 = str(age)  # Cast integer to string
+
+# Display results
+print(n)  
+print(f)  
+print(s2)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output8"></pre>
+    </section>
+
+    <!-- Type Checking -->
+    <section>
+      <h2>Getting the Type of a Variable</h2>
+      <p>In Python, we cann determine the type of a variable using the <code>type()</code> function. This built-in-function returns the type of the object passed to it.</p>
+      <h3>Try Python Code:</h3>
+            <textarea id="code9" rows="15" cols="50">
+# Define variables with different data types
+n = 42
+f = 3.14
+s = "Hello, World!"
+li = [1, 2, 3]
+d = {'key': 'value'}
+bool = True
+
+# Get and print the type of each variable
+print(type(n))   
+print(type(f)) 
+print(type(s))   
+print(type(li))     
+print(type(d))     
+print(type(bool))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output9"></pre>
+    </section>
+
+    <!-- Object Reference -->
+    <section>
+      <h2>Object References in Python</h2>
+      <p>Variables are references to objects in memory. If two variables point to the same object, changing one reference doesn’t change the other unless reassigned.</p>
+      <figure>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220720165502/1.png" alt="Variable reference 1" width="300">
+        <figcaption>x = 5 → x points to the object 5</figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220720165503/2.png" alt="Variable reference 2" width="300">
+        <figcaption>y = x → both reference the same object</figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220720165503/3.png" alt="Variable reference 3" width="300">
+        <figcaption>x reassigned → points to a new object</figcaption>
+      </figure>
+      <figure>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220720165504/4.png" alt="Variable reference 4" width="300">
+        <figcaption>y reassigned → now points to “Computer”</figcaption>
+      </figure>
+    </section>
+
+    <!-- Delete -->
+    <section>
+      <h2>Deleting Variables</h2>
+      <p>Use <code>del</code> to remove a variable:</p>
+      <p><code>del x</code></p>
+      <ul>
+        <li>After deletion, <code>x</code> no longer exists.</li>
+        <li>If no references remain, the object is garbage-collected.</li>
+      </ul>
+      <h3>Try Python Code:</h3>
+            <textarea id="code10" rows="10" cols="50">
+# Assigning value to variable
+x = 10
+print(x) 
+
+# Removing the variable using del
+del x
+
+# Trying to print x after deletion will raise an error
+# print(x)  # Uncommenting this line will raise NameError: name 'x' is not defined
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output10"></pre>
+    </section>
+
+    <!-- Practical Examples -->
+    <section>
+      <h2>Practical Examples</h2>
+      <ul>
+        <li>Swap two variables: <code>x, y = y, x</code></li>
+        <p>Using multiple assignments, we can swap the values of two variables without needing a temporary variable.</p>
+      </ul>
+      <h3>Try Python Code:</h3>
+            <textarea id="code11" rows="8" cols="50">
+x = 10
+y = 20
+print("Before swap: x =", x, "y =", y)
+
+# Swapping
+x, y = y, x
+print("After swap: x =", x, "y =", y)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output11"></pre>
+    </section>
+
+    <!-- Problems -->
+    <section>
+      <h2>Recommended Problems</h2>
+      <ul>
+        <li>Calculate rectangle area using variables.</li>
+        <li>Convert Celsius → Fahrenheit.</li>
+        <li>Swap two variables without a temp variable.</li>
+        <li>Calculate shopping cart total with prices + quantities.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Previous Page</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionaries in Python</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+<header>
+    <nav>
+        <h1>Dictionaries in Python</h1>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Introduction to Dictionaries</h2>
+        <p>
+            A dictionary is a built-in Python data type that stores data in <b>key-value pairs</b>.  
+            Unlike lists or tuples, where elements are accessed by index, dictionary elements are accessed using <b>keys</b>.  
+            Dictionaries are defined using curly braces <code>{}</code>.
+        </p>
+        <textarea id="code1" class="auto-expand" rows="5" cols="50">
+# Creating a dictionary
+student = {"name": "Nav", "age": 21, "course": "AI"}
+print(student)
+print(type(student))
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output1"></pre>
+
+        <div class="note-box">
+            <i><strong>Note:</strong> 
+                Dictionary keys must be unique and immutable (like strings, numbers, or tuples).  
+                Values can be of any type and may be duplicated.
+            </i>
+        </div>
+    </section>
+
+    <section>
+        <h2>Accessing Elements</h2>
+        <p>
+            You can access values using their keys with square brackets or the safer <b>get()</b> method.
+        </p>
+        <textarea id="code2" class="auto-expand" rows="5" cols="50">
+student = {"name": "Nav", "age": 21, "course": "AI"}
+print(student["name"])     # Using brackets
+print(student.get("course"))  # Using get()
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output2"></pre>
+
+        <div class="note-box">
+            <i><strong>Tip:</strong> If a key doesn’t exist, <b>[]</b> raises an error, while <b>get()</b> returns None or a default value.</i>
+        </div>
+    </section>
+
+    <section>
+        <h2>Adding and Updating Values</h2>
+        <p>Dictionaries are mutable, so you can add new key-value pairs or update existing ones.</p>
+        <textarea id="code3" class="auto-expand" rows="5" cols="50">
+student = {"name": "Nav", "age": 21}
+student["age"] = 22           # Update value
+student["course"] = "Python"  # Add new key
+print(student)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output3"></pre>
+    </section>
+
+    <section>
+        <h2>Dictionary Methods</h2>
+        <p>Python offers useful methods for working with dictionaries:</p>
+        <ul>
+            <li><b>keys()</b> – returns all keys</li>
+            <li><b>values()</b> – returns all values</li>
+            <li><b>items()</b> – returns key-value pairs</li>
+            <li><b>update()</b> – merges another dictionary</li>
+            <li><b>pop()</b> – removes a key and returns its value</li>
+            <li><b>popitem()</b> – removes the last inserted key-value pair</li>
+            <li><b>clear()</b> – removes all items</li>
+            <li><b>copy()</b> – returns a shallow copy</li>
+        </ul>
+        <textarea id="code4" class="auto-expand" rows="5" cols="50">
+student = {"name": "Nav", "age": 21, "course": "AI"}
+print(student.keys())
+print(student.values())
+print(student.items())
+
+student.update({"age": 22})
+print(student)
+
+student.pop("course")
+print(student)
+
+student_copy = student.copy()
+print(student_copy)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output4"></pre>
+    </section>
+
+    <section>
+        <h2>Dictionary Comprehension</h2>
+        <p>
+            Like lists, dictionaries also support comprehension syntax for quick creation.
+        </p>
+        <textarea id="code5" class="auto-expand" rows="5" cols="50">
+squares = {x: x**2 for x in range(6)}
+print(squares)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output5"></pre>
+    </section>
+
+    <section>
+        <h2>Packing and Unpacking</h2>
+        <p>
+            Dictionaries can be unpacked into functions or merged using <b>**</b>.
+        </p>
+        <textarea id="code6" class="auto-expand" rows="5" cols="50">
+def greet(name, age):
+    print(f"Hello {name}, age {age}")
+
+data = {"name": "Nav", "age": 21}
+greet(**data)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output6"></pre>
+    </section>
+
+    <section>
+        <h2>Advanced Usage</h2>
+        <p>Dictionaries are powerful for real-world use cases:</p>
+        <ul>
+            <li>Storing configuration data</li>
+            <li>Implementing maps and lookup tables</li>
+            <li>Counting items with <b>collections.Counter</b></li>
+            <li>Nested dictionaries for structured data</li>
+        </ul>
+        <textarea id="code7" class="auto-expand" rows="5" cols="50">
+student = {
+    "name": "Nav",
+    "grades": {"Math": 90, "Python": 95}
+}
+print(student["grades"]["Python"])
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output7"></pre>
+    </section>
+
+    <section>
+        <h2>New Features in Python 3.7+</h2>
+        <ul>
+            <li>Dictionaries preserve insertion order (from Python 3.7+).</li>
+            <li>The <b>|</b> operator merges two dictionaries (Python 3.9+).</li>
+            <li>The <b>|=</b> operator updates a dictionary (Python 3.9+).</li>
+        </ul>
+        <textarea id="code8" class="auto-expand" rows="5" cols="50">
+dict1 = {"a": 1, "b": 2}
+dict2 = {"b": 3, "c": 4}
+
+merged = dict1 | dict2
+print(merged)
+
+dict1 |= {"d": 5}
+print(dict1)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+        <h3>Output</h3>
+        <pre id="output8"></pre>
+    </section>
+
+    <section>
+        <h2>Recommended Problems</h2>
+        <ul>
+            <li>Create a dictionary from two lists (keys and values).</li>
+            <li>Count character frequency in a string using a dictionary.</li>
+            <li>Merge two dictionaries without using <b>update()</b>.</li>
+            <li>Check if a key exists in a dictionary.</li>
+            <li>Sort a dictionary by its values.</li>
+            <li>Invert keys and values of a dictionary.</li>
+            <li>Use a nested dictionary to store student marks and retrieve data.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <nav>
+        <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

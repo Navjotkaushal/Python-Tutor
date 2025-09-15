@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Operators</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Skulpt (if you want to run Python in-browser later) -->
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <h1 >🐍 Python Operators</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Intro -->
+    <section>
+      <p>In Python, operators are used to perform operations on values and variables. These are standard symbols for logical and arithmetic operations.</p>
+      <ul>
+        <li><b>Operator:</b> Special symbol (e.g., <code>+</code> , <code>*</code> , <code>/</code> ).</li>
+        <li><b>Operand:</b> The value on which the operator acts.</li>
+      </ul>
+    </section>
+
+    <!-- Types -->
+    <section>
+      <h2>Types of Operators in Python</h2>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240430181610/Operators-in-python.webp" alt="Types of Operators in Python" width="500">
+    </section>
+
+    <!-- Arithmetic -->
+    <section>
+      <h2>Arithmetic Operators</h2>
+      <p>Used for basic math operations like addition, subtraction, multiplication, and division.</p>
+      <div class="note-box">
+        <i><strong>Note: </strong>In Python 3+, division always returns a float. Use for integer division.</i>
+      </div>
+      <h3>Example</h3>
+      <textarea id="code1" class="auto-expand" rows="25" cols="50" > 
+# Variables
+a = 15
+b = 4
+
+# Addition
+print("Addition:", a + b)  
+
+# Subtraction
+print("Subtraction:", a - b) 
+
+# Multiplication
+print("Multiplication:", a * b)  
+
+# Division
+print("Division:", a / b) 
+
+# Floor Division
+print("Floor Division:", a // b)  
+
+# Modulus
+print("Modulus:", a % b) 
+
+# Exponentiation
+print("Exponentiation:", a ** b)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+    </section>
+
+    <!-- Comparison -->
+    <section>
+      <h2>Comparison Operators</h2>
+      <p>Compare values and return <code>True</code> or <code>False</code>.</p>
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="10" cols="50" >
+a = 13
+b = 33
+
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)
+print(a >= b)
+print(a <= b)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+    </section>
+    <section>
+      <h2>Logical Operators</h2>
+      <p>
+        Python Logical operators perform <b>Logical AND</b>, <b>Logical OR </b>and <b>Logical NOT </b>operations. It is used to combine conditional statements.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code3" class="auto-expand" rows="5" cols="50" >
+a = True
+b = False
+print(a and b)
+print(a or b)
+print(not a)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+      
+      
+    </section>
+
+    <!-- Bitwise -->
+    <section>
+      <h2>Bitwise Operators</h2>
+      <p>
+        Python Bitwise operators act on bits and perform bit-by-bit operations. These are used to operate on binary numbers.
+      </p>
+      <p>Work at the binary (bit) level:</p>
+      <ul>
+        <li><code>&</code> AND</li>
+        <li><code>|</code> OR</li>
+        <li><code>^</code> XOR</li>
+        <li><code>~</code> NOT</li>
+        <li><code><<</code> Left Shift</li>
+        <li><code>>></code> Right Shift</li>
+      </ul>
+      <h3>Example</h3>
+      <textarea id="code4" class="auto-expand" rows="10" cols="50" >
+a = 10
+b = 4
+
+print(a & b)
+print(a | b)
+print(~a)
+print(a ^ b)
+print(a >> 2)
+print(a << 2)
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output4"></pre>
+    </section>
+
+    <!-- Assignment -->
+    <section>
+      <h2>Assignment Operators</h2>
+      <p>
+        Python Assignment operators are used to assign values to the variables. This operator is used to assign the value of the right side of the expression to the left side operand.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code5" class="auto-expand" rows="11" cols="50" >
+a = 10
+b = a
+print(b)
+b += a
+print(b)
+b -= a
+print(b)
+b *= a
+print(b)
+b <<= a
+print(b)
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output5"></pre>
+    </section>
+
+    <!-- Identity -->
+    <section>
+      <h2>Identity Operators</h2>
+      <p>
+        In Python, is and is not are the identity operators both are used to check if two values are located on the same part of the memory. Two variables that are equal do not imply that they are identical. 
+      </p>
+      <div class="note-box">
+        <i><b>is </b>: True if the operands are identical<br> 
+<b>is not </b>: True if the operands are not identical </i>
+      </div>
+      <h3>Example</h3>
+      <textarea id="code6" class="auto-expand" rows="6" cols="50" >
+a = 10
+b = 20
+c = a
+
+print(a is not b)
+print(a is c)
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output6"></pre>
+    </section>
+
+    <!-- Membership -->
+    <section>
+      <h2>Membership Operators</h2>
+      <p>
+        In Python, in and not in are the membership operators that are used to test whether a value or variable is in a sequence.
+      </p>
+      <div class="note-box">
+        <i><b>in </b>: True if the value is found in the sequence<br> 
+<b>not in </b>: True if the value is not found in the sequence </i>
+      </div>
+      <h3>Example</h3>
+      <textarea id="code7" class="auto-expand" rows="13" cols="50" >
+x = 24
+y = 20
+list = [10, 20, 30, 40, 50]
+
+if (x not in list):
+    print("x is NOT present in given list")
+else:
+    print("x is present in given list")
+
+if (y in list):
+    print("y is present in given list")
+else:
+    print("y is NOT present in given list")
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output7"></pre>
+    </section>
+
+    <!-- Ternary -->
+    <section>
+      <h2>Ternary Operator</h2>
+      <p>
+        in Python, Ternary operators also known as conditional expressions are operators that evaluate something based on a condition being true or false. It was added to Python in version 2.5. 
+      </p>
+      <p>
+        It simply allows testing a condition in a single line replacing the multiline if-else making the code compact
+      </p>
+      <div class="note-box">
+        <i><b>Syntax: </b> [on_true] if [expression] else [on_false] </i>
+        </div>
+      <h3>Example</h3>
+      <textarea id="code8"  class="auto-expand" rows="4" cols="50" >
+a, b = 10, 20
+min = a if a < b else b
+
+print(min)
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output8"></pre>
+    </section>
+
+    <!-- Precedence -->
+    <section>
+      <h2>Precedence & Associativity of Operators</h2>
+      <h3>Operator Precedence</h3>
+      <p>This is used in an expression with more than one operator with different precedence to determine which operation to perform first.</p>
+      <h3>Example:</h3>
+      <textarea id="code9" class="auto-expand" rows="9" cols="50" >
+expr = 10 + 20 * 30
+print(expr)
+name = "Alex"
+age = 0
+
+if name == "Alex" or name == "John" and age >= 2:
+    print("Hello! Welcome.")
+else:
+    print("Good Bye!!")
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output9"></pre>
+          <h3>Operator Associativity</h3>
+      <p>
+        If an expression contains two or more operators with the same precedence then Operator Associativity is used to determine. It can either be Left to Right or from Right to Left.
+      </p>
+      <h3>Example</h3>
+      <textarea id="code10" class="auto-expand" rows="5" cols="50" >
+print(100 / 10 * 10)
+print(5 - 2 + 3)
+print(5 - (2 + 3))
+print(2 ** 3 ** 2)
+          </textarea>
+          <br>
+          <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+          <h2>Output</h2>
+          <pre id="output10"></pre>
+    </section>
+
+    <!-- Problems -->
+    <section>
+      <h2>Recommended Problems</h2>
+      <ul>
+        <li>Practice arithmetic operators</li>
+        <li>Work with logical operators</li>
+        <li>Try bitwise operations</li>
+        <li>Modulo task</li>
+        <li>Last digit of a number</li>
+        <li>Area of a triangle</li>
+        <li>Sum of N numbers</li>
+        <li>LCM & GCD</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Previous</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

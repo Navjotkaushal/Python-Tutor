@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inheritance</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+    <nav>
+      <h1>Polymorphism in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>  
+<main>
+    <section>
+        <h2>Inheritance in Python</h2>
+        <p>
+            Inheritance is a fundamental concept in object-oriented programming (OOP) that allows a class (called a child or derived class) to inherit attributes and methods from another class (called a parent or base class). In this article, we'll explore inheritance in Python.
+        </p>
+        <h3>Syntax</h3>
+        <div class="syntax-box">
+class ParentClass:
+    # Parent class code here
+    pass
+class ChildClass(ParentClass):
+    # Child class code here
+    pass
+        </div>
+        <h3>Explanation:</h3>
+        <ul>
+        <li><strong>ParentClass: </strong>base class that defines attributes and methods.</li>
+        <li><strong>ChildClass(ParentClass): </strong>derived class that inherits everything from the parent.</li>
+        <li>The child can reuse, extend or override parent methods and attributes.</li>
+        </ul>
+        <h2>Why do we need Inheritance?</h2>
+        <ul>
+            <li>Promotes code reusability by sharing attributes and methods across classes.</li>
+            <li>Models real-world hierarchies like Animal -> Dog or Person -> Employee.</li>
+            <li>Simplifies maintenance through centralized updates in parent classes.</li>
+            <li>Enables method overriding for customized subclass behavior.</li>
+            <li>Supports scalable, extensible design using polymorphism.</li>
+        </ul>
+        <h2>Creating a Parent Class</h2>
+        <p>
+            In object-oriented programming, a parent class (also known as a base class) defines common attributes and methods that can be inherited by other classes. These attributes and methods serve as the foundation for the child classes. By using inheritance, child classes can access and extend the functionality provided by the parent class.
+        </p>
+        <p>
+            <strong>Example: </strong>This program creates a simple parent class with attributes name and id.
+        </p>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+class Person(object):
+  def __init__(self, name, id):
+    self.name = name
+    self.id = id
+
+  def Display(self):
+    print(self.name, self.id)
+
+# Driver code
+emp = Person("Elon", 102)
+emp.Display()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>The Person class has two attributes: name and id. These are set when an object of the class is created.</li>
+        <li>The display method prints the name and id of the person.</li>
+      </ul>
+      <h2>Creating a Child Class</h2>
+      <p>
+        A child class (also known as a subclass) is a class that inherits properties and methods from its parent class. The child class can also introduce additional attributes and methods, or even override the ones inherited from the parent.
+      </p>
+      <p>
+        <strong>Example: </strong>This program creates a child class Emp that extends functionality of Person.
+      </p>
+               <textarea id="code2" class="auto-expand" rows="5" cols="60">
+class Emp(Person):
+  def Print(self):
+    print("Emp class called")
+    
+Emp_details = Emp("Mayank", 103)
+Emp_details.Display() # calling parent class function
+Emp_details.Print() # Calling child class function
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>Emp does not define its own __init__. It inherits Person’s constructor directly, so objects of Emp are initialized using the parent’s constructor.
+      </p>
+      <h2>super() Function</h2>
+      <p>
+        super() function is used to call the parent class’s methods. In particular, it is commonly used in the child class’s __init__() method to initialize inherited attributes. This way, the child class can leverage the functionality of the parent class.
+      </p>
+      <p><strong>Example: </strong>Here, Employee uses super() to call the constructor of Person.</p>
+      <textarea id="code3" class="auto-expand" rows="5" cols="60">
+# Parent Class: Person
+class Person:
+    def __init__(self, name, idnumber):
+        self.name = name
+        self.idnumber = idnumber
+
+    def display(self):
+        print(self.name)
+        print(self.idnumber)
+
+# Child Class: Employee
+class Employee(Person):
+    def __init__(self, name, idnumber):
+        super().__init__(name, idnumber)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>The super() function is used inside the __init__() method of Employee to call the constructor of Person and initialize the inherited attributes (name and idnumber).</li>
+        <li>This ensures that the parent class functionality is reused without needing to rewrite the code in the child class.</li>
+      </ul>
+      <h2>Add Properties</h2>
+      <p>
+        Once inheritance is established, both the parent and child classes can have their own properties. Properties are attributes that belong to a class and are used to store data.
+      </p>
+      <p><strong>Example: </strong>Here, parent class has name and idnumber and the child class adds salary and post.</p>
+      <textarea id="code4" class="auto-expand" rows="5" cols="60">
+# Parent Class: Person
+class Person:
+    def __init__(self, name, idnumber):
+        self.name = name
+        self.idnumber = idnumber
+
+    def display(self):
+        print(self.name)
+        print(self.idnumber)
+
+# Child Class: Employee
+class Employee(Person):
+    def __init__(self, name, idnumber, salary, post):
+        super().__init__(name, idnumber)
+        self.salary = salary
+        self.post = post
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Person class has properties name and idnumber.</li>
+        <li>Employee class adds properties salary and post.</li>
+        <li>The properties are initialized when an object is created and they represent the specific data related to the Person and Employee.</li>
+      </ul>
+      <h2>Types of Python Inheritance</h2>
+      <p>Python supports several types of Inheritance:</p>
+      <ol>
+        <li><strong>Single Inheritance: </strong>A child class inherits from one parent class.</li>
+        <li><strong>Multiple Inheritance: </strong>A child class inherits from more than one parent class.</li>
+        <li><strong>Multilevel Inheritance: </strong>A class is derived from a class which is also derived from another class.</li>
+        <li><strong>Hierarchial Inheritance: </strong>Multiple classes inherit from a single parent class.</li>
+        <li><strong>Hybrid Inheritance: </strong>A combination of more than one type of inheritance.</li>
+      </ol>
+      <p><strong>Example: </strong>Demonstrating different inheritance types</p>
+ <textarea id="code5" class="auto-expand" rows="5" cols="60">
+# 1. Single Inheritance
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Employee(Person): 
+    def __init__(self, name, salary):
+        super().__init__(name)
+        self.salary = salary
+
+# 2. Multiple Inheritance
+class Job:
+    def __init__(self, salary):
+        self.salary = salary
+
+class EmployeePersonJob(Employee, Job):  
+    def __init__(self, name, salary):
+        Employee.__init__(self, name, salary)  # Initialize Employee
+        Job.__init__(self, salary)            # Initialize Job
+
+# 3. Multilevel Inheritance
+class Manager(EmployeePersonJob):  
+    def __init__(self, name, salary, department):
+        EmployeePersonJob.__init__(self, name, salary)  # Explicitly initialize EmployeePersonJob
+        self.department = department
+
+# 4. Hierarchical Inheritance
+class AssistantManager(EmployeePersonJob): 
+    def __init__(self, name, salary, team_size):
+        EmployeePersonJob.__init__(self, name, salary)  # Explicitly initialize EmployeePersonJob
+        self.team_size = team_size
+
+# 5. Hybrid Inheritance (Multiple + Multilevel)
+class SeniorManager(Manager, AssistantManager): 
+    def __init__(self, name, salary, department, team_size):
+        Manager.__init__(self, name, salary, department)        # Initialize Manager
+        AssistantManager.__init__(self, name, salary, team_size)  # Initialize AssistantManager
+
+# Creating objects 
+
+# Single Inheritance
+emp = Employee("John", 40000)
+print(emp.name, emp.salary)
+
+# Multiple Inheritance
+emp2 = EmployeePersonJob("Alice", 50000)
+print(emp2.name, emp2.salary)
+
+# Multilevel Inheritance
+mgr = Manager("Bob", 60000, "HR")
+print(mgr.name, mgr.salary, mgr.department)
+
+# Hierarchical Inheritance
+asst_mgr = AssistantManager("Charlie", 45000, 10)
+print(asst_mgr.name, asst_mgr.salary, asst_mgr.team_size)
+
+# Hybrid Inheritance
+sen_mgr = SeniorManager("David", 70000, "Finance", 20)
+print(sen_mgr.name, sen_mgr.salary, sen_mgr.department, sen_mgr.team_size)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>1. Single Inheritance: </strong>Employee inherits from Person, adding a salary attribute.</li>
+        <li><strong>2. Multiple Inheritance: </strong>EmployeePersonJob inherits from both Employee (which already inherits Person) and Job. This allows it to access both name (from Person) and salary (from Job/Employee).</li>
+        <li><strong>3. Multilevel Inheritance: </strong>Manager inherits from EmployeePersonJob, which already includes Employee and Job.</li>
+        <li><strong>4. Hierarchial Inheritance: </strong>AssistantManager also inherits from EmployeePersonJob, demonstrating multiple child classes inheriting from the same parent.</li>
+        <li><strong>5. Hybrid Inheritance: </strong>SeniorManager inherits from both Manager (multilevel) and AssistantManager (hierarchical), combining two inheritance types.</li>
+      </ul>
+    </section>
+</main>
+    
+</body>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</html>

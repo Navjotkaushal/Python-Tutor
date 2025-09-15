@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Module</title>
+       <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+    <nav>
+      <h1>OS Module in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header> 
+  <main>
+    <section>
+        <h2>OS Module in Python</h2>
+        <p>
+            OS module in Python provides functions for interacting with the operating system. OS comes under Python's standard utility modules. This module provides a portable way of using operating system-dependent functionality.
+        </p>
+        <h2>OS Module Functions</h2>
+        <p>
+            Here we will discuss some important functions of the Python os module:
+        </p>
+        <ul>
+            <li>Handling the Current Working Directory</li>
+            <li>Creating a Directory</li>
+            <li>Listing out Files and Directories with Python</li>
+            <li>Deleting Directory or Files using Python</li>
+            <li>File Permissions and Metadata</li>
+        </ul>
+        <h2>1. Handling Current Working Directory</h2>
+        <p>
+            The Current Working Directory (CWD) is the folder where Python is currently operating. When you open files without specifying a full path, Python looks for them inside this directory.
+        </p>
+        <div class="note-box">
+            <strong>Note: </strong>The folder where the Python script is running is known as the Current Directory. This is not the path where the Python script is located.
+        </div>
+        <h3>1.1 Getting the Current working directory </h3>
+        <p>
+            To get the location of the current working directory, os.getcwd() is used.
+        </p>
+        <p>
+            <strong>
+                Example: 
+            </strong>This code uses the 'os' module to get and print the current working directory (CWD) of the Python script. It retrieves the CWD using the 'os.getcwd()' and then prints it to the console.
+        </p>
+          <textarea id="code1" class="auto-expand" rows="5" cols="60">
+import os 
+cwd = os.getcwd() 
+print("Current working directory:", cwd)
+      </textarea><br>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>1.2 Changing the Current working directory</h3>
+      <p>
+        You can change Current Working Directory using os.chdir(path). It takes the target directory path as its only argument and switches the context to that folder.
+      </p>
+      <div class="note-box">
+<strong>Note: </strong>he current working directory is the folder in which the Python script is operating.
+      </div>
+      <p>
+        <strong>Example: </strong>The code checks and displays the current working directory (CWD) twice: before and after changing the directory up one level using os.chdir('../'). It provides a simple example of how to work with the current working directory.
+      </p>
+        <textarea id="code2" class="auto-expand" rows="5" cols="60">
+import os 
+def current_path(): 
+    print("Current working directory before") 
+    print(os.getcwd()) 
+    print() 
+current_path() 
+os.chdir('../') 
+current_path()
+      </textarea><br>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h2>2. Creating a Directory</h2>
+      <p>
+        There are different methods available in the OS module for creating a directory. These are:
+      </p>
+      <ul>
+        <li>os.mkdir()</li>
+        <li>os.makedirs()</li>
+      </ul>
+      <h3>2.1 Using os.mkdir()</h3>
+      <p>
+        os.mkdir() method is used to create a directory named path with the specified numeric mode. This method raises FileExistsError if the directory to be created already exists.
+      </p>
+      <p>
+        <strong>Example: </strong>This code creates two directories: "GeeksforGeeks" within the "D:/Pycharm projects/" directory and "Geeks" within the "D:/Pycharm projects" directory.
+      </p>
+      <ul>
+        <li>The first directory is created using the os.mkdir() method without specifying the mode.</li>
+        <li>The second directory is created using the same method, but a specific mode (0o666) is provided, which grants read and write permissions.</li>
+        <li>The code then prints messages to indicate that the directories have been created.</li>
+      </ul>
+       <textarea id="code3" class="auto-expand" rows="5" cols="60">
+import os
+directory = "Pyathon tutor for coders"
+parent_dir = "D:/Pycharm projects/"
+path = os.path.join(parent_dir, directory)
+
+os.mkdir(path)
+print("Directory '% s' created" % directory)
+directory = "Python"
+parent_dir = "D:/Pycharm projects"
+mode = 0o666
+path = os.path.join(parent_dir, directory)
+os.mkdir(path, mode)
+print("Directory '% s' created" % directory)
+      </textarea><br>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>2.2 Using os.mkdirs()</h3>
+      <p>
+        os.makedirs() method is used to create a directory recursively. That means while making leaf directory if any intermediate-level directory is missing, os.makedirs() method will create them all.
+      </p>
+      <p>
+        <strong>Example: </strong>This code creates two directories, "Nikhil" and "c", within different parent directories. It uses the os.makedirs function to ensure that parent directories are created if they don't exist.
+      </p>
+      <p>
+        It also sets the permissions for the 'c' directory. The code prints messages to confirm the creation of these directories.
+      </p>
+       <textarea id="code4" class="auto-expand" rows="5" cols="60">
+import os
+directory = "Nav"
+parent_dir = "D:/Pycharm projects/Pythontutor/Authors"
+path = os.path.join(parent_dir, directory)
+os.makedirs(path)
+print("Directory '% s' created" % directory)
+directory = "c"
+parent_dir = "D:/Pycharm projects/Pythontutor/a/b"
+mode = 0o666
+path = os.path.join(parent_dir, directory)
+os.makedirs(path, mode)
+print("Directory '% s' created" % directory)
+      </textarea><br>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h2>3. Listing out Files and Directories with Python</h2>
+      <P>
+        os.listdir() method is used to get the list of all files and directories in the specified directory. If we don’t specify any directory, then the list of files and directories in the current working directory will be returned.
+      </P>
+      <p>
+        <strong>Example: </strong>This code lists all the files and directories in the root directory ("/"). It uses the os.listdir function to get the list of files and directories in the specified path and then prints the results.
+      </p>
+       <textarea id="code5" class="auto-expand" rows="5" cols="60">
+import os 
+path = "/"
+dir_list = os.listdir(path) 
+print("Files and directories in '", path, "' :") 
+print(dir_list)
+      </textarea><br>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h2>4. Deleting Directory or Files using Python</h2>
+      <p>
+        OS module provides different methods for removing directories and files in Python. These are:
+      </p>
+      <ul>
+        <li>Using os.remove()</li>
+        <li>Using os.rmdir()</li>
+      </ul>
+      <h3>4.1 Using os.remove() Method</h3>
+      <p>
+        os.remove() method is used to remove or delete a file path. This method can not remove or delete a directory. If the specified path is a directory then OSError will be raised by the method.
+      </p>
+      <p>
+        <strong>Example: </strong>Suppose the file contained in the folder are:
+      </p>
+      <p>
+        This code removes a file named "file1.txt" from the specified location.
+      </p>
+      <p>
+        "D:/Pycharm/projects/Pythontutor/Authors/Nav/". It uses the os.remove function to delete the file at the specified path.
+      </p>
+      <textarea id="code6" class="auto-expand" rows="5" cols="60">
+import os 
+file = 'file1.txt'
+location = "D:/Pycharm projects/Pythontutor/Authors/Nav/"
+path = os.path.join(location, file) 
+os.remove(path)
+      </textarea><br>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>4.2 Using os.mdir()</h3>
+      <p>
+        os.rmdir() method is used to remove or delete an empty directory. OSError will be raised if the specified path is not an empty directory.
+      </p>
+      <p>
+        <strong>Example: </strong>The os.rmdir function to delete the directory. If the directory is empty, it will be removed. If it contains files or subdirectories, you may encounter an error.
+      </p>
+       <textarea id="code7" class="auto-expand" rows="5" cols="60">
+import os 
+directory = "python"
+parent = "D:/Pycharm projects/"
+path = os.path.join(parent, directory) 
+os.rmdir(path)
+      </textarea><br>
+      <h2>Output</h2><pre id="output7"></pre>
+      <h2>5. File Permissions and Metadata</h2>
+      <p>
+        Apart from basic file and directory operations, Python’s os module provides access to lower-level file system metadata and permission handling- useful for scripting, administration and system-level tasks. Three important methods in this category are:
+      </p>
+      <ul>
+        <li><strong>os.chmod(): </strong>Change file or directory permissions.</li>
+        <li><strong>os.chown(): </strong>Change file owner and group (Unix only).</li>
+        <li><strong>os.stat(): </strong>Fetch metadata like file size, modification time, permissions, etc.</li>
+      </ul>
+      <p>
+        These functions allow you to interact with file system properties similar to what you’d do with chmod, chown, and ls -l in Unix/Linux.
+      </p>
+      <h3>5.1 os.chmod()</h3>
+      <p>
+        os.chmod() method is used to change the permissions (read, write, execute) of a file or directory. Permissions must be passed in octal format (e.g., 0o600).
+      </p>
+       <textarea id="code8" class="auto-expand" rows="5" cols="60">
+import os
+
+# Set read-write permissions for owner (0o600)
+os.chmod("sample.txt", 0o600)
+      </textarea><br>
+      <h2>Output</h2><pre id="output8"></pre>
+      <h3>Explanation:</h3><p>0o600 means: </p>
+      <ul>
+        <li><strong>Owner:</strong> Read & write</li>
+        <li><strong>Group: </strong>No permission</li>
+        <li><strong>Others: </strong>No permission</li>
+      </ul>
+      <h3>5.2 os.chown()</h3>
+      <p>
+        os.chown() method allows you to change the owner and group ID of a file. This is typically used in system scripts and requires appropriate permissions. It is used in Unix/Linux systems only.
+      </p>
+      <textarea id="code9" class="auto-expand" rows="5" cols="60">
+import os
+
+# Change owner and group to user ID 1000 and group ID 1000
+os.chown("example.txt", 1000, 1000)
+      </textarea><br>
+      <h2>Output</h2><pre id="output9"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>Both uid and gid must be integers.</li>
+        <li>Requires root access to change file ownership.</li>
+        <li>On unsupported platforms (e.g., Windows), it will raise AttributeError.</li>
+      </ul>
+      <h3>5.3 os.stat()</h3>
+      <p>
+        os.stat() method is used to retrieve metadata about a file such as its size, permissions and timestamps.
+      </p>
+        <textarea id="code10" class="auto-expand" rows="5" cols="60">
+import os
+
+stats = os.stat("example.txt")
+
+print("Size:", stats.st_size, "bytes")
+print("Last modified:", stats.st_mtime)
+print("Permissions:", oct(stats.st_mode)[-3:])
+      </textarea><br>
+      <h2>Output</h2><pre id="output10"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>st_size: </strong>Size in bytes</li>
+        <li><strong>st_mtime: </strong>Last modified timestamp (UNIX time)</li>
+        <li><strong>st-mode: </strong>File mode bits; we extract the last 3 digits for permission info</li>
+        <li>Similar to output of ls -l in Unix/Linux</li>
+      </ul>
+      <h2>Commonly Used Functions</h2>
+      <h3>1. Using os.name function</h3>
+      <p>
+        This function gives the name of the operating system dependent module imported. The following names have currently been registered: 'posix', 'nt', 'os2', 'ce', 'java' and 'riscos'.
+      </p>
+       <textarea id="code11" class="auto-expand" rows="5" cols="60">
+import os
+print(os.name)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+      <h2>Output</h2><pre id="output11"></pre>
+      <h3>2. Using os.error Function</h3>
+      <p>
+        All functions in this module raise OSError in the case of invalid or inaccessible file names and paths, or other arguments that have the correct type, but are not accepted by the operating system. os.error is an alias for built-in OSError exception.
+      </p>
+      <p>
+        This code reads the contents of a file named 'GFG.txt'. It uses a 'try...except' block to handle potential errors, particularly the 'IOError' that may occur if there's a problem reading the file.
+      </p>
+      <p>
+        If an error occurs, it will print a message saying, "Problem reading: tutor.txt." 
+      </p>
+       <textarea id="code12" class="auto-expand" rows="5" cols="60">
+import os
+try:
+    filename = 'tutor.txt'
+    f = open(filename, 'rU')
+    text = f.read()
+    f.close()
+except IOError:
+  print('Problem reading: ' + filename)
+      </textarea><br>
+      <h2>Output</h2><pre id="output12"></pre>
+      <div class="note-box">
+<strong>Note: </strong>os.error is just an alias for Python’s built-in OSError. In modern Python, you should directly use OSError (or FileNotFoundError, PermissionError, etc. for more specific cases).
+      </div>
+      <h3>3. Using os.popen() Function</h3>
+      <p>
+        This method opens a pipe to or from command. The return value can be read or written depending on whether the mode is 'r' or 'w'. 
+      </p>
+      <h3>Syntax</h3>
+      <div class="syntax-box">
+os.popen(command[, mode[, bufsize]])
+      </div>
+      <p>
+        Parameters mode & bufsize are not necessary parameters, if not provided, default 'r' is taken for mode.
+      </p>
+      <p>
+        This code opens a file named 'GFG.txt' in write mode, writes "Hello" to it, and then reads and prints its contents. The use of os.popen is not recommended, and standard file operations are used for these tasks. 
+      </p>
+      <textarea id="code13" class="auto-expand" rows="5" cols="60">
+import os
+fd = "tutor.txt"
+
+file = open(fd, 'w')
+file.write("Hello")
+file.close()
+file = open(fd, 'r')
+text = file.read()
+print(text)
+
+file = os.popen(fd, 'w')
+file.write("Hello")
+      </textarea><br>
+      <h2>Output</h2><pre id="output13"></pre>
+      <div class="note-box">
+        <strong>Note: </strong>Output for popen() will not be shown, there would be direct changes into the file.
+      </div>
+      <h3>4. Using os.close() Function</h3>
+      <p>
+        A file opened using open(), can be closed by close() only. But file opened through os.popen(), can be closed with close() or os.close(). If we try closing a file opened with open(), using os.close(), Python would throw TypeError. 
+      </p>
+       <textarea id="code14" class="auto-expand" rows="5" cols="60">
+import os
+fd = "tutor.txt"
+file = open(fd, 'r')
+text = file.read()
+print(text)
+os.close(file)
+      </textarea><br>
+      <h2>Output</h2><pre id="output14"></pre>
+      <div class="note-box">
+        <strong>Note: </strong>os.close() works only with low-level file descriptors (integers from os.open()), not with file objects created by open(). That’s why the above example raises a TypeError.
+      </div>
+      <h3>5. Using os.rename() Function</h3>
+      <p>
+        A file "old.txt" can be renamed to "new.txt", using the function os.rename(). The name of the file changes only if, the file exists and the user has sufficient privilege permission to change the file.
+      </p>
+       <textarea id="code15" class="auto-expand" rows="5" cols="60">
+import os
+fd = "tutor.txt"
+os.rename(fd,'New.txt')
+os.rename(fd,'New.txt')
+      </textarea><br>
+      <h2>Output</h2><pre id="output15"></pre>
+      <ul>
+        <li>A file name "tutor.txt" exists, thus when os.rename() is used the first time, the file gets renamed.</li>
+        <li>Upon calling the function os.rename() second time, file "New.txt" exists and not "tutor.txt"  thus Python throws FileNotFoundError. </li>
+      </ul>
+      <h3>6. Using os.path.exists() Function</h3>
+      <p>
+        This method will check whether a file exists or not by passing the name of the file as a parameter. OS module has a sub-module named PATH by using which we can perform many more functions. 
+      </p>
+             <textarea id="code16" class="auto-expand" rows="5" cols="60">
+import os 
+#importing os module
+
+result = os.path.exists("file_name") #giving the name of the file as a parameter.
+
+print(result)
+      </textarea><br>
+      <h2>Output</h2><pre id="output16"></pre>
+      <p>As in the above code, the file does not exist it will give output False. If the file exists it will give us output True. </p>
+      <h3>7. Using os.path.getsize() Function</h3>
+      <p>
+        os.path.getsize() function gives us the size of the file in bytes. To use this method we need to pass the name of the file as a parameter.
+      </p>
+        <textarea id="code17" class="auto-expand" rows="5" cols="60">
+import os #importing os module
+size = os.path.getsize("filename")
+print("Size of the file is", size," bytes.")
+      </textarea><br>
+      <h2>Output</h2><pre id="output17"></pre>
+    </section>
+  </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrderedDict</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+    <nav>
+      <h1>OrderedDict in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>
+<main>
+    <section>
+        <h2>OrderedDict in Python</h2>
+        <p>
+            OrderedDict is a subclass of Python’s built-in dictionary dict that remembers the order in which keys are inserted.
+        </p>
+        <ul>
+            <li>In older versions of Python (before 3.7), normal dictionaries did not guarantee order.</li>
+            <li>With OrderedDict, you can rely on consistent insertion order across all Python versions.</li>
+        </ul>
+        <h3>Why do we need OrderedDict</h3>
+        <p>OrderedDict is useful because it provides extra powerful features, such as:</p>
+        <ul>
+            <li>Reordering: You can move elements to the end or beginning using move_to_end() method.</li>
+            <li>Equality Comparison: Two OrderedDicts are equal if they have the same items in the same order.</li>
+            <li>Reversing: You can iterate over the items in reverse order.</li>
+            <li>Popitem: You can pop items in LIFO or FIFO order.</li>
+            <li>Performance: OrderedDict is optimized for frequent insertions and deletions.</li>
+        </ul>
+        <h3>Basic Example</h3>
+          <textarea id="code1" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+
+od = OrderedDict()
+od['apple'] = 1
+od['banana'] = 2
+od['cherry'] = 3
+
+print(list(od.items()))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>We import OrderedDict from the collections module.</li>
+        <li>We create an OrderedDict and add items to it.</li>
+        <li>When we print the items, they appear in the order they were added.</li>
+      </ul>
+      <h2>OrderedDict vs dict</h2>
+      <p>In Python 3.7 and later, the built-in dict maintains insertion order, making OrderedDict less necessary for that purpose. However, OrderedDict still provides additional methods and guarantees that may be useful in certain scenarios.</p>
+      <ul>
+        <li>OrderedDict has methods like move_to_end() and popitem() that are not available in dict.</li>
+        <li>OrderedDict guarantees order across all Python versions, while dict only does so in Python 3.7 and later.</li>
+        <li>OrderedDict can be more efficient for frequent insertions and deletions.</li>
+      </ul>
+      <h3>Example</h3>
+        <textarea id="code2" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+
+print("dict")
+d = {}
+d['a'] = 1
+d['b'] = 2
+d['c'] = 3
+d['d'] = 4
+for key, val in d.items():
+    print(key, val)
+
+print("ordered dict")
+od = OrderedDict()
+od['d'] = 4
+od['b'] = 2
+od['a'] = 1
+od['c'] = 3
+for key, val in od.items():
+    print(key, val)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+        <h2>Output</h2><pre id="output2"></pre>
+        <h3>Explanation:</h3>
+        <ul>
+            <li>First part creates a regular dictionary d, adds keys in order and prints them, showing insertion order .</li>
+            <li>Second part creates an OrderedDict od with keys added in a different order and prints them, preserving that order exactly.</li>
+        </ul>
+        <h2>Key Features of OrderedDict</h2>
+        <p>Now let's go through the most useful features of OrderedDict with examples.</p>
+        <h3>1. Insertion order preservation</h3>
+        <p>
+            <b>OrderedDict </b>maintains the sequence exactly as elements were added. This is particularly useful in applications such as JSON serialization, form field processing or displaying logs, where the order of items carries semantic meaning.
+        </p>
+        <p>
+            <b>
+                Example: 
+            </b>This example shows that OrderedDict preserves the sequence of items as they were added.
+
+        </p>
+          <textarea id="code3" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+
+d = {'a': 1, 'b': 2, 'c': 3}
+for k, v in d.items():
+    print(k, v)
+
+print("OrderedDict:")
+od = OrderedDict([('d', 4), ('b', 2), ('a', 1), ('c', 3)])
+for k, v in od.items():
+    print(k, v)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+        <h2>Output</h2><pre id="output3"></pre>
+        <h3>2. Changing value does not affect order</h3>
+        <p>
+            In an OrderedDict, modifying the value of an existing key does not change its position in the order. This means you can update the values without affecting the original key order.
+        </p>
+        <p>
+            <strong>Example: </strong>This example shows that updating values does not move keys from their original position.
+        </p>
+           <textarea id="code4" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+
+od = OrderedDict([('a', 1), ('b', 2), ('c', 3), ('d', 4)])
+od['c'] = 5  
+
+for k, v in od.items():
+    print(k, v)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+        <h2>Output</h2><pre id="output4"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            This code creates an OrderedDict od with keys 'a', 'b', 'c', and 'd'. It then updates the value of the key 'c' to 5. When printing, the keys remain in their original order, showing that changing a value does not affect the key order in an OrderedDict.
+        </p>
+        <h3>3. Equality checks consider order</h3>
+        <p>
+            Unlike regular dicts, OrderedDict checks both content and order for equality, so differing orders make them unequal. This is useful when order matters.
+        </p>
+        <p>
+            <strong>Example: </strong>This example shows that two OrderedDicts with the same content but different order are not equal.
+        </p>
+         <textarea id="code5" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+
+od1 = OrderedDict([('a', 1), ('b', 2), ('c', 3)])
+od2 = OrderedDict([('c', 3), ('b', 2), ('a', 1)])
+print(od1 == od2)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+        <h2>Output</h2><pre id="output5"></pre>
+        <h3>Explanation:</h3> 
+        <p>
+            This code creates two OrderedDicts od1 and od2, with the same keys and values but in different orders. When comparing them, the result is False because OrderedDicts consider both the content and the order of keys for equality.
+        </p>
+        <h3>4. Reversing an OrderDict</h3>
+        <p>
+            OrderedDict doesn’t have a built-in .reverse() method, but you can reverse its order by using Python’s reversed() function on list(od.items()). Creating a new OrderedDict from this reversed list preserves the reversed order.
+        </p>
+        <p><strong>Example: </strong>This example shows how to reverse an OrderedDict using reversed().</p>
+         <textarea id="code6" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+
+d1 = OrderedDict([('a', 1), ('b', 2), ('c', 3)])
+d2 = OrderedDict(reversed(list(d1.items())))
+
+for k, v in d2.items():
+    print(k, v)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+        <h2>Output</h2><pre id="output6"></pre>
+        <h3>5. Pop last or first item</h3>
+        <p>
+            In OrderedDict, popitem() can remove either the last item (last=True, default) or the first item (last=False). In contrast, a normal dict’s popitem() always removes the last item only.
+        </p>
+        <p>
+            <strong>Example: </strong>This example shows how popitem() can remove items from the last or the first.
+        </p>
+         <textarea id="code7" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+d = OrderedDict([('a', 1), ('b', 2), ('c', 3)])
+
+res = d.popitem(last=True)  # Remove last inserted item
+print(res)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+        <h2>Output</h2><pre id="output7"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            This code removes and returns the last item ('c', 3) from the OrderedDict using popitem(last=True).
+
+
+        </p>
+        <h3>6. Move Keys to front or end</h3>
+        <p>
+            With the move_to_end() method, OrderedDict provides the flexibility to reposition keys. You can push a specific key to the beginning or end of the dictionary without deleting and re-inserting it.
+
+
+        </p>
+        <p>
+            <strong>Example: </strong>This example shows how move_to_end() can move keys to the front or back.
+        </p>
+          <textarea id="code8" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+d = OrderedDict([('a', 1), ('b', 2), ('c', 3)])
+
+d.move_to_end('a')         # Move 'a' to end
+d.move_to_end('b', last=False)  # Move 'b' to front
+
+for k, v in d.items():
+    print(k, v)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+        <h2>Output</h2><pre id="output8"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            This code moves the key 'a' to the end of the OrderedDict and moves 'b' to the front. When printed, the keys appear in the order: 'b', 'c', 'a'.
+        </p>
+        <h3>7. Deleting and re-inserting keys</h3>
+        <p>
+            Deleting and re-inserting a key in an OrderedDict moves it to the end, preserving insertion order. This is useful for tracking recent actions or updating featured items.
+        </p>
+        <p>
+            <strong>Example: </strong>This example shows that when you delete and reinsert a key, it moves to the end.
+        </p>
+         <textarea id="code9" class="auto-expand" rows="5" cols="60">
+from collections import OrderedDict
+od = OrderedDict([('a', 1), ('b', 2), ('c', 3), ('d', 4)])
+od.pop('c')    # Delete 'c'
+
+for k, v in od.items():
+    print(k, v)
+
+od['c'] = 3    # Re-insert 'c' at end
+for k, v in od.items():
+    print(k, v)
+        </textarea><br>
+        <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+        <h2>Output</h2><pre id="output8"></pre>
+        <h3>Explanation:</h3>
+        <p>
+            This code deletes the key 'c' from the OrderedDict, then prints the remaining items. After that, it re-inserts 'c' with its value at the end and prints all items again.
+        </p>
+        <p>
+            Now, let's see in brief the difference between OrderedDict and Dict to sum it up:
+        </p>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dict vs OrderedDict</title>
+</head>
+<body>
+  <h2>Dict vs OrderedDict</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+      <th>Feature</th>
+      <th>Dict</th>
+      <th>OrderedDict</th>
+    </tr>
+    <tr>
+      <td>Maintains insertion order</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Allows key reordering</td>
+      <td>No</td>
+      <td>Yes (move_to_end(key, last=True))</td>
+    </tr>
+    <tr>
+      <td>Pop items from ends</td>
+      <td>No (only popitem() removes last item)</td>
+      <td>Yes ( popitem(last=True/False ) supports both ends)</td>
+    </tr>
+    <tr>
+      <td>Equality check considers order</td>
+      <td>No (order ignored)</td>
+      <td>Yes (order matters)</td>
+    </tr>
+    <tr>
+      <td>Performance</td>
+      <td>Faster</td>
+      <td>Slightly slower</td>
+    </tr>
+  </table>
+</section>
+</main>
+</body>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</html>

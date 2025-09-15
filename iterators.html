@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iterators</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+     <header>
+    <nav>
+      <h1>Iterators in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header>  
+<main>
+    <section>
+        <h2>Iterators in Python</h2>
+        <p>
+            An iterator in Python is an object used to traverse through all the elements of a collection (like lists, tuples or dictionaries) one element at a time. It follows the iterator protocol, which involves two key methods:
+        </p>
+        <ul>
+            <li><strong>__iter__(): </strong>Returns the iterator object itself.</li>
+            <li><strong>__next__(): </strong>Returns the next value from the sequence. Raises StopIteration when the sequence ends.</li>
+        </ul>
+        <h2>Why do we need iterators?</h2>
+        <p>
+            Here are some key benefits:
+        </p>
+        <ul>
+            <li><strong>Lazy Evaluation: </strong>Returns the next value from the sequence. Raises StopIteration when the sequence ends.</li>
+            <li><strong>Generator Integration: </strong>Pairs well with generators and functional tools.</li>
+            <li><strong>Stateful Traversal: </strong>Keeps track of where it left off.</li>
+            <li><strong>Uniform Looping: </strong>Same for loop works for lists, strings and more.</li>
+            <li><strong>Composable Logic: </strong>Easily build complex pipelines using tools like itertools.</li>
+        </ul>
+        <h2>Built-in Iterator Example</h2>
+        <p>
+          Let’s start with a simple example using a string. We will convert it into an iterator and fetch characters one by one:
+        </p>
+          <textarea id="code1" class="auto-expand" rows="5" cols="60">
+s = "NAV"
+it = iter(s)
+
+print(next(it))
+print(next(it))
+print(next(it))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>s is an iterable (string).</li>
+        <li>iter(s) creates an iterator.</li>
+        <li>next(it) retrieves characters one by one.</li>
+      </ul>
+      <h2>Creating a Custom Iterator</h2>
+      <p>
+        Creating a custom iterator in Python involves defining a class that implements the __iter__() and __next__() methods according to the Python iterator protocol.
+      </p>
+      <h3>Steps to follow:</h3>
+      <ul>
+        <li><strong>Define the Class: </strong>Start by defining a class that will act as the iterator.</li>
+        <li><strong>Initialize Attributes: </strong>In the __init__() method of the class, initialize any required attributes that will be used throughout the iteration process.</li>
+        <li><strong>Implement __iter__(): </strong>This method should return the iterator object itself. This is usually as simple as returning self.</li>
+        <li><strong>Implement __next__(): </strong>This method should provide the next item in the sequence each time it's called.</li>
+      </ul>
+      <p>
+        Below is an example of a custom class called EvenNumbers, which iterates through even numbers starting from 2:
+      </p>
+        <textarea id="code2" class="auto-expand" rows="5" cols="60">
+class EvenNumbers:
+    def __iter__(self):
+        self.n = 2  # Start from the first even number
+        return self
+
+    def __next__(self):
+        x = self.n
+        self.n += 2  # Increment by 2 to get the next even number
+        return x
+
+# Create an instance of EvenNumbers
+even = EvenNumbers()
+it = iter(even)
+
+# Print the first five even numbers
+print(next(it))  
+print(next(it)) 
+print(next(it))  
+print(next(it)) 
+print(next(it))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Initialization: </strong>The __iter__() method initializes the iterator at 2, the first even number.</li>
+        <li><strong>Iteration: </strong>The __next__() method retrieves the current number and then increases it by 2, ensuring the next call returns the subsequent even number.</li>
+        <li><strong>Usage: </strong>We create an instance of EvenNumbers, turn it into an iterator and then use the next() function to fetch even numbers one at a time.</li>
+      </ul>
+      <h2>StopIteration Exception</h2>
+      <p>
+        StopIteration exception is integrated with Python’s iterator protocol. It signals that the iterator has no more items to return. Once this exception is raised, further calls to next() on the same iterator will continue raising StopIteration.
+      </p>
+      <h3>Example</h3>
+       <textarea id="code3" class="auto-expand" rows="5" cols="60">
+li = [100, 200, 300]
+it = iter(li)
+
+# Iterate until StopIteration is raised
+while True:
+    try:
+        print(next(it))
+    except StopIteration:
+        print("End of iteration")
+        break
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <p>
+        In this example, the StopIteration exception is manually handled in the while loop, allowing for custom handling when the iterator is exhausted.
+      </p>
+      <h2>Difference between Iterator and Iterable</h2>
+      <p>
+        Although the terms iterator and iterable sound similar, they are not the same. An iterable is any object that can return an iterator, while an iterator is the actual object that performs iteration one element at a time.
+      </p>
+      <p>
+        <strong>Example: </strong>Let’s take a list (iterable) and create an iterator from it.
+      </p>
+      <textarea id="code4" class="auto-expand" rows="5" cols="60">
+# Iterable: list
+numbers = [1, 2, 3]
+
+# Iterator: created using iter()
+it = iter(numbers)
+print(next(it)) 
+print(next(it))  
+print(next(it))
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>numbers is an iterable because it can return an iterator.</li>
+        <li>iter(numbers) creates an iterator object it.</li>
+        <li>next(it) function fetches elements one by one until no more items are left.</li>
+      </ul>
+      <p>
+        To make the difference even clearer, let’s summarize it in a simple table:
+      </p>
+      <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+      <th>Feature</th>
+      <th>Iterable</th>
+      <th>Iterator</th>
+    </tr>
+    <tr>
+      <td>Definition</td>
+      <td>Any object that can return an iterator.</td>
+      <td>Object with a state for iteration.</td>
+    </tr>
+    <tr>
+      <td>Key Method</td>
+      <td>Implements <code>__iter__()</code>.</td>
+      <td>Implements both <code>__iter__()</code> and <code>__next__()</code>.</td>
+    </tr>
+    <tr>
+      <td>Examples</td>
+      <td>List, Tuple, String, Dictionary, Set</td>
+      <td>Objects returned by <code>iter()</code></td>
+    </tr>
+  </table>
+    </section>
+</main> 
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

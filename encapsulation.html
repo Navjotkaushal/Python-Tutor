@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encapsulation</title>
+     <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+    <nav>
+      <h1>Encapsulation in Python</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Topics</a>
+            <ul class="dropdown-content">
+                <li><a href="lesson2.html">Python Basics</a></li>
+                <li><a href="lesson3.html">Functions</a></li>
+                <li><a href="lesson4.html">Data Structures</a></li>
+                <li><a href="lesson5.html">OOPs</a></li>
+                <li><a href="lesson6.html">Exception Handling</a></li>
+                <li><a href="lesson7.html">File Handling</a></li>
+                <li><a href="lesson8.html">Database Handling</a></li>
+                <li><a href="lesson9.html">Packages or Libraries</a></li>
+                <li><a href="lesson10.html">Data Science</a></li>
+                <li><a href="lesson11.html">Web Development</a></li>
+            </ul>
+            </li>
+    </ul>
+    </nav>
+  </header>  
+  <main>
+    <section>
+        <h2>Encapsulation in Python</h2>
+        <p>
+            Encapsulation means hiding internal details of a class and only exposing what’s necessary. It helps to protect important data from being changed directly and keeps the code secure and organized.
+        </p>
+        <p>
+            Technically, encapsulation is an object-oriented programming principle where data (variables) and methods (functions) are bundled together in a class.
+        </p>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250724154235724827/Encapsulation.webp" alt="encapsulation">
+        <h2>Why do we need Encapsulation?</h2>
+        <ul>
+            <li>Protects data from unauthorized access and accidental modification.</li>
+            <li>Controls data updates using getter/setter methods with validation.</li>
+            <li>Enhances modularity by hiding internal implementation details.</li>
+            <li>Simplifies maintenance through centralized data handling logic.</li>
+            <li>Reflects real-world scenarios like restricting direct access to a bank account balance.</li>
+        </ul>
+        <h2>Example of Encapsulation</h2>
+        <p>
+            Encapsulation in Python is like having a bank account system where your account balance (data) is kept private. You can't directly change your balance by accessing account database. Instead, bank provides you with methods (functions) like deposit and withdraw to modify your balance safely.
+        </p>
+        <ul>
+            <li><strong>Private Data (Balance): </strong>Your balance is stored securely. Direct access from outside is not allowed, ensuring data is protected from unauthorized changes.</li>
+            <li><strong>Public Methods (Deposit and Withdraw): </strong>These are the only ways to modify your balance. They check if your requests (like withdrawing money) follow the rules (e.g., you have enough balance) before allowing changes.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Access Specifiers in Python</h2>
+        <p>
+            Access specifiers define how class members (variables and methods) can be accessed from outside the class. They help in implementing encapsulation by controlling the visibility of data. There are three types of access specifiers:
+        </p>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250710130248628645/types_of_access_modifier.webp" alt="encapsulation">
+        <p>Let's discuss it one by one.</p>
+        <h3>Public Members</h3>
+        <p>
+            Public members are variables or methods that can be accessed from anywhere inside the class, outside the class or from other modules. By default, all members in Python are public.
+        </p>
+        <p>
+            They are defined without any underscore prefix (e.g., self.name).
+        </p>
+        <h3>Example:</h3>
+        <p>
+            This example shows how a public attribute (name) and a public method (display_name) can be accessed from outside the class using an object.
+        </p>
+         <textarea id="code1" class="auto-expand" rows="5" cols="60">
+class Public:
+    def __init__(self):
+        self.name = "John"  # Public attribute
+
+    def display_name(self):
+        print(self.name)  # Public method
+
+obj = Public()
+obj.display_name()  # Accessible
+print(obj.name)  # Accessible
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Public Attribute (name): </strong>This attribute is declared without any underscore prefixes. It is accessible from anywhere, both inside and outside of the class.</li>
+        <li><strong>Public Method (display_name): </strong>This method is also accessible from any part of the code. It directly accesses the public attribute and prints its value.</li>
+        <li><strong>Object (obj): </strong>An instance of Public is created, and the display_name method is called, demonstrating how public attributes and methods can be accessed directly.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Mote: </strong>__init__ method is a constructor and runs as soon as an object of a class is instantiated. 
+      </div>
+      <h3>Protected Members</h3>
+      <p>
+        Protected members are variables or methods that are intended to be accessed only within the class and its subclasses. They are not strictly private but should be treated as internal.
+      </p>
+      <p>
+        In Python, protected members are defined with a single underscore prefix (e.g., self._name).
+      </p>
+      <h3>Example:</h3>
+      <p>
+        This example shows how a protected attribute (_age) can be accessed within a subclass, demonstrating that protected members are meant for use within the class and its subclasses.
+      </p>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+class Protected:
+    def __init__(self):
+        self._age = 30  # Protected attribute
+
+class Subclass(Protected):
+    def display_age(self):
+        print(self._age)  # Accessible in subclass
+
+obj = Subclass()
+obj.display_age()
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Protected Attribute (_age): </strong>Prefixed with a single underscore to indicate it’s protected. This is a convention in Python, not enforced it suggests limited access.</li>
+        <li><strong>Subclass Access: </strong>subclass inherits from Protected and can access _age directly.</li>
+        <li><strong>Method (display_age): </strong>Demonstrates that protected members are accessible within the class and its subclasses.</li>
+      </ul>
+      <h3>Private members</h3>
+      <p>
+        Private members are variables or methods that cannot be accessed directly from outside the class. They are used to restrict access and protect internal data.
+      </p>
+      <p>
+        In Python, private members are defined with a double underscore prefix (e.g., self.__salary). Python applies name mangling by internally renaming them (e.g., __salary becomes _ClassName__salary) to prevent direct access.
+      </p>
+      <h3>Example:</h3>
+      <p>
+        This example shows how a private attribute (__salary) is accessed within the class using a public method, demonstrating that private members cannot be accessed directly from outside the class.
+      </p>
+        <textarea id="code3" class="auto-expand" rows="5" cols="60">
+class Private:
+    def __init__(self):
+        self.__salary = 50000  # Private attribute
+
+    def salary(self):
+        return self.__salary  # Access through public method
+
+obj = Private()
+print(obj.salary())  # Works
+#print(obj.__salary)  # Raises AttributeError
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>Private Attribute (--salary): </strong>Defined with double underscores to make it private. Python uses name mangling to restrict direct access.</li>
+        <li><strong>Method (salary): </strong>A public method that safely returns the private attribute’s value.</li>
+        <li><strong>Direct Access: </strong>Attempting obj.__salary raises an AttributeError, showing that private members can't be accessed directly.</li>
+      </ul>
+      <h2>Declaring Protected and Private Methods</h2>
+      <p>
+        In Python, you can control method access levels using naming conventions:
+      </p>
+      <ul>
+        <li>Use a single underscore (_) before a method name to indicate it is protected meant to be used within class or its subclasses.</li>
+        <li>Use a double underscore (__) to define a private method accessible only within class due to name mangling.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Note: </strong>Unlike other programming languages, Python does not enforce access modifiers like public, private or protected at the language level. However, it follows naming conventions and uses a technique called name mangling to support encapsulation.
+      </div>
+      <h3>Example:</h3>
+      <p>
+        This example demonstrates how a protected method (_show_balance) and a private method (__update_balance) are used to control access. The private method updates balance internally, while protected method displays it. Both are accessed via a public method (deposit), showing how Python uses naming conventions for encapsulation.
+      </p>
+         <textarea id="code4" class="auto-expand" rows="5" cols="60">
+class BankAccount:
+    def __init__(self):
+        self.balance = 1000
+
+    def _show_balance(self):
+        print(f"Balance: ₹{self.balance}")  # Protected method
+
+    def __update_balance(self, amount):
+        self.balance += amount             # Private method
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__update_balance(amount)  # Accessing private method internally
+            self._show_balance()           # Accessing protected method
+        else:
+            print("Invalid deposit amount!")
+            
+account = BankAccount()
+account._show_balance()      # Works, but should be treated as internal
+# account.__update_balance(500)  # Error: private method
+account.deposit(500)         # Uses both methods internally
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li><strong>_show_balance(): </strong>(Protected method) Accessible from outside, but intended for internal or subclass use.</li>
+        <li><strong>__update_balance(): </strong>(Private method) Only accessible inside class due to name mangling.</li>
+        <li><strong>deposit(): </strong>Public method that safely uses both private and protected methods.</li>
+      </ul>
+      <h2>Getter and Setter Methods</h2>
+      <p>
+        In Python, getter and setter methods are used to access and modify private attributes safely. Instead of accessing private data directly, these methods provide controlled access, allowing you to:
+      </p>
+      <ul>
+        <li>Read data using a getter method.</li>
+        <li>Update data using a setter method with optional validation or restrictions.</li>
+      </ul>
+      <h3>Example:</h3>
+      <p>
+        This example shows how to use a getter and a setter method to safely access and update a private attribute (__salary).
+      </p>
+        <textarea id="code5" class="auto-expand" rows="5" cols="60">
+class Employee:
+    def __init__(self):
+        self.__salary = 50000  # Private attribute
+
+    def get_salary(self):    # Getter method
+        return self.__salary
+
+    def set_salary(self, amount):   # Setter method
+        if amount > 0:
+            self.__salary = amount
+        else:
+            print("Invalid salary amount!")
+
+emp = Employee()
+print(emp.get_salary())  # Access salary using getter
+
+emp.set_salary(60000)   # Update salary using setter
+print(emp.get_salary())
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>__salary is a private attribute, so it can't be accessed directly from outside the class.</li>
+        <li>get_salary() is a getter method that safely returns the current salary.</li>
+        <li>set_salary(amount) is a setter method that updates the salary only if the amount is positive.</li>
+        <li>The object emp uses these methods to access and modify the salary while keeping the data protected.</li>
+      </ul>
+    </section>
+  </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

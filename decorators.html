@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decorators</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Decorators in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Decorators in Python</h2>
+            <p>
+                In Python, decorators are flexible way to modify or extend behavior of functions or methods, without changing their actual code.
+            </p>
+            <ul>
+                <li>A decorator is essentially a function that takes another function as an argument and returns a new function with enhanced functionality.</li>
+                <li>Decorators are often used in scenarios such as logging, authentication and memorization, allowing us to add additional functionality to existing functions or methods in a clean, reusable way.</li>
+            </ul>
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250728130049228875/Python_Decorator.webp" alt="Decorator Diagram">
+            <p>
+                <b>Example:</b> Let's see an example in which a simple Python decorator adds behavior before and after a function call.
+            </p>
+            <textarea class="auto-expand" id="code1" rows="5" cols="50">
+def decorator(func):
+    def wrapper():
+        print("Before calling the function.")
+        func()
+        print("After calling the function.")
+    return wrapper
+
+@decorator # Applying the decorator to a function
+def greet():
+    print("Hello, World!")
+greet()
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li>decorator takes the greet function as an argument.</li>
+                <li>It returns a new function (wrapper) that first prints a message, calls <code>greet()</code> and then prints another message.</li>
+                <li>@decorator syntax is a shorthand for greet = decorator(greet).</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Decorator with Parameters</h2>
+            <p>
+                Decorators often need to work with functions that have arguments. We use *args and **kwargs so our wrapper can accept any number of arguments.
+            </p>
+            <p>
+                <b>Example: </b>Let's see an example of a decorator that adds functionality before and after a function call.
+            </p>
+             <textarea class="auto-expand" id="code2" rows="5" cols="50">
+def decorator_name(func):
+    def wrapper(*args, **kwargs):
+        print("Before execution")
+        result = func(*args, **kwargs)
+        print("After execution")
+        return result
+    return wrapper
+
+@decorator_name
+def add(a, b):
+    return a + b
+
+print(add(5, 3))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+            <h3>Explanation of Parameters</h3>
+            <ul>
+                <li><b>decorator_name(func): </b>This is the decorator function. It takes another function (func) as input.</li>
+                <li><b>**wrapper(*args, kwargs): </b>A nested function that wraps func. *args collects positional arguments, **kwargs collects keyword arguments, so wrapper works with any function.</li>
+                <li><b>@decorator_name: </b>Syntax sugar for add = decorator_name(add).</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Functions as First-Class Objects</h2>
+            <p>
+                In Python, functions are first-class objects, meaning they can be treated like any other object (such as integers, strings or lists). This allows functions to be assigned to variables, passed as arguments, returned from other functions and stored in data structures enabling flexible programming patterns, including decorators.
+            </p>
+            <p>
+                <b>Example: </b>This code demonstrates all four properties of functions as first-class objects in Python.
+            </p>
+            <textarea class="auto-expand" id="code3" rows="5" cols="50">
+# Assigning a function to a variable
+def greet(n):
+    return f"Hello, {n}!"
+say_hi = greet  # Assign the greet function to say_hi
+print(say_hi("Alice")) 
+
+# Passing a function as an argument
+def apply(f, v):
+    return f(v)
+res = apply(say_hi, "Bob")
+print(res) 
+
+# Returning a function from another function
+def make_mult(f):
+    def mult(x):
+        return x * f
+    return mult
+dbl = make_mult(2)
+print(dbl(5))
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><code>greet()</code> is assigned to say_hi variable, which is used to print a greeting for "Alice".</li>
+                <li><code>apply()</code> takes a function and a value as arguments, applies function to value and returns the result.</li>
+                <li>apply is demonstrated by passing say_hi and "Bob", printing a greeting for "Bob".</li>
+                <li><b>make_mult()</b> creates a multiplier function based on a given factor.</li>
+            </ul>
+            <h2>Role of First-Class Functions in Decorators</h2>
+            <ul>
+                <li>Decorators leverage first-class functions by taking a function as input and returning a new function.</li>
+                <li>This allows decorators to modify or enhance the behavior of existing functions without changing their code.</li>
+                <li>By treating functions as first-class objects, decorators enable code reuse, separation of concerns and cleaner syntax through the use of the @ symbol.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Higher-Order Functions</h2>
+            <p>
+                Higher-order functions are functions that take one or more functions as arguments, return a function as a result or do both. Essentially, a higher-order function is a function that operates on other functions. This is a powerful concept in functional programming and is a key component in understanding how decorators work.
+            </p>
+            <h3>Key Properties of Higher-Order Functions</h3>
+            <ul>
+                <li><b>Taking functions as arguments: </b>A higher-order function can accept other functions as parameters.</li>
+                <li><b>Returning functions: </b>A higher-order function can return a new function that can be called later.</li>
+            </ul>
+            <p>
+                <b>Example: </b>This code shows a higher-order function that takes another function as an argument and applies it to a given value.
+            </p>
+             <textarea class="auto-expand" id="code4" rows="5" cols="50">
+# A higher-order function that takes another function as an argument
+def fun(f, x):
+    return f(x)
+
+# A simple function to pass
+def square(x):
+    return x * x
+res = fun(square, 5) # Using apply_function to apply the square function
+print(res)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+            <h3>Explanation:</h3>
+            <p>
+                fun is a higher-order function because it takes another function f as an argument and applies it to the value x.
+            </p>
+            <h3>Role of Higher-Order Functions in Decorators</h3>
+            <p>
+                Decorators are higher-order functions that take a function, modify it and return a new one with extended or altered behavior.
+            </p>
+        </section>
+        <section>
+            <h2>Types of Decorators</h2>
+            <h3>1. Function Decorators</h3>
+            <p>
+                The most common decorators in Python, used to wrap and enhance functions by adding extra behavior before or after the original function runs.
+            </p>
+            <p>
+                <b>Example: </b>In this Example, a decorator prints a message before and after executing wrapped function.
+            </p>
+            <textarea class="auto-expand" id="code5" rows="5" cols="50">
+def simple_decorator(func):
+    def wrapper():
+        print(">>> Starting function")
+        func()
+        print(">>> Function finished")
+    return wrapper
+
+@simple_decorator
+def greet():
+    print("Hello, World!")
+greet()
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>simple_decorator(func): </b>This decorator takes the function greet as an argument (func) and returns a new function (wrapper) that adds some functionality before and after calling original function.</li>
+                <li><b>@simple_decorator(): </b>This is the decorator syntax. It applies simple_decorator to greet function.</li>
+                <li><b>Calling greet(): </b>When greet() is called, it doesn't just execute original function but first runs added behavior from wrapper function.</li>
+            </ul>
+            <h3>2. Method Decorators</h3>
+            <p>
+                Special decorators used for methods inside a class. They work like function decorators but handle the self parameter for instance methods.
+            </p>
+            <p>
+                <b>Example: </b>Here, a decorator prints a message before and after a method is executed, while correctly handling self argument.
+            </p>
+             <textarea class="auto-expand" id="code6" rows="5" cols="50">
+def method_decorator(func):
+    def wrapper(self, *args, **kwargs):
+        print("Before method execution")
+        res = func(self, *args, **kwargs)
+        print("After method execution")
+        return res
+    return wrapper
+
+class MyClass:
+    @method_decorator
+    def say_hello(self):
+        print("Hello!")
+obj = MyClass()
+obj.say_hello()
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>method_decorator(func): </b>The decorator takes method (say_hello) as an argument (func). It returns a wrapper function that adds behavior before and after calling original method.</li>
+                <li><b>wrapper(self, *args, **kwargs): </b>wrapper must accept self because it is a method of an instance. self is instance of class and *args and **kwargs allow for other arguments to be passed if needed.</li>
+                <li><b>@method_decorator(): </b>This applies method_decorator to say_hello method of MyClass.</li>
+                <li><b>Calling obbj.say_hello(): </b>say_hello method is now wrapped with additional behavior.</li>
+            </ul>
+            <h3>3. Class Decorators</h3>
+            <p>
+                Class decorators are used to modify or enhance behavior of a class. Like function decorators, class decorators are applied to class definition. They work by taking class as an argument and returning a modified version of class.
+            </p>
+            <p>
+                <b>Example: </b>This code demonstrates a class decorator that adds a class_name attribute to a class, storing class’s name.
+            </p>
+              <textarea class="auto-expand" id="code7" rows="5" cols="50">
+def fun(cls):
+    cls.class_name = cls.__name__
+    return cls
+
+@fun
+class Person:
+    pass
+print(Person.class_name)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output7"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>fun(cls): </b>This decorator adds a new attribute, class_name, to class cls. The value of class_name is set to the name of class (cls.__name__).</li>
+                <li><b>@add_class_name: </b>This applies the add_class_name decorator to the Person class.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Biult-in Decorators</h2>
+            <p>
+                Python provides several built-in decorators that are used in class definitions. These decorators modify behavior of methods and attributes in a class, making it easier to manage and use them effectively. The most frequently used built-in decorators are @staticmethod, @classmethod and @property.
+            </p>
+            <h3>@staticmethod</h3>
+            <p>
+                It is used to define a method that doesn't operate on an instance of class (i.e., it doesn't use self). Static methods are called on class itself, not on an instance of class.
+            </p>
+            <p><b>Example: </b>This example shows how to define and use a @staticmethod inside a class.</p>
+            <textarea class="auto-expand" id="code8" rows="5" cols="50">
+class MathOperations:
+    @staticmethod
+    def add(x, y):
+        return x + y
+
+# Using the static method
+res = MathOperations.add(5, 3)
+print(res)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output8"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li>add is a static method defined with @staticmethod decorator.</li>
+                <li>It can be called directly on class MathOperations without creating an instance.</li>
+            </ul>
+            <h3>@classmethod</h3>
+            <p>
+                It is used to define a method that operates on class itself (i.e., it uses cls). Class methods can access and modify class state that applies across all instances of class.
+            </p>
+            <p>
+                <b>Example: </b>This code defines a class Employee with a class variable raise_amount and a class method set_raise_amount that updates this variable for entire class.
+            </p>
+            <textarea class="auto-expand" id="code9" rows="5" cols="50">
+class Employee:
+    raise_amount = 1.05
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+        
+    @classmethod
+    def set_raise_amount(cls, amount):
+        cls.raise_amount = amount
+
+# Using the class method
+Employee.set_raise_amount(1.10)
+print(Employee.raise_amount)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output9"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>set_raise_amount </b>is a class method defined with <code>@classmethod</code> decorator.</li>
+                <li>It can modify class variable raise_amount for class Employee and all its instances.</li>
+            </ul>
+            <h3>@property</h3>
+            <p>
+                It is used to define a method as a property, which allows you to access it like an attribute. This is useful for encapsulating implementation of a method while still providing a simple interface.
+            </p>
+            <p>
+                <b>Example: </b>This code defines a circle class demonstrating @property for controlled attribute access, allowing safe updates to radius.
+            </p>
+             <textarea class="auto-expand" id="code10" rows="5" cols="50">
+class Circle:
+    def __init__(self, radius):
+        self._radius = radius
+
+    @property
+    def radius(self):
+        return self._radius
+
+    @radius.setter
+    def radius(self, value):
+        if value >= 0:
+            self._radius = value
+        else:
+            raise ValueError("Radius cannot be negative")
+
+    @property
+    def area(self):
+        return 3.14159 * (self._radius ** 2)
+
+# Using the property
+c = Circle(5)
+print(c.radius) 
+print(c.area)    
+c.radius = 10
+print(c.area)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output10"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li>radius and area are properties defined with <code>@property</code> decorator.</li>
+                <li>radius property also has a setter method to allow modification with validation.</li>
+                <li>These properties provide a way to access and modify private attributes while maintaining encapsulation.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>Chaining Multiple Decorators</h3>
+            <p>
+                Chaining decorators means applying multiple decorators to same function. Each decorator wraps function in sequence, adding layered behavior.
+            </p>
+            <p>
+                <b>Example: </b>This example shows how chaining decorators works by applying two decorators in different orders to see how output changes.
+            </p>
+             <textarea class="auto-expand" id="code11" rows="5" cols="50">
+def decor1(func): 
+    def inner(): 
+        x = func() 
+        return x * x 
+    return inner 
+
+def decor(func): 
+    def inner(): 
+        x = func() 
+        return 2 * x 
+    return inner 
+
+@decor1
+@decor
+def num(): 
+    return 10
+
+@decor
+@decor1
+def num2():
+    return 10
+  
+print(num()) 
+print(num2())
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output11"></pre>
+            <h3>Explanation:</h3>
+            <ul>
+                <li><b>In num()</b>, decor runs first -> 10 becomes 20, then decor1 squares it -> 400.</li>
+                <li><b>In num2()</b>, decor1 runs first -> 10 becomes 100, then decor doubles it -> 200.</li>
+            </ul>
+            <h2>Real-World Uses of Decorators</h2>
+            <ul>
+                <li><b>Logging: </b>Track function calls (e.g., @logger).</li>
+                <li><b>Authentication: </b>Restrict access in web apps (e.g., Flask/Django).</li>
+                <li><b>Rate Limiting: </b>Controls API usage per user.</li>
+                <li><b>Caching: </b>Store results using functools.lru_cache.</li>
+                <li><b>Retry Logic: </b>Automatically retry failed network calls.</li>
+            </ul>
+        </section>
+    </main>
+    
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

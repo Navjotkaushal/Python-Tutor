@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Tutor</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    // Simple interactive "Did you know?" facts rotator
+    document.addEventListener("DOMContentLoaded", () => {
+      const facts = [
+        "Python was created by Guido van Rossum in 1991.",
+        "Python is named after Monty Python, not the snake!",
+        "Instagram, Spotify, and YouTube use Python heavily.",
+        "Python is one of the most beginner-friendly languages.",
+        "Machine learning frameworks like TensorFlow & PyTorch run on Python.",
+        "Python's design philosophy emphasizes code readability.",
+        "Python supports multiple programming paradigms: procedural, object-oriented, and functional.",
+        "The Zen of Python (PEP 20) is a collection of guiding principles for writing Python code.",
+        "Python has a large and active community, contributing to a vast ecosystem of libraries and frameworks.",
+        "Python is used in diverse fields like web development, data science, artificial intelligence, scientific computing, and automation.",
+        "Python's standard library is often referred to as 'batteries included' because of its wide range of modules and packages.",,
+        "Python 2 was officially discontinued in 2020, with Python 3 being the present and future of the language.",
+        "Python's indentation-based syntax enforces clean and readable code structure.",
+        "Python can be embedded within C/C++ programs to give scripting capabilities.",,
+        "Python's package manager, pip, makes it easy to install and manage third-party libraries.",
+        "Python is cross-platform and runs on Windows, macOS, Linux, and more."
+
+      ];
+      let i = 0;
+      const factBox = document.getElementById("fact-text");
+      setInterval(() => {
+        factBox.textContent = facts[i];
+        i = (i + 1) % facts.length;
+      }, 3000);
+    });
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>🐍 Python Tutor</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="lesson.html">Lessons</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h2>Welcome to Python Learning</h2>
+    <p>Interactive tutorials, projects, and challenges to help you master Python step by step.</p>
+    <a href="lesson1.html" class="btn">🚀 Start Learning</a>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Why Learn Python?</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Easy to Learn</h3>
+        <p>Python’s simple syntax makes it beginner-friendly and fun to code.</p>
+      </div>
+      <div class="card">
+        <h3>Versatile</h3>
+        <p>Use Python for web development, data science, AI, automation, and more.</p>
+      </div>
+      <div class="card">
+        <h3>In-Demand Skill</h3>
+        <p>Top companies like Google and Netflix use Python. Jobs are everywhere!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fun-fact">
+    <h2>💡 Did You Know?</h2>
+    <p id="fact-text">Python was created by Guido van Rossum in 1991.</p>
+  </section>
+
+  
+</body>
+<br>
+<footer>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+</html>

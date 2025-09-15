@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input and Output in Python</title>
+    <link rel="stylesheet" href="style.css">
+    
+
+<!-- Your custom JS file -->
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Input and Output in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Input and Output</h2>
+            <p>
+                Understanding input and output operations is fundamental to Python programming. With the print() function, we can display output in various formats, while the input() function enables interaction with users by gathering input during program execution.
+            </p>
+        </section>
+        <section>
+            <h2>Taking Input in Python</h2>
+            <p>
+                Python's <code>input()</code> function is used to take user input. By default, it returns the user input in form of a string. 
+            </p>
+            <h3>Example</h3>
+            <textarea id="code1" rows="5" cols="50">
+name = input("Enter your name: ")
+print("Hello,", name, "! Welcome!")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+            <p>
+                The code prompts the user to input their name, stores it in the variable "name" and then prints a greeting message addressing the user by their entered name.
+            </p>
+        </section>
+        <section>
+            <h2>Printing Output using <code>print()</code> in Python</h2>
+            <p>
+                At its core, printing output in Python is straightforward, thanks to the print() function. This function allows us to display text, variables and expressions on the console. Let's begin with the basic usage of the print() function:
+            </p>
+            <p>
+                In this example, "Hello, World!" is a string literal enclosed within double quotes. When executed, this statement will output the text to the console.
+            </p>
+            <h3>Try Python Code:</h3>
+            <textarea id="code2" rows="5" cols="50">
+print("Hello, World!")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output2"></pre>
+
+        </section>
+        <section>
+            <h2>Printing Variables</h2>
+            <p>
+                We can use the print() function to print single and multiple variables. We can print multiple variables by separating them with commas. <b>Example:</b>
+            </p>
+            <h3>Try Python Code:</h3>
+            <textarea id="code3" rows="10" cols="50">
+# Single variable
+s = "Bob"
+print(s)
+
+# Multiple Variables
+s = "Alice"
+age = 25
+city = "New York"
+print(s, age, city)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output3"></pre>
+        </section>
+        <setion>
+            <h2>Take Multiple Inputs in Python</h2>
+            <p>
+               We are taking multiple input from the user in a single line, splitting the values entered by the user into separate variables for each value using the <code>split()</code> method. Then, it prints the values with corresponding labels, either two or three, based on the number of inputs provided by the user. 
+            </p>
+            <h3>Try Python Code:</h3>
+            <textarea id="code4" rows="5" cols="50">
+# taking two inputs at a time
+x, y = input("Enter two values: ").split()
+print("Number of boys: ", x)
+print("Number of girls: ", y)
+ 
+# taking three inputs at a time
+x, y, z = input("Enter three values: ").split()
+print("Total number of students: ", x)
+print("Number of boys is : ", y)
+print("Number of girls is : ", z) 
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output4"></pre>
+        </setion>
+        <section>
+            <h2>How to Change the Type of Input in Python</h2>
+            <p>
+                By default <code>input()</code> function helps in taking user input as string. If any user wants to take input as int or float, we just need to typecast it.
+            </p>
+        </section>
+        <section>
+            <h2>Print Names in Python</h2>
+            <p>
+                The code prompts the user to input a string (the color of a rose), assigns it to the variable color and then prints the inputted color.
+            </p>
+            <h3>Try Python Code:</h3>
+            <textarea id="code5" class="auto-expand" rows="5" cols="50">
+# Taking input as string
+color = input("What color is rose?: ")
+print(color)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output5"></pre>
+        </section>
+        <section>
+            <h2>Print Numbers in Python</h2>
+            <p>
+                The code prompts the user to input an integer representing the number of roses, converts the input to an integer using typecasting and then prints the integer value.
+            </p>
+            <h3>Try Python Code:</h3>
+            <textarea id="code6" class="auto-expand" rows="10" cols="50">
+# Taking input as int
+# Typecasting to int
+n = int(input("How many roses?: "))
+print(n)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output6"></pre>
+        </section>
+        <section>
+        <h2>Print Float/Decimal Number in Python</h2>
+        <p>
+            The code prompts the user to input the price of each rose as a floating-point number, converts the input to a float using typecasting and then prints the price.
+        </p>
+        <h3>Try Python Code:</h3>
+            <textarea id="code7" class="auto-expand" rows="10" cols="50">
+# Taking input as float
+# Typecasting to float
+price = float(input("Price of each rose?: "))
+print(price)
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output7"></pre>
+        </section>
+        <section>
+            <h2>Find DataType of Input in Python</h2>
+            <p>
+                In the given example, we are printing the type of variable x. We will determine the type of an object in Python.
+            </p>
+            <h3>Try Python Code:</h3>
+            <textarea id="code8" class="auto-expand" rows="10" cols="50">
+a = "Hello World"
+b = 10
+c = 11.22
+d = ("Geeks", "for", "Geeks")
+
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output8"></pre>
+        </section>
+        <section>
+            <h2>Recommended Problems</h2>
+            <ul>
+                <li>Problem 1: Find the largest number in a list.</li>
+                <li>Problem 2: Count the number of vowels in a string.</li>
+                <li>Problem 3: Check if a number is prime.</li>
+            </ul>
+        </section>
+    </main>
+      <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

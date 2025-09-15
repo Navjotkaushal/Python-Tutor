@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions in Python</title>
+    <link rel="stylesheet" href="style.css">
+      <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+        <header>
+        <nav>
+            <h1>Functions in Python</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+<main>
+    <section>
+        <h2>Python Functions</h2>
+        <p>
+            Python Functions are a block of statements that does a specific task. The idea is to put some commonly or repeatedly done task together and make a function so that instead of writing the same code again and again for different inputs, we can do the function calls to reuse code contained in it over and over again.
+        </p>
+        <h2>Function Declaration</h2>
+        
+        <p>
+            The syntax to declare a function is:
+        </p>
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220721172423/51.png" alt="Function Syntax">
+        <h2>Defining a Function</h2>
+        <p>
+            We can define a function in Python, using the def keyword. We can add any type of functionalities and properties to it as we require.
+        </p>
+        <h3>Syntax:</h3>
+        <div class="syntax-box">
+def function_name(parameters):
+   # function body
+            </div>
+        <p>
+            The def keyword stands for define. It is used to create a user-defined function. It marks the beginning of a function block and allows you to group a set of statements so they can be reused when the function is called.
+        </p>
+        <h3>Explanantion:</h3>
+        <ul>
+            <li><b>def: </b>Starts the function definition.</li>
+            <li><b>function_name: </b>Name of the function.</li>
+            <li><b>parameters: </b>Inputs passed to the function (inside()), optional</li>
+            <li><b>Indented code: </b>The function body that runs when called.</li>
+        </ul>
+        <p>
+            <b>Example: </b>Let’s understand this with a simple example. Here, we define a function using def that prints a welcome message when called.
+        </p>
+        <textarea class="auto-expand" id="code1" rows="5" cols="50">
+def greet():
+    print("Hello, welcome to Python Tutor by Nav!")
+
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output1"></pre>
+    </section>
+    <section>
+        <h2>Calling the Function</h2>
+        <p>
+            After creating a function in Python we can call it by using the name of the functions followed by parenthesis containing parameters of that particular function. Below is the example for calling def function Python.
+        </p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code2" rows="5" cols="50">
+def greet():
+    print("Hello, welcome to Python Tutor by Nav!")
+
+greet()  # Calling the function
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output2"></pre>
+    <h2>Function Arguments</h2>
+    <p>
+        Arguments are the values passed inside the parenthesis of the function. A function can have any number of arguments separated by a comma.
+    </p>
+    <h3>Syntax:</h3>
+    <div class="syntax-box">
+def function_name(parameters):
+    """Docstring"""
+    # body of the function
+    return expression
+            </div>
+    <p>
+        Let's understand this with an example, we will create a simple function in Python to check whether the number passed as an argument to the function is even or odd.
+    </p>
+    <h3>Example</h3>
+    <textarea class="auto-expand" id="code3" rows="5" cols="50">
+def evenodd(x):
+    if (x % 2) == 0:
+        return "Even"
+    else:
+        return "Odd"
+
+print(evenodd(10))  # Output: Even
+print(evenodd(7))   # Output: Odd
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output3"></pre>
+    <h3>Types of Function Arguments</h3>
+    <p>
+        Python supports various types of arguments that can be passed at the time of the function call. In Python, we have the following function argument types in Python, Let's explore them one by one.
+    </p>
+    <p><b>1.Default Arguments</b></p>
+    <p>
+        A default argument is a parameter that assumes a default value if a value is not provided in the function call for that argument. The following example illustrates Default arguments to write functions in Python.
+    </p>
+    <h3>Example</h3>
+    <textarea class="auto-expand" id="code4" rows="5" cols="50">
+def myFun(x, y=50):
+    print("x: ", x)
+    print("y: ", y)
+
+myFun(10)
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output4"></pre>
+    <p><b>2.Keyword Arguments</b></p>
+    <p>
+        In keyword arguments, values are passed by explicitly specifying the parameter names, so the order doesn’t matter.
+    </p>
+    <h3>Example</h3>
+    <textarea class="auto-expand" id="code5" rows="5" cols="50">
+def student(fname, lname):
+    print(fname, lname)
+
+student(fname='Python', lname='Practice')
+student(lname='Practice', fname='Python')
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output5"></pre>
+
+    <p><b>3.Positional Arguments</b></p>
+    <p>
+        In positional arguments, values are assigned to parameters based on their order in the function call.
+    </p>
+    <h3>Example </h3>
+    <textarea class="auto-expand" id="code6" rows="5" cols="50">
+def nameAge(name, age):
+    print("Hi, I am", name)
+    print("My age is ", age)
+
+print("Case-1:")
+nameAge("Nav", 27)
+
+print("\nCase-2:")
+nameAge(27, "Nav")
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output6"></pre>
+
+    <p><b>3.Arbitrary Arguments</b></p>
+    <p>
+        In Python Arbitrary Keyword Arguments, *args and **kwargs can pass a variable number of arguments to a function using special symbols. There are two special symbols:
+    </p>
+    <ul>
+        <li>*args (Non-Keyword Arguments): Allows passing a variable number of non-keyword arguments to a function. Inside the function, args is treated as a tuple.</li>
+        <li>**kwargs (Keyword Arguments): Allows passing a variable number of keyword arguments to a function. Inside the function, kwargs is treated as a dictionary.</li>
+    </ul>
+    <p><b>Example: </b>Here’s an example that separately shows non-keyword (*args) and keyword (**kwargs) arguments in the same function.</p>
+    <textarea class="auto-expand" id="code7" rows="5" cols="50">
+def myFun(*args, **kwargs):
+    print("Non-Keyword Arguments (*args):")
+    for arg in args:
+        print(arg)
+
+    print("\nKeyword Arguments (**kwargs):")
+    for key, value in kwargs.items():
+        print(f"{key} == {value}")
+
+# Function call with both types of arguments
+myFun('Hey', 'Welcome', first='python', mid='learning', last='tutorial by Nav')
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code7','output7')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output7"></pre>
+    </section>
+    <section>
+        <h2>Function with Functions</h2>
+        <p>
+            A function defined inside another function is called an inner function (or nested function). It can access variables from the enclosing function’s scope and is often used to keep logic protected and organized.
+        </p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code8" rows="5" cols="50">
+def f1():
+    s = 'I love Python Tutor'
+    def f2():
+        print(s)
+        
+    f2()
+f1()
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code8','output8')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output8"></pre>
+
+    <h2>Anonymous Functions</h2>
+        <p>
+            n Python, an anonymous function means that a function is without a name. As we already know the def keyword is used to define the normal functions and the lambda keyword is used to create anonymous functions.
+        </p>
+        <h3>Example</h3>
+        <textarea class="auto-expand" id="code9" rows="5" cols="50">
+def cube(x): return x*x*x   # without lambda
+cube_l = lambda x : x*x*x  # with lambda
+
+print(cube(7))
+print(cube_l(7))
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code9','output9')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output9"></pre>
+    </section>
+    <section>
+        <h2>Return Statement in Function </h2>
+        <p>
+            The return statement ends a function and sends a value back to the caller. It can return any data type, multiple values (packed into a tuple), or None if no value is given.
+        </p>
+        <h3>Syntax:</h3>
+        <div class="syntax-box">
+return [expression]
+            </div>
+        <p><b>Parameters: </b>return ends the function, [expression] is the optional value to return (defaults to None).</p>
+        <h3>Example</h3> 
+        <textarea class="auto-expand" id="code10" rows="5" cols="50">
+def square_value(num):
+    """This function returns the square
+    value of the entered number"""
+    return num**2
+
+print(square_value(2))
+print(square_value(-4))
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code10','output10')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output10"></pre>
+    </section>
+    <section>
+        <h2>Pass by Reference and Pass by Value</h2>
+        <p>
+            In Python, variables are references to objects. When we pass them to a function, the behavior depends on whether the object is mutable (like lists, dictionaries) or immutable (like integers, strings, tuples).
+        </p>
+        <ul>
+            <li><b>Mutable objects: </b>Changes inside the function affect the original object.</li>
+            <li><b>Immutable objects: </b>The original value remains unchanged.</li>
+        </ul>
+        <h3>Example</h3>
+         <textarea class="auto-expand" id="code11" rows="5" cols="50">
+# Function modifies the first element of list
+def myFun(x):
+    x[0] = 20
+
+lst = [10, 11, 12, 13]
+myFun(lst)
+print(lst)   # list is modified
+
+# Function tries to modify an integer
+def myFun2(x):
+    x = 20
+
+a = 10
+myFun2(a)
+print(a)     # integer is not modified
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code11','output11')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output11"></pre>
+    <div class="note-box">
+<strong>Note</strong>
+Technically, Python uses "pass-by-object-reference". 
+Mutable objects behave like pass by reference, 
+while immutable objects behave like pass by value
+    </i>
+    </div>
+    </section>
+    <section>
+        <h2>Recursive Functions</h2>
+        <p>
+            A recursive function is a function that calls itself to solve a problem. It is commonly used in mathematical and divide-and-conquer problems. Always include a base case to avoid infinite recursion.
+        </p>
+        <h3>Example</h3>
+         <textarea class="auto-expand" id="code12" rows="5" cols="50">
+def factorial(n):
+    if n == 0:  
+        return 1
+    else:
+        return n * factorial(n - 1) 
+      
+print(factorial(4))
+    </textarea>
+    <br>
+    <button class="run-button" onclick="runPython('code12','output12')">Run Code</button>
+    <h2>Output</h2>
+    <pre id="output12"></pre>
+    <p>
+        Here we have created a recursive function to calculate the factorial of the number. It calls itself until a base case (n==0) is met.
+    </p>
+    </section>
+    <section>
+        <h2>Recommended Problems</h2>
+        <ul>
+            <li>Function with Return Value</li>
+            <li>Function with No Arguments</li>
+            <li>Function with Arguments</li>
+            <li>First Digit of a Number</li>
+            <li>Print GFG n times</li>
+            <li>Print 1 to N Without Loop</li>
+            <li>Fibonacci series up to Nth term</li>
+        </ul>
+    </section>
+
+</main>
+</body>
+<br>
+<footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+    <script src="script.js"></script>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Lesson</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Skulpt for Python execution (if you’ll use it later) -->
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+  <!-- JDoodle Embed -->
+  <script src='https://www.jdoodle.com/assets/jdoodle-pym.min.js' type='text/javascript'></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <h1>🐍 Learn Python</h1>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Introduction -->
+    <section>
+      <h2>Python Introduction</h2>
+      <p>Python was created in 1991 with a focus on code readability and expressing concepts in fewer lines of code.</p>
+      <ul>
+        <li>Simple and readable syntax makes it beginner-friendly.</li>
+        <li>Runs seamlessly on Windows, macOS and Linux.</li>
+        <li>Includes libraries for web development, data analysis and machine learning.</li>
+        <li>Variable types are determined automatically at runtime, simplifying code writing.</li>
+        <li>Supports multiple paradigms: object-oriented, functional and procedural programming.</li>
+        <li>Free to use, distribute and modify.</li>
+      </ul>
+    </section>
+
+    <!-- Hello World -->
+    <section id="hello-world">
+      <h2>Hello World in Python</h2>
+      <p>The “Hello, World!” program is usually the first program when learning a new language. It simply prints a message on the screen.</p>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250515110913543257/print-hello-world.webp" alt="Hello World Program" width="400">
+      
+      <h3>Try it Yourself:</h3>
+            <textarea id="code1" class="auto-expand" rows="1" cols="50">
+print("Hello, Python!")
+            </textarea>
+            <br>
+            <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+            <h2>Output</h2>
+            <pre id="output1"></pre>
+
+      <h3>How does this work?</h3>
+      <ul>
+        <li><code>print()</code> tells Python to display something on the screen.</li>
+        <li>Text inside quotes (single `'` or double `"`) is a <b>string</b>.</li>
+        <li><code>#</code> starts a comment; Python ignores it but humans can read it.</li>
+        <li>Multi-line comments can use triple quotes.</li>
+      </ul>
+    </section>
+
+    <!-- Indentation -->
+    <section>
+      <h2>Indentation in Python</h2>
+      <p>Indentation defines blocks of code in Python. Using consistent spaces (commonly 4) or tabs ensures Python understands your code correctly.</p>
+      <h3>Example:</h3>
+      <div data-pym-src="https://www.jdoodle.com/embed/v1/c1314b898b010a9d"></div>
+      
+      <h3>Explanation:</h3>
+      <ul>
+        <li>The first <code>print</code> has no indentation, so it executes normally.</li>
+        <li>The second <code>print</code> is misaligned, causing an <b>IndentationError</b>.</li>
+      </ul>
+    </section>
+
+    <!-- Applications -->
+    <section>
+      <h2>Famous Applications Built Using Python</h2>
+      <ul>
+        <li><b>YouTube</b> – video streaming & backend services.</li>
+        <li><b>Instagram</b> – scaling millions of users.</li>
+        <li><b>Spotify</b> – music recommendations (machine learning).</li>
+        <li><b>Dropbox</b> – desktop client + server operations.</li>
+        <li><b>Netflix</b> – recommendation engine & CDN.</li>
+        <li><b>Google</b> – crawling, testing, data analysis.</li>
+        <li><b>Uber</b> – dynamic pricing & route optimization.</li>
+        <li><b>Pinterest</b> – large-scale image data handling.</li>
+      </ul>
+    </section>
+
+    <!-- What Can We Do -->
+    <section>
+      <h2>What Can We Do with Python?</h2>
+      <ul>
+        <li><b>Web Development</b> – Django, Flask.</li>
+        <li><b>Data Science</b> – Pandas, NumPy, Matplotlib.</li>
+        <li><b>Machine Learning</b> – TensorFlow, Keras, Scikit-learn.</li>
+        <li><b>Automation</b> – scripting, web scraping.</li>
+        <li><b>Game Development</b> – Pygame.</li>
+        <li><b>Desktop Apps</b> – Tkinter, PyQt.</li>
+        <li><b>Networking</b> – servers, clients.</li>
+        <li><b>Cybersecurity</b> – penetration testing, network scanning.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

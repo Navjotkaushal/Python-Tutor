@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heap queue</title>
+      <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+      <header>
+    <nav>
+      <h1>List Comprehension in Python</h1>
+      <ul><li><a href="index.html">Home</a></li></ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+        <h2>Heap queue or heapq in Python</h2>
+        <p>
+            A heap queue (also called a priority queue) is a special data structure that allows quick access to the smallest (min-heap) or largest (max-heap) element. In Python, heaps are implemented as min-heaps by default, meaning the smallest element is always at the root of the structure, making it efficient to access.
+        </p>
+        <h2>Why do we need Heap queue?</h2>
+        <p>Now that you know what a heap queue is, let;s see why ot'suseful in real-worl scenarios:</p>
+        <ul>
+            <li>Provides an efficient way to implement priority queues using heaps.</li>
+            <li>Helps maintain a list in heap order with minimal code and high performance.</li>
+            <li>Useful in algorithms like Dijkstra's, Huffman encoding or any task requiring quick access to smallest element.</li>
+            <li>Offers functions like heapify(), heappush() and heappop() for efficient insertion and removal.</li>
+            <li>Ideal for managing sorted data dynamically without full sorting after each operation.</li>
+        </ul>
+        <h2>Importing heapq</h2>
+        <p>To use heap queues in Python, you need to import the heapq module in your code:</p>
+        <div class="syntax-box">import heapq</div>
+    </section>
+    <section>
+        <h2>Key operations of a Heap</h2>
+        <p>
+            Heaps support several essential operations that help manage data efficiently while maintaining heap property. These operations are crucial in scenarios like priority queues, scheduling and graph algorithms. Operations are:
+        </p>
+        <ul>
+            <li><b>Create (heapify): </b>Convert a regular list into a valid min-heap using heapq.heapify().</li>
+            <li><b>Push (heappush): </b>Adds an element to the heap while keeping the heap property intact.</li>
+            <li><b>Pop (heappop): </b>Removes and returns the smallest element from the heap.</li>
+            <li><B>Peek: </B>Access the smallest element without removing it using heap[0].</li>
+            <li><b>Push and POP (heappushpop): </b>Push a new element and pop the smallest in a single step.</li>
+            <li><b>Replace (heapreplace): </b>Pop the smallest and push a new element in one step.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Creating a Heap Queue</h2>
+        <p>
+            In Python, you can easily turn a normal list into a min-heap (a special tree-based structure where smallest element is always at the front). The heapify() function helps us do this in-place, meaning it rearranges the list directly without creating a new one.
+        </p>
+        <h3>Syntax</h3>
+        <div class="syntax-box">heapq.heapify(x)</div>
+        <h3>Example</h3>
+            <textarea id="code1" class="auto-expand" rows="5" cols="60">
+import heapq
+li = [25, 20, 15, 30, 40]
+
+# Convert the list into a heap
+heapq.heapify(li)
+print("Heap queue:", li)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code1','output1')">Run Code</button>
+      <h2>Output</h2><pre id="output1"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>heapq.heapify(li) rearranges the elements of the list into a valid heap in-place.</li>
+        <li>Output list represents the heap structure and its first element will always be the smallest element (in a min-heap).</li>
+      </ul>
+      <h2>Using Heap as a Max-Heap</h2>
+      <p>
+        By default, Python’s heapq implements a min-heap. To create a max-heap, you can simply invert the values (store negative numbers).
+      </p>
+      <h3>Example</h3>
+      <textarea id="code2" class="auto-expand" rows="5" cols="60">
+import heapq  
+nums = [10, 20, 15, 30, 40]  
+
+# Convert into a max-heap by inverting values  
+max_heap = [-n for n in nums]  
+heapq.heapify(max_heap)  
+
+# Access largest element (invert sign again)  
+print("Largest element:", -max_heap[0])
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code2','output2')">Run Code</button>
+      <h2>Output</h2><pre id="output2"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        We store negative values so that the smallest (negative largest) is treated as root. When retrieving values, we multiply by -1 again to restore the original numbers.
+      </p>
+      <h2>Appending and Popping Elements</h2>
+      <p>In a heap queue, you can efficiently insert and remove elements while maintaining the heap property.</p>
+      <ul>
+        <li>heapq.heappush(heap, item) adds a new element to the heap.</li>
+        <li>heapq.heappop(heap) removes and returns the smallest element.</li>
+      </ul>
+      <p>These operations ensure the heap remains properly ordered at all times.</p>
+      <h3>Example: This code demonstrates how to create a heap, append an element and remove the smallest element using the heapq module.</h3>
+       <textarea id="code3" class="auto-expand" rows="5" cols="60">
+import heapq
+
+# Creating an initial heap
+h = [10, 20, 15, 30, 40]
+heapq.heapify(h)
+
+# Appending an element
+heapq.heappush(h, 5)
+
+# Heap before popping
+print(h)
+
+# Pop the smallest element from the heap
+min = heapq.heappop(h)
+print("Smallest:", min)
+print(h)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code3','output3')">Run Code</button>
+      <h2>Output</h2><pre id="output3"></pre>
+      <h3>Explanation:</h3>
+      <ul>
+        <li>First, heapq.heapify(h) converts the list into a valid min-heap.</li>
+        <li>heapq.heappush(h, 5) adds the element 5 to the heap, maintaining the heap property.</li>
+        <li>heapq.heappop(h) removes and returns the smallest element (5 in this case), and the heap is restructured accordingly.</li>
+        <li>The output shows the state of the heap before and after popping the smallest element.</li>
+      </ul>
+      <h2>Appending and Popping Simultaneously</h2>
+      <p>
+        heapq.heappushpop() function efficiently pushes a new element onto the heap and pops the smallest one in a single step. This is faster than doing heappush() followed by heappop() separately, as it maintains the heap structure with just one adjustment. It takes two arguments: the heap and the element to be pushed.
+      </p>
+      <h3>Example</h3>
+       <textarea id="code4" class="auto-expand" rows="5" cols="60">
+import heapq
+
+# Creating a heap
+h = [10, 20, 15, 30, 40]
+heapq.heapify(h)
+
+# Push a new element (5) and pop the smallest element at the same time
+min = heapq.heappushpop(h, 5)
+print(min)
+print(h)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code4','output4')">Run Code</button>
+      <h2>Output</h2><pre id="output4"></pre>
+      <h3>Explanation:</h3>
+      <p>
+        heappushpop(h, 5) first pushes 5 into the heap and immediately pops the smallest element (which is also 5). This operation is more efficient than calling heappush() followed by heappop() separately, because the heap is adjusted only once instead of twice.
+      </p>
+      <h2>Finding largest and Smallest Elements</h2>
+      <p>
+        While heaps are optimized for retrieving the smallest element, you may also want the largest elements. Python’s nlargest() and nsmallest() functions work on any iterable, not just heaps. They scan efficiently and return the requested number of largest or smallest elements.
+      </p>
+      <h2>nlargest() and nsmallest()</h2>
+      <p>
+        These functions allow us to easily find n largest or n smallest elements in a heap. They do this by efficiently scanning heap and sorting the required number of elements.
+      </p>
+      <ul>
+        <li>heapq.nlargest(n, iterable) returns the n largest elements from the iterable.</li>
+        <li>heapq.nsmallest(n, iterable) returns the n smallest elements from the iterable.</li>
+      </ul>
+      <h3>Example</h3>
+        <textarea id="code5" class="auto-expand" rows="5" cols="60">
+import heapq
+
+# Creating a heap
+h = [10, 20, 15, 30, 40]
+heapq.heapify(h)
+
+# Find the 3 largest elements
+maxi = heapq.nlargest(3, h)
+print("3 largest elements:", maxi)
+
+# Find the 3 smallest elements
+min = heapq.nsmallest(3, h)
+print("3 smallest elements:", min)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code5','output5')">Run Code</button>
+      <h2>Output</h2><pre id="output5"></pre>
+      <div class="note-box" <strong>Note: </strong>The heapq module allows in-place heap operations on lists, making it an efficient and simple way to implement priority queues and similar structures in Python.</div>
+    <h2>Replace and Merge Operations</h2>
+    <p>
+        Python’s heapq module provides additional useful operations for heaps like replace and merge.
+    </p>
+    <h3>Replace Operation</h3>
+    <p>
+        heapq.heapreplace() function is a combination of pop and push. It pops smallest element from the heap and inserts a new element into the heap, maintaining the heap property. This operation is useful when we want to replace the smallest element with a new value in a heap.
+    </p>
+    <ul>
+        <li>It returns the smallest element before replacing it.</li>
+        <li>It is more efficient than using heappop() followed by heappush() because it performs both operations in one step.</li>
+    </ul>
+    <h3>Merge Operation</h3>
+    <p>
+        It is more efficient than using heappop() followed by heappush() because it performs both operations in one step.
+    </p>
+    <p>
+        This operation is efficient because it avoids sorting the elements from scratch. Instead, it merges already-sorted iterables in a way that maintains the heap property.
+    </p>
+    <h3>Example</h3>
+     <textarea id="code6" class="auto-expand" rows="5" cols="60">
+import heapq
+
+# Creating a heap
+h1 = [10, 20, 15, 30, 40]
+heapq.heapify(h1)
+
+# Replacing the smallest element (10) with 5
+min = heapq.heapreplace(h1, 5)
+print(min)
+print(h1)
+
+# Merging Heaps
+h2 = [2, 4, 6, 8]
+
+# Merging the lists
+h3 = list(heapq.merge(h1, h2))
+print("Merged heap:", h3)
+      </textarea><br>
+      <button class="run-button" onclick="runPython('code6','output6')">Run Code</button>
+      <h2>Output</h2><pre id="output6"></pre>
+      <h3>Explanation</h3>
+      <ul>
+        <li>We use heapreplace() to replace the smallest element (10) with 5. The smallest element is popped and 5 is inserted into the heap.</li>
+        <li>We use heapq.merge() to merge these heaps into a single sorted heap while maintaining the heap property.</li>
+      </ul>
+      <h2>Difference between heapreplace() and heappushpop()</h2>
+      <ul>
+        <li>heapreplace() always pops smallest element and then pushes a new one whereas, heappushpop() pushes new element first, then pops smallest.</li>
+        <li>Use heapreplace() when you always want the new element to be in the heap and heappushpop() when new element may or may not stay (depending on comparison).</li>
+      </ul>
+      <h2>Advantages and Disadvantages</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+      <th>Advantages</th>
+      <th>Disadvantages</th>
+    </tr>
+    <tr>
+      <td>Fast for insertion and removal with priority.</td>
+      <td>Not suitable for complex data manipulations.</td>
+    </tr>
+    <tr>
+      <td>Uses less memory than some other data types.</td>
+      <td>No direct access to middle items.</td>
+    </tr>
+    <tr>
+      <td>Simple to use with the <code>heapq</code> module.</td>
+      <td>Can’t fully sort the items automatically.</td>
+    </tr>
+    <tr>
+      <td>Works in many cases like heaps and priority queues.</td>
+      <td>Not safe with multiple threads at the same time.</td>
+    </tr>
+  </table>
+    </section>
+  </main>
+    
+</body>
+<br>
+  <footer>
+    <nav>
+      <a href="javascript:history.back()" class="btn">⬅ Back</a>
+    </nav>
+    <p>&copy; 2025 Learn Python | Built by Nav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</html>
